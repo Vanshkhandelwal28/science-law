@@ -1,0 +1,17 @@
+# ---- LegalEase AI ----
+.env
+.env.local
+*.db
+*.db-wal
+*.db-shm
+.legalease/
+data/
+backend/bin/
+node_modules/
+dist/
+coverage/
+*.log
+.venv-docs/
+
+# TypeScript incremental build info
+*.tsbuildinfo

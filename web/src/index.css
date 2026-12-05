@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* A light theme only. No dark mode toggle: a citizen using this at a CSC desk
+   in daylight needs contrast, not a preference switch. */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+
+  /* Devanagari sits better with slightly more line height. */
+  :lang(hi) {
+    line-height: 1.75;
+  }
+
+  /* Visible focus for keyboard users everywhere. */
+  :focus-visible {
+    outline: 2px solid theme('colors.brand.500');
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-900;
+  }
+}
+
+/* A very light paper texture for document previews. */
+.doc-paper {
+  background-image: linear-gradient(transparent 95%, rgba(15, 23, 42, 0.04) 95%);
+  background-size: 100% 2rem;
+}
+
+/* Print: a draft notice should print without navigation chrome. */
+@media print {
+  header,
+  footer,
+  aside,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+}
