@@ -16,9 +16,10 @@ display, and how to test that it doesn't.
 ## 1. Automated checks
 
 ```bash
-# frontend: types + production build
+# frontend: types, render check, production build
 cd web
 npm run typecheck        # tsc --noEmit
+npm run check:routes     # render all 27 routes with react-dom/server
 npm run build            # tsc -b && vite build
 
 # backend: dependency resolution, compile, static analysis, tests
@@ -29,7 +30,12 @@ go vet ./...
 go test ./...
 ```
 
-All five should pass. `go test` currently covers the eligibility rule engine
+All of them should pass. `check:routes` is the one that catches a page which
+compiles but throws on first paint (a missing field, a context used outside its
+provider). It does not run effects, so it proves nothing about data loading —
+that is what the walkthroughs below are for.
+
+`go test` currently covers the eligibility rule engine
 (`internal/schemes/rules_test.go`). Everything else is exercised by the manual
 scripts below; a broader test suite is on the roadmap, not claimed here.
 
@@ -240,6 +246,23 @@ curl -s -b $JAR -H "X-CSRF-Token: $CSRF" -H 'Content-Type: application/json' \
   -X POST $BASE/documents/does-not-exist/finalize -d '{"acknowledged":false}' -o /dev/null -w '%{http_code}\n'
 # expected: 400 (ACK_REQUIRED) or 404, never 200
 ```
+
+### The same checks as a script
+
+The `curl` block above is the manual version. There is also an executable one:
+
+```bash
+# with the stub (no Go needed) or the real API on :8787
+node devstub/server.mjs --port 8787 &
+node devstub/smoke.mjs        # ~70 assertions, exit code 1 on failure
+```
+
+It covers the whole journey: login and CSRF, catalogue, eligibility's three
+outcomes, the assistant's guardrail path, document create/finalize/export, vault
+upload/download/delete, integrity compare, all four scan types, DocTrace, the
+tracker, provider listings, and the admin surface including "the last admin
+cannot be demoted". Point it at the Go backend and it becomes a contract test for
+the handlers.
 
 ---
 

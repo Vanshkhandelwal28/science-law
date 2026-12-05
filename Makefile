@@ -8,7 +8,7 @@ GO    ?= go
 NPM   ?= npm
 PORT  ?= 8787
 
-.PHONY: help setup deps dev api web build build-web build-api run test test-api e2e-stub fmt vet tidy clean reset-data openapi
+.PHONY: help setup deps dev api web build build-web build-api run test test-api stub e2e-stub smoke fmt vet tidy clean reset-data openapi
 
 help: ## Show this list
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -45,8 +45,9 @@ build-api: build-web ## Compile the Go binary with the built UI
 run: build ## Build then run the single binary on :8787
 	cd backend && ./bin/legalease -addr 127.0.0.1:$(PORT) -spa ../web/dist
 
-test: test-api ## Run all automated checks
+test: test-api ## Run all automated checks (Go tests + TS types + route render)
 	cd web && $(NPM) run typecheck
+	cd web && $(NPM) run check:routes
 
 test-api: ## Go tests (rule engine, redaction, crypto)
 	cd backend && $(GO) test ./...
@@ -62,13 +63,16 @@ tidy: ## First build on a new machine: generate go.sum
 	cd backend && $(GO) mod tidy
 
 stub: ## Run the dev-only Node stand-in API (no Go needed) on :8787
-	node devstub/server.mjs
+	PORT=$(PORT) node devstub/server.mjs
 
 e2e-stub: ## Vite + stub API: click through the whole UI without Go
 	@trap 'kill 0' INT TERM EXIT; \
-	node devstub/server.mjs & \
+	PORT=$(PORT) node devstub/server.mjs & \
 	( cd web && VITE_API_TARGET=http://127.0.0.1:$(PORT) $(NPM) run dev ) & \
 	wait
+
+smoke: ## Contract smoke test against a running API on :8787 (stub or Go)
+	STUB_URL=http://127.0.0.1:$(PORT) node devstub/smoke.mjs
 
 openapi-lint: ## Quick sanity check that the API contract file parses
 	@python3 -c "import yaml,sys; yaml.safe_load(open('api/openapi.yaml')); print('openapi.yaml parses')" 2>/dev/null || echo "install pyyaml to lint the spec"

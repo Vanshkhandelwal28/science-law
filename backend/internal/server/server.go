@@ -10,6 +10,7 @@ import (
 	"context"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -213,17 +214,20 @@ func (s *Server) Router(spaDir string) *gin.Engine {
 	return r
 }
 
-// devCORS allows the Vite dev server to call the API during development only.
-// In production the SPA is served by this same process, so no CORS exists.
+// devCORS allows a development frontend to call the API. In production the SPA
+// is served by this same process, so no CORS exists at all.
+//
+// Allowed origins, dev only:
+//   - any loopback host on any port (Vite picks 5173, `vite preview` 4173, and a
+//     second checkout may be on 5174 — hard-coding three ports was the bug)
+//   - any *.e2b.app host, which is where sandbox previews are served
+//
+// The list is an allowlist by host, not a wildcard: an internet origin still
+// cannot call a developer's machine, and credentials stay opt-in per origin.
 func devCORS() gin.HandlerFunc {
-	allowed := map[string]bool{
-		"http://127.0.0.1:5173": true,
-		"http://localhost:5173": true,
-		"http://127.0.0.1:4173": true,
-	}
 	return func(c *gin.Context) {
 		origin := c.GetHeader("Origin")
-		if allowed[origin] {
+		if devOriginAllowed(origin) {
 			c.Header("Access-Control-Allow-Origin", origin)
 			c.Header("Access-Control-Allow-Credentials", "true")
 			c.Header("Access-Control-Allow-Headers", "Content-Type, X-CSRF-Token, X-Request-ID")
@@ -236,6 +240,22 @@ func devCORS() gin.HandlerFunc {
 		}
 		c.Next()
 	}
+}
+
+func devOriginAllowed(origin string) bool {
+	if origin == "" {
+		return false
+	}
+	u, err := url.Parse(origin)
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") {
+		return false
+	}
+	host := u.Hostname()
+	switch host {
+	case "localhost", "127.0.0.1", "::1", "0.0.0.0":
+		return true
+	}
+	return strings.HasSuffix(host, ".e2b.app")
 }
 
 // Shutdown helper used by main.

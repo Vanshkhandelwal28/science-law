@@ -15,3 +15,6 @@ coverage/
 
 # TypeScript incremental build info
 *.tsbuildinfo
+
+# Route render check scratch bundle
+web/.route-check.cjs

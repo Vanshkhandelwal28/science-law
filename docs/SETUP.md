@@ -123,6 +123,32 @@ cd web && npm run dev
 The server log prints a warning about that account. Change the password (or set
 `LEGALEASE_SEED_DEMO=false`) before any real use.
 
+### No Go yet? Run the UI against the dev stub
+
+If you only want to look at the interface — or you are on a machine without Go —
+there is a stand-in API that needs nothing but Node:
+
+```bash
+make deps        # npm install, once
+make e2e-stub    # stub API on :8787 + Vite on :5173
+```
+
+`devstub/server.mjs` implements the routes in `api/openapi.yaml` over in-memory
+data, including sessions, CSRF and the role checks, so the UI behaves normally.
+Two things it is not: it is not the backend (no database, no encryption, no
+ClamAV, no OCR) and it forgets everything when you stop it. The pages that would
+lie if the stub guessed — verification, antivirus, OCR, DocTrace — report
+"unavailable", exactly as the real build does without those tools.
+
+To check the contract itself, with the stub (or the real API) running:
+
+```bash
+node devstub/smoke.mjs         # ~70 assertions, exit code 1 on failure
+```
+
+That script is worth keeping: pointed at the Go backend, it is the shortest way
+to tell whether a handler still matches the frontend.
+
 ### Open the app
 
 1. Go to <http://localhost:5173>.
@@ -285,6 +311,7 @@ text was extracted.
 | Antivirus shows "not installed" | `clamd` is not running or the address is wrong | `sudo systemctl status clamav-daemon` |
 | Hindi text looks wrong | fonts missing on the machine | install `fonts-noto-devanagari` (Linux) or use Chrome on Windows/macOS |
 | Frontend builds but pages are blank | stale `web/dist` served by an old binary | `make build` again |
+| The UI loads data but nothing is saved after a restart | you are on the dev stub (`make e2e-stub`), which keeps everything in memory | use `make dev` with Go, or accept it for a demo |
 
 ---
 
