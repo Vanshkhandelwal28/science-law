@@ -1,0 +1,3493 @@
+{
+  "generated_at": "2026-12-05T15:27:43.674Z",
+  "note": "Synthetic demo content captured from the dev stub. Not official data.",
+  "meta": {
+    "app": {
+      "name": "LegalEase AI",
+      "version": "0.1.0-devstub",
+      "env": "development",
+      "demo_mode": true
+    },
+    "capabilities": {
+      "ai": {
+        "enabled": false,
+        "provider": "none",
+        "model": "",
+        "is_local": true,
+        "remote_requires_consent": true,
+        "reason": "No model provider is configured. The assistant answers from the reviewed knowledge base."
+      },
+      "ocr": {
+        "available": false,
+        "reason": "Tesseract is not installed on this machine."
+      },
+      "antivirus": {
+        "available": false,
+        "reason": "ClamAV is not installed, so uploads are stored as \"not scanned\"."
+      },
+      "speech": {
+        "stt": "browser",
+        "tts": "browser",
+        "note": "Speech recognition runs in the browser and needs network access for most engines. Typing always works."
+      }
+    },
+    "content": {
+      "services": 8,
+      "schemes": 10,
+      "templates": 6,
+      "verified_to": "2026-12-01"
+    }
+  },
+  "states": {
+    "states": [
+      {
+        "code": "RJ",
+        "name_en": "Rajasthan",
+        "name_hi": "राजस्थान",
+        "sso_url": "https://sso.rajasthan.gov.in",
+        "portal_url": "https://emitra.rajasthan.gov.in",
+        "portal_name": "e-Mitra",
+        "verified_at": "2026-12-01",
+        "service_count": 8
+      }
+    ]
+  },
+  "services": [
+    {
+      "id": "svc_domicile",
+      "slug": "domicile-certificate",
+      "state_code": "RJ",
+      "name_en": "Domicile certificate",
+      "name_hi": "मूल निवास प्रमाण पत्र",
+      "summary_en": "Proof that you have lived in Rajasthan for the required period. Needed for state quota admissions and many jobs.",
+      "summary_hi": "यह प्रमाण कि आप आवश्यक अवधि से राजस्थान में रह रहे हैं। राज्य कोटा प्रवेश और कई नौकरियों के लिए आवश्यक।",
+      "category": "certificates",
+      "department_en": "Revenue Department",
+      "department_hi": "राजस्व विभाग",
+      "official_url": "https://emitra.rajasthan.gov.in",
+      "channel": "e-Mitra kiosk or SSO portal",
+      "fee_summary_en": "₹30 at an e-Mitra kiosk; kiosk service charge extra",
+      "fee_summary_hi": "ई-मित्र कियोस्क पर ₹30; कियोस्क सेवा शुल्क अलग",
+      "days_min": 7,
+      "days_max": 15,
+      "validity_months": 0,
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "svc_income",
+      "slug": "income-certificate",
+      "state_code": "RJ",
+      "name_en": "Income certificate",
+      "name_hi": "आय प्रमाण पत्र",
+      "summary_en": "Certifies your family income for scholarships, fee waivers and reservations.",
+      "summary_hi": "छात्रवृत्ति, शुल्क छूट और आरक्षण के लिए पारिवारिक आय प्रमाणित करता है।",
+      "category": "certificates",
+      "department_en": "Revenue Department",
+      "department_hi": "राजस्व विभाग",
+      "official_url": "https://emitra.rajasthan.gov.in",
+      "channel": "e-Mitra kiosk or SSO portal",
+      "fee_summary_en": "₹30 plus kiosk charge",
+      "fee_summary_hi": "₹30 और कियोस्क शुल्क",
+      "days_min": 7,
+      "days_max": 15,
+      "validity_months": 12,
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "svc_caste",
+      "slug": "caste-certificate",
+      "state_code": "RJ",
+      "name_en": "Caste certificate (SC/ST/OBC)",
+      "name_hi": "जाति प्रमाण पत्र (अनुसूचित जाति/जनजाति/अन्य पिछड़ा वर्ग)",
+      "summary_en": "Required for reservation in education and state employment.",
+      "summary_hi": "शिक्षा और राज्य नौकरी में आरक्षण के लिए आवश्यक।",
+      "category": "certificates",
+      "department_en": "Social Justice Department",
+      "department_hi": "सामाजिक न्याय विभाग",
+      "official_url": "https://emitra.rajasthan.gov.in",
+      "channel": "e-Mitra kiosk or SSO portal",
+      "fee_summary_en": "₹30 plus kiosk charge",
+      "fee_summary_hi": "₹30 और कियोस्क शुल्क",
+      "days_min": 10,
+      "days_max": 21,
+      "validity_months": 0,
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "svc_ews",
+      "slug": "ews-certificate",
+      "state_code": "RJ",
+      "name_en": "EWS certificate",
+      "name_hi": "ईडब्ल्यूएस प्रमाण पत्र",
+      "summary_en": "Income and asset certificate for the EWS reservation category.",
+      "summary_hi": "ईडब्ल्यूएस आरक्षण श्रेणी के लिए आय और संपत्ति प्रमाण।",
+      "category": "certificates",
+      "department_en": "Revenue Department",
+      "department_hi": "राजस्व विभाग",
+      "official_url": "https://emitra.rajasthan.gov.in",
+      "channel": "e-Mitra kiosk",
+      "fee_summary_en": "₹30 plus kiosk charge",
+      "fee_summary_hi": "₹30 और कियोस्क शुल्क",
+      "days_min": 10,
+      "days_max": 21,
+      "validity_months": 12,
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "svc_birth",
+      "slug": "birth-certificate",
+      "state_code": "RJ",
+      "name_en": "Birth certificate",
+      "name_hi": "जन्म प्रमाण पत्र",
+      "summary_en": "Official record of birth, from the municipal or panchayat registrar.",
+      "summary_hi": "नगर पालिका या पंचायत रजिस्ट्रार से जन्म का आधिकारिक अभिलेख।",
+      "category": "civil-registration",
+      "department_en": "Local Bodies",
+      "department_hi": "स्थानीय निकाय",
+      "official_url": "https://emitra.rajasthan.gov.in",
+      "channel": "e-Mitra kiosk",
+      "fee_summary_en": "₹50 within 21 days; late fee after",
+      "fee_summary_hi": "21 दिन में ₹50; विलंब शुल्क अतिरिक्त",
+      "days_min": 3,
+      "days_max": 7,
+      "validity_months": 0,
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "svc_ration",
+      "slug": "ration-card",
+      "state_code": "RJ",
+      "name_en": "Ration card",
+      "name_hi": "राशन कार्ड",
+      "summary_en": "Household entitlement for subsidised food grain.",
+      "summary_hi": "रियायती खाद्यान्न के लिए परिवार का अधिकार।",
+      "category": "entitlements",
+      "department_en": "Food and Civil Supplies",
+      "department_hi": "खाद्य एवं नागरिक आपूर्ति विभाग",
+      "official_url": "https://emitra.rajasthan.gov.in",
+      "channel": "e-Mitra or SSO portal",
+      "fee_summary_en": "No fee for a new card",
+      "fee_summary_hi": "नए कार्ड के लिए कोई शुल्क नहीं",
+      "days_min": 15,
+      "days_max": 30,
+      "validity_months": 0,
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "svc_pension",
+      "slug": "old-age-pension",
+      "state_code": "RJ",
+      "name_en": "Old age pension (Social Security)",
+      "name_hi": "वृद्धावस्था पेंशन (सामाजिक सुरक्षा)",
+      "summary_en": "Monthly pension for eligible senior citizens.",
+      "summary_hi": "पात्र वरिष्ठ नागरिकों के लिए मासिक पेंशन।",
+      "category": "entitlements",
+      "department_en": "Social Justice Department",
+      "department_hi": "सामाजिक न्याय विभाग",
+      "official_url": "https://ssp.rajasthan.gov.in",
+      "channel": "SSO portal or e-Mitra",
+      "fee_summary_en": "No fee",
+      "fee_summary_hi": "कोई शुल्क नहीं",
+      "days_min": 21,
+      "days_max": 45,
+      "validity_months": 0,
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "svc_land",
+      "slug": "land-record-copy",
+      "state_code": "RJ",
+      "name_en": "Land record copy (Jamabandi)",
+      "name_hi": "भूमि अभिलेख प्रति (जमाबंदी)",
+      "summary_en": "Certified copy of the land record for a survey number.",
+      "summary_hi": "सर्वेय नंबर के लिए भूमि अभिलेख की प्रमाणित प्रति।",
+      "category": "records",
+      "department_en": "Revenue Department",
+      "department_hi": "राजस्व विभाग",
+      "official_url": "https://apnakhata.rajasthan.gov.in",
+      "channel": "Apna Khata portal",
+      "fee_summary_en": "₹10 online",
+      "fee_summary_hi": "ऑनलाइन ₹10",
+      "days_min": 1,
+      "days_max": 3,
+      "validity_months": 3,
+      "verified_at": "2026-12-01"
+    }
+  ],
+  "serviceDetail": {
+    "domicile-certificate": {
+      "service": {
+        "id": "svc_domicile",
+        "slug": "domicile-certificate",
+        "state_code": "RJ",
+        "name_en": "Domicile certificate",
+        "name_hi": "मूल निवास प्रमाण पत्र",
+        "summary_en": "Proof that you have lived in Rajasthan for the required period. Needed for state quota admissions and many jobs.",
+        "summary_hi": "यह प्रमाण कि आप आवश्यक अवधि से राजस्थान में रह रहे हैं। राज्य कोटा प्रवेश और कई नौकरियों के लिए आवश्यक।",
+        "category": "certificates",
+        "department_en": "Revenue Department",
+        "department_hi": "राजस्व विभाग",
+        "official_url": "https://emitra.rajasthan.gov.in",
+        "channel": "e-Mitra kiosk or SSO portal",
+        "fee_summary_en": "₹30 at an e-Mitra kiosk; kiosk service charge extra",
+        "fee_summary_hi": "ई-मित्र कियोस्क पर ₹30; कियोस्क सेवा शुल्क अलग",
+        "days_min": 7,
+        "days_max": 15,
+        "validity_months": 0,
+        "verified_at": "2026-12-01",
+        "steps": [
+          {
+            "step_no": 1,
+            "title_en": "Collect the residence proof",
+            "title_hi": "निवास प्रमाण जुटाएँ",
+            "detail_en": "Aadhaar with the current address, or a ration card plus an electricity bill in a parent's name.",
+            "detail_hi": "वर्तमान पते वाला आधार, या राशन कार्ड के साथ अभिभावक के नाम का बिजली बिल।",
+            "tip_en": "The address on Aadhaar and on the application must match word for word.",
+            "tip_hi": "आधार और आवेदन का पता शब्दशः समान होना चाहिए।",
+            "official_url": "https://emitra.rajasthan.gov.in"
+          },
+          {
+            "step_no": 2,
+            "title_en": "Apply at an e-Mitra kiosk",
+            "title_hi": "ई-मित्र कियोस्क पर आवेदन करें",
+            "detail_en": "Domicile applications are accepted at e-Mitra counters. Take originals for verification and pay ₹30.",
+            "detail_hi": "मूल निवास के आवेदन ई-मित्र काउंटर पर लिए जाते हैं। सत्यापन के लिए मूल दस्तावेज़ ले जाएँ और ₹30 दें।",
+            "tip_en": "Ask for the receipt with the application number; that number is your only proof of filing.",
+            "tip_hi": "आवेदन संख्या वाली रसीद अवश्य लें; वही आपके आवेदन का प्रमाण है।",
+            "official_url": "https://emitra.rajasthan.gov.in"
+          },
+          {
+            "step_no": 3,
+            "title_en": "Tehsil verification",
+            "title_hi": "तहसील सत्यापन",
+            "detail_en": "The Tehsildar or a revenue officer verifies your residence. You may be called in person.",
+            "detail_hi": "तहसीलदार या राजस्व अधिकारी आपके निवास का सत्यापन करता है। आपको व्यक्तिगत रूप से बुलाया जा सकता है।",
+            "tip_en": "Keep your phone reachable for the week after filing.",
+            "tip_hi": "आवेदन के बाद के सप्ताह भर फ़ोन उपलब्ध रखें।",
+            "official_url": ""
+          },
+          {
+            "step_no": 4,
+            "title_en": "Download the signed certificate",
+            "title_hi": "हस्ताक्षरित प्रमाण पत्र डाउनलोड करें",
+            "detail_en": "Once approved, download it from the SSO portal or collect it from the kiosk.",
+            "detail_hi": "स्वीकृति के बाद एसएसओ पोर्टल से डाउनलोड करें या कियोस्क से लें।",
+            "tip_en": "Check the certificate number and the issuing officer's stamp before you submit it anywhere.",
+            "tip_hi": "कहीं भी जमा करने से पहले प्रमाण संख्या और जारीकर्ता अधिकारी की मुहर जाँचें।",
+            "official_url": "https://sso.rajasthan.gov.in"
+          }
+        ],
+        "documents": [
+          {
+            "name_en": "Aadhaar card",
+            "name_hi": "आधार कार्ड",
+            "requirement": "mandatory",
+            "notes_en": "Address must match the application.",
+            "notes_hi": "पता आवेदन से मेल खाना चाहिए।"
+          },
+          {
+            "name_en": "Ration card",
+            "name_hi": "राशन कार्ड",
+            "requirement": "mandatory",
+            "notes_en": "Of the family whose residence you claim.",
+            "notes_hi": "उस परिवार का जिसका निवास आप दावा करते हैं।"
+          },
+          {
+            "name_en": "Passport-size photograph",
+            "name_hi": "पासपोर्ट आकार का फ़ोटो",
+            "requirement": "mandatory",
+            "notes_en": "Plain background, recent.",
+            "notes_hi": "सादे पृष्ठभूमि पर, हाल का।"
+          },
+          {
+            "name_en": "Electricity bill or rent agreement",
+            "name_hi": "बिजली बिल या किरायानामा",
+            "requirement": "conditional",
+            "notes_en": "Only if the Aadhaar address is different.",
+            "notes_hi": "केवल यदि आधार का पता भिन्न है।"
+          },
+          {
+            "name_en": "School leaving certificate",
+            "name_hi": "विद्यालय छोड़ने का प्रमाण पत्र",
+            "requirement": "optional",
+            "notes_en": "Helps when the family moved recently.",
+            "notes_hi": "जब परिवार हाल में स्थानांतरित हुआ हो तो सहायक।"
+          }
+        ],
+        "common_rejections": [
+          {
+            "reason_en": "Address differs between Aadhaar and the form",
+            "reason_hi": "आधार और फ़ॉर्म में पता भिन्न",
+            "fix_en": "Update Aadhaar first, or attach a bill in the same name and address.",
+            "fix_hi": "पहले आधार अपडेट करें, या उसी नाम-पते का बिल लगाएँ।"
+          },
+          {
+            "reason_en": "Applying in a district the family left years ago",
+            "reason_hi": "उस ज़िले में आवेदन जहाँ से परिवार वर्षों पहले जा चुका",
+            "fix_en": "Apply in the district where you actually live now.",
+            "fix_hi": "जहाँ अब वास्तव में रहते हैं उसी ज़िले में आवेदन करें।"
+          }
+        ],
+        "source_url": "https://emitra.rajasthan.gov.in",
+        "reviewed_by": "content-reviewer (demo pack)"
+      }
+    },
+    "income-certificate": {
+      "service": {
+        "id": "svc_income",
+        "slug": "income-certificate",
+        "state_code": "RJ",
+        "name_en": "Income certificate",
+        "name_hi": "आय प्रमाण पत्र",
+        "summary_en": "Certifies your family income for scholarships, fee waivers and reservations.",
+        "summary_hi": "छात्रवृत्ति, शुल्क छूट और आरक्षण के लिए पारिवारिक आय प्रमाणित करता है।",
+        "category": "certificates",
+        "department_en": "Revenue Department",
+        "department_hi": "राजस्व विभाग",
+        "official_url": "https://emitra.rajasthan.gov.in",
+        "channel": "e-Mitra kiosk or SSO portal",
+        "fee_summary_en": "₹30 plus kiosk charge",
+        "fee_summary_hi": "₹30 और कियोस्क शुल्क",
+        "days_min": 7,
+        "days_max": 15,
+        "validity_months": 12,
+        "verified_at": "2026-12-01",
+        "steps": [
+          {
+            "step_no": 1,
+            "title_en": "Gather income proof",
+            "title_hi": "आय प्रमाण जुटाएँ",
+            "detail_en": "Salary slips, Form 16, or a self-declaration countersigned by the patwari for farm income.",
+            "detail_hi": "वेतन पर्ची, फ़ॉर्म 16, या कृषि आय के लिए पटवारी द्वारा प्रमाणित स्व-घोषणा।",
+            "tip_en": "Certificates state the previous financial year, not the current one.",
+            "tip_hi": "प्रमाण पत्र पिछले वित्त वर्ष की आय बताते हैं, चालू वर्ष की नहीं।",
+            "official_url": ""
+          },
+          {
+            "step_no": 2,
+            "title_en": "Apply and pay ₹30",
+            "title_hi": "आवेदन करें और ₹30 दें",
+            "detail_en": "Submit at e-Mitra. Aadhaar and the income proof are scanned on the spot.",
+            "detail_hi": "ई-मित्र पर जमा करें। आधार और आय प्रमाण वहीं स्कैन होते हैं।",
+            "tip_en": "Keep the receipt number; status is tracked with it, not your phone number.",
+            "tip_hi": "रसीद संख्या रखें; स्थिति उसी से देखी जाती है, फ़ोन नंबर से नहीं।",
+            "official_url": "https://sso.rajasthan.gov.in"
+          }
+        ],
+        "documents": [
+          {
+            "name_en": "Aadhaar card",
+            "name_hi": "आधार कार्ड",
+            "requirement": "mandatory",
+            "notes_en": "",
+            "notes_hi": ""
+          },
+          {
+            "name_en": "Income proof (salary slips / Form 16 / patwari certificate)",
+            "name_hi": "आय प्रमाण",
+            "requirement": "mandatory",
+            "notes_en": "Previous financial year.",
+            "notes_hi": "पिछला वित्त वर्ष।"
+          },
+          {
+            "name_en": "Ration card",
+            "name_hi": "राशन कार्ड",
+            "requirement": "conditional",
+            "notes_en": "For family-size verification.",
+            "notes_hi": "परिवार के आकार के सत्यापन के लिए।"
+          }
+        ],
+        "common_rejections": [
+          {
+            "reason_en": "Income shown for the wrong year",
+            "reason_hi": "गलत वर्ष की आय दिखाई गई",
+            "fix_en": "Use the previous financial year and say so on the form.",
+            "fix_hi": "पिछला वित्त वर्ष लें और फ़ॉर्म में स्पष्ट लिखें।"
+          }
+        ],
+        "source_url": "https://emitra.rajasthan.gov.in",
+        "reviewed_by": "content-reviewer (demo pack)"
+      }
+    },
+    "caste-certificate": {
+      "service": {
+        "id": "svc_caste",
+        "slug": "caste-certificate",
+        "state_code": "RJ",
+        "name_en": "Caste certificate (SC/ST/OBC)",
+        "name_hi": "जाति प्रमाण पत्र (अनुसूचित जाति/जनजाति/अन्य पिछड़ा वर्ग)",
+        "summary_en": "Required for reservation in education and state employment.",
+        "summary_hi": "शिक्षा और राज्य नौकरी में आरक्षण के लिए आवश्यक।",
+        "category": "certificates",
+        "department_en": "Social Justice Department",
+        "department_hi": "सामाजिक न्याय विभाग",
+        "official_url": "https://emitra.rajasthan.gov.in",
+        "channel": "e-Mitra kiosk or SSO portal",
+        "fee_summary_en": "₹30 plus kiosk charge",
+        "fee_summary_hi": "₹30 और कियोस्क शुल्क",
+        "days_min": 10,
+        "days_max": 21,
+        "validity_months": 0,
+        "verified_at": "2026-12-01",
+        "steps": [
+          {
+            "step_no": 1,
+            "title_en": "Check your family already has one",
+            "title_hi": "देखें परिवार के पास पहले से है या नहीं",
+            "detail_en": "A certificate issued to a parent or sibling speeds up verification considerably.",
+            "detail_hi": "माता-पिता या भाई-बहन के प्रमाण पत्र से सत्यापन काफ़ी तेज़ होता है।",
+            "tip_en": "",
+            "tip_hi": "",
+            "official_url": ""
+          },
+          {
+            "step_no": 2,
+            "title_en": "Apply with the old certificate",
+            "title_hi": "पुराने प्रमाण पत्र के साथ आवेदन",
+            "detail_en": "Attach the family certificate, Aadhaar and the LTC/land record if you have one.",
+            "detail_hi": "पारिवारिक प्रमाण पत्र, आधार और यदि हो तो भूमि अभिलेख लगाएँ।",
+            "tip_en": "The spelling of caste names must match the state schedule exactly.",
+            "tip_hi": "जाति का नाम राज्य सूची से अक्षरशः मेल खाना चाहिए।",
+            "official_url": ""
+          }
+        ],
+        "documents": [
+          {
+            "name_en": "Aadhaar card",
+            "name_hi": "आधार कार्ड",
+            "requirement": "mandatory",
+            "notes_en": "",
+            "notes_hi": ""
+          },
+          {
+            "name_en": "Parent or sibling caste certificate",
+            "name_hi": "माता-पिता/भाई-बहन का जाति प्रमाण पत्र",
+            "requirement": "conditional",
+            "notes_en": "Strongest single document.",
+            "notes_hi": "सबसे मज़बूत दस्तावेज़।"
+          },
+          {
+            "name_en": "Land record (LTC)",
+            "name_hi": "भूमि अभिलेख",
+            "requirement": "conditional",
+            "notes_en": "For agricultural communities.",
+            "notes_hi": "कृषक समुदायों के लिए।"
+          }
+        ],
+        "common_rejections": [
+          {
+            "reason_en": "Caste name spelled differently from the schedule",
+            "reason_hi": "जाति का नाम सूची से भिन्न",
+            "fix_en": "Copy the spelling from the official schedule.",
+            "fix_hi": "आधिकारिक सूची से वर्तनी लें।"
+          }
+        ],
+        "source_url": "https://emitra.rajasthan.gov.in",
+        "reviewed_by": "content-reviewer (demo pack)"
+      }
+    },
+    "ews-certificate": {
+      "service": {
+        "id": "svc_ews",
+        "slug": "ews-certificate",
+        "state_code": "RJ",
+        "name_en": "EWS certificate",
+        "name_hi": "ईडब्ल्यूएस प्रमाण पत्र",
+        "summary_en": "Income and asset certificate for the EWS reservation category.",
+        "summary_hi": "ईडब्ल्यूएस आरक्षण श्रेणी के लिए आय और संपत्ति प्रमाण।",
+        "category": "certificates",
+        "department_en": "Revenue Department",
+        "department_hi": "राजस्व विभाग",
+        "official_url": "https://emitra.rajasthan.gov.in",
+        "channel": "e-Mitra kiosk",
+        "fee_summary_en": "₹30 plus kiosk charge",
+        "fee_summary_hi": "₹30 और कियोस्क शुल्क",
+        "days_min": 10,
+        "days_max": 21,
+        "validity_months": 12,
+        "verified_at": "2026-12-01",
+        "steps": [
+          {
+            "step_no": 1,
+            "title_en": "Apply at e-Mitra",
+            "title_hi": "ई-मित्र पर आवेदन करें",
+            "detail_en": "Bring Aadhaar, income proof and an asset declaration.",
+            "detail_hi": "आधार, आय प्रमाण और संपत्ति घोषणा लाएँ।",
+            "tip_en": "Valid for one financial year only.",
+            "tip_hi": "केवल एक वित्त वर्ष के लिए मान्य।",
+            "official_url": ""
+          }
+        ],
+        "documents": [
+          {
+            "name_en": "Aadhaar card",
+            "name_hi": "आधार कार्ड",
+            "requirement": "mandatory",
+            "notes_en": "",
+            "notes_hi": ""
+          },
+          {
+            "name_en": "Income and asset declaration",
+            "name_hi": "आय और संपत्ति घोषणा",
+            "requirement": "mandatory",
+            "notes_en": "Signed by the applicant.",
+            "notes_hi": "आवेदक द्वारा हस्ताक्षरित।"
+          }
+        ],
+        "common_rejections": [
+          {
+            "reason_en": "Income above the EWS limit",
+            "reason_hi": "आय ईडब्ल्यूएस सीमा से अधिक",
+            "fix_en": "Check the limit for the current year before applying.",
+            "fix_hi": "आवेदन से पहले चालू वर्ष की सीमा जाँचें।"
+          }
+        ],
+        "source_url": "https://emitra.rajasthan.gov.in",
+        "reviewed_by": "content-reviewer (demo pack)"
+      }
+    },
+    "birth-certificate": {
+      "service": {
+        "id": "svc_birth",
+        "slug": "birth-certificate",
+        "state_code": "RJ",
+        "name_en": "Birth certificate",
+        "name_hi": "जन्म प्रमाण पत्र",
+        "summary_en": "Official record of birth, from the municipal or panchayat registrar.",
+        "summary_hi": "नगर पालिका या पंचायत रजिस्ट्रार से जन्म का आधिकारिक अभिलेख।",
+        "category": "civil-registration",
+        "department_en": "Local Bodies",
+        "department_hi": "स्थानीय निकाय",
+        "official_url": "https://emitra.rajasthan.gov.in",
+        "channel": "e-Mitra kiosk",
+        "fee_summary_en": "₹50 within 21 days; late fee after",
+        "fee_summary_hi": "21 दिन में ₹50; विलंब शुल्क अतिरिक्त",
+        "days_min": 3,
+        "days_max": 7,
+        "validity_months": 0,
+        "verified_at": "2026-12-01",
+        "steps": [
+          {
+            "step_no": 1,
+            "title_en": "Register at the hospital",
+            "title_hi": "अस्पताल में पंजीकरण",
+            "detail_en": "Most hospitals file the form with the registrar for you.",
+            "detail_hi": "अधिकांश अस्पताल आपके लिए रजिस्ट्रार को फ़ॉर्म भेजते हैं।",
+            "tip_en": "Register within 21 days to avoid the late fee and an affidavit.",
+            "tip_hi": "विलंब शुल्क और शपथ पत्र से बचने के लिए 21 दिन में पंजीकरण कराएँ।",
+            "official_url": ""
+          }
+        ],
+        "documents": [
+          {
+            "name_en": "Hospital discharge or birth record",
+            "name_hi": "अस्पताल का जन्म अभिलेख",
+            "requirement": "mandatory",
+            "notes_en": "",
+            "notes_hi": ""
+          },
+          {
+            "name_en": "Parents' Aadhaar cards",
+            "name_hi": "माता-पिता के आधार",
+            "requirement": "mandatory",
+            "notes_en": "",
+            "notes_hi": ""
+          }
+        ],
+        "common_rejections": [
+          {
+            "reason_en": "Name spelled differently from the hospital record",
+            "reason_hi": "नाम अस्पताल अभिलेख से भिन्न",
+            "fix_en": "Correct the hospital record first, then apply.",
+            "fix_hi": "पहले अस्पताल अभिलेख सुधारें, फिर आवेदन करें।"
+          }
+        ],
+        "source_url": "https://emitra.rajasthan.gov.in",
+        "reviewed_by": "content-reviewer (demo pack)"
+      }
+    },
+    "ration-card": {
+      "service": {
+        "id": "svc_ration",
+        "slug": "ration-card",
+        "state_code": "RJ",
+        "name_en": "Ration card",
+        "name_hi": "राशन कार्ड",
+        "summary_en": "Household entitlement for subsidised food grain.",
+        "summary_hi": "रियायती खाद्यान्न के लिए परिवार का अधिकार।",
+        "category": "entitlements",
+        "department_en": "Food and Civil Supplies",
+        "department_hi": "खाद्य एवं नागरिक आपूर्ति विभाग",
+        "official_url": "https://emitra.rajasthan.gov.in",
+        "channel": "e-Mitra or SSO portal",
+        "fee_summary_en": "No fee for a new card",
+        "fee_summary_hi": "नए कार्ड के लिए कोई शुल्क नहीं",
+        "days_min": 15,
+        "days_max": 30,
+        "validity_months": 0,
+        "verified_at": "2026-12-01",
+        "steps": [
+          {
+            "step_no": 1,
+            "title_en": "Apply through the Food Department portal",
+            "title_hi": "खाद्य विभाग पोर्टल से आवेदन",
+            "detail_en": "Family details, Aadhaar of every member and an address proof.",
+            "detail_hi": "परिवार का विवरण, हर सदस्य का आधार और पते का प्रमाण।",
+            "tip_en": "Every member's Aadhaar must be linked before the card is printed.",
+            "tip_hi": "कार्ड छपने से पहले हर सदस्य का आधार जुड़ा होना चाहिए।",
+            "official_url": "https://sso.rajasthan.gov.in"
+          }
+        ],
+        "documents": [
+          {
+            "name_en": "Aadhaar of all family members",
+            "name_hi": "सभी सदस्यों का आधार",
+            "requirement": "mandatory",
+            "notes_en": "",
+            "notes_hi": ""
+          },
+          {
+            "name_en": "Address proof",
+            "name_hi": "पते का प्रमाण",
+            "requirement": "mandatory",
+            "notes_en": "",
+            "notes_hi": ""
+          }
+        ],
+        "common_rejections": [
+          {
+            "reason_en": "Member already on another ration card",
+            "reason_hi": "सदस्य पहले से दूसरे कार्ड पर",
+            "fix_en": "Surrender the old card first.",
+            "fix_hi": "पहले पुराना कार्ड समर्पित करें।"
+          }
+        ],
+        "source_url": "https://emitra.rajasthan.gov.in",
+        "reviewed_by": "content-reviewer (demo pack)"
+      }
+    },
+    "old-age-pension": {
+      "service": {
+        "id": "svc_pension",
+        "slug": "old-age-pension",
+        "state_code": "RJ",
+        "name_en": "Old age pension (Social Security)",
+        "name_hi": "वृद्धावस्था पेंशन (सामाजिक सुरक्षा)",
+        "summary_en": "Monthly pension for eligible senior citizens.",
+        "summary_hi": "पात्र वरिष्ठ नागरिकों के लिए मासिक पेंशन।",
+        "category": "entitlements",
+        "department_en": "Social Justice Department",
+        "department_hi": "सामाजिक न्याय विभाग",
+        "official_url": "https://ssp.rajasthan.gov.in",
+        "channel": "SSO portal or e-Mitra",
+        "fee_summary_en": "No fee",
+        "fee_summary_hi": "कोई शुल्क नहीं",
+        "days_min": 21,
+        "days_max": 45,
+        "validity_months": 0,
+        "verified_at": "2026-12-01",
+        "steps": [
+          {
+            "step_no": 1,
+            "title_en": "Apply on the SSO portal",
+            "title_hi": "एसएसओ पोर्टल पर आवेदन",
+            "detail_en": "Age proof, Aadhaar, bank passbook and an income declaration.",
+            "detail_hi": "आयु प्रमाण, आधार, बैंक पासबुक और आय घोषणा।",
+            "tip_en": "The bank account must be Aadhaar-linked or the payment fails silently.",
+            "tip_hi": "बैंक खाता आधार से जुड़ा हो, अन्यथा भुगतान चुपचाप विफल होता है।",
+            "official_url": "https://ssp.rajasthan.gov.in"
+          }
+        ],
+        "documents": [
+          {
+            "name_en": "Age proof",
+            "name_hi": "आयु प्रमाण",
+            "requirement": "mandatory",
+            "notes_en": "",
+            "notes_hi": ""
+          },
+          {
+            "name_en": "Aadhaar-linked bank passbook",
+            "name_hi": "आधार से जुड़ी बैंक पासबुक",
+            "requirement": "mandatory",
+            "notes_en": "",
+            "notes_hi": ""
+          },
+          {
+            "name_en": "Income declaration",
+            "name_hi": "आय घोषणा",
+            "requirement": "mandatory",
+            "notes_en": "",
+            "notes_hi": ""
+          }
+        ],
+        "common_rejections": [
+          {
+            "reason_en": "Bank account not linked to Aadhaar",
+            "reason_hi": "बैंक खाता आधार से जुड़ा नहीं",
+            "fix_en": "Link it at the branch before applying.",
+            "fix_hi": "आवेदन से पहले शाखा में जोड़ें।"
+          }
+        ],
+        "source_url": "https://ssp.rajasthan.gov.in",
+        "reviewed_by": "content-reviewer (demo pack)"
+      }
+    },
+    "land-record-copy": {
+      "service": {
+        "id": "svc_land",
+        "slug": "land-record-copy",
+        "state_code": "RJ",
+        "name_en": "Land record copy (Jamabandi)",
+        "name_hi": "भूमि अभिलेख प्रति (जमाबंदी)",
+        "summary_en": "Certified copy of the land record for a survey number.",
+        "summary_hi": "सर्वेय नंबर के लिए भूमि अभिलेख की प्रमाणित प्रति।",
+        "category": "records",
+        "department_en": "Revenue Department",
+        "department_hi": "राजस्व विभाग",
+        "official_url": "https://apnakhata.rajasthan.gov.in",
+        "channel": "Apna Khata portal",
+        "fee_summary_en": "₹10 online",
+        "fee_summary_hi": "ऑनलाइन ₹10",
+        "days_min": 1,
+        "days_max": 3,
+        "validity_months": 3,
+        "verified_at": "2026-12-01",
+        "steps": [
+          {
+            "step_no": 1,
+            "title_en": "Search by survey number",
+            "title_hi": "सर्वेय नंबर से खोजें",
+            "detail_en": "Apna Khata shows the record immediately; pay ₹10 for the certified copy.",
+            "detail_hi": "अपना खाता तुरंत अभिलेख दिखाता है; प्रमाणित प्रति के लिए ₹10 दें।",
+            "tip_en": "A print of the web page is not a certified copy.",
+            "tip_hi": "वेब पेज का प्रिंट प्रमाणित प्रति नहीं है।",
+            "official_url": "https://apnakhata.rajasthan.gov.in"
+          }
+        ],
+        "documents": [
+          {
+            "name_en": "Survey or khasra number",
+            "name_hi": "सर्वे/खसरा नंबर",
+            "requirement": "mandatory",
+            "notes_en": "",
+            "notes_hi": ""
+          }
+        ],
+        "common_rejections": [
+          {
+            "reason_en": "Wrong khasra number",
+            "reason_hi": "गलत खसरा नंबर",
+            "fix_en": "Confirm the number from the last tax receipt.",
+            "fix_hi": "पिछली कर रसीद से नंबर पुष्टि करें।"
+          }
+        ],
+        "source_url": "https://apnakhata.rajasthan.gov.in",
+        "reviewed_by": "content-reviewer (demo pack)"
+      }
+    }
+  },
+  "schemes": [
+    {
+      "id": "sch_palanhar",
+      "slug": "palanhar-yojana",
+      "level": "state",
+      "state_code": "RJ",
+      "name_en": "Palanhar Yojana",
+      "name_hi": "पालनहार योजना",
+      "description_en": "Monthly support for children who lost one or both parents.",
+      "description_hi": "जिन बच्चों के माता-पिता में से एक या दोनों चल बसे, उनके लिए मासिक सहायता।",
+      "benefit_en": "₹1,500 per month per child",
+      "benefit_hi": "प्रति बच्चा ₹1,500 मासिक",
+      "category": "social_security",
+      "official_url": "https://sje.rajasthan.gov.in",
+      "apply_url": "https://emitra.rajasthan.gov.in",
+      "helpline": "181",
+      "documents_en": "Death certificate, Aadhaar, bank account, school certificate",
+      "documents_hi": "मृत्यु प्रमाण पत्र, आधार, बैंक खाता, विद्यालय प्रमाण",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "sch_scholarship",
+      "slug": "sc-scholarship-11-12",
+      "level": "state",
+      "state_code": "RJ",
+      "name_en": "SC scholarship for classes 11–12",
+      "name_hi": "कक्षा 11–12 के लिए अनुसूचित जाति छात्रवृत्ति",
+      "description_en": "Annual scholarship for SC students in senior secondary classes.",
+      "description_hi": "वरिष्ठ माध्यमिक कक्षाओं के अनुसूचित जाति विद्यार्थियों के लिए वार्षिक छात्रवृत्ति।",
+      "benefit_en": "Up to ₹8,000 per year",
+      "benefit_hi": "प्रति वर्ष ₹8,000 तक",
+      "category": "education",
+      "official_url": "https://sjms.rajasthan.gov.in",
+      "apply_url": "https://sje.rajasthan.gov.in",
+      "helpline": "1800-180-6123",
+      "documents_en": "Caste certificate, income certificate, marksheet, bank account",
+      "documents_hi": "जाति प्रमाण, आय प्रमाण, अंकतालिका, बैंक खाता",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "sch_pension",
+      "slug": "old-age-pension-scheme",
+      "level": "state",
+      "state_code": "RJ",
+      "name_en": "Old age pension",
+      "name_hi": "वृद्धावस्था पेंशन",
+      "description_en": "Monthly pension for senior citizens from low-income households.",
+      "description_hi": "कम आय वाले परिवारों के वरिष्ठ नागरिकों के लिए मासिक पेंशन।",
+      "benefit_en": "₹1,150–₹1,300 per month",
+      "benefit_hi": "₹1,150–₹1,300 मासिक",
+      "category": "social_security",
+      "official_url": "https://ssp.rajasthan.gov.in",
+      "apply_url": "https://sso.rajasthan.gov.in",
+      "helpline": "181",
+      "documents_en": "Age proof, Aadhaar-linked bank account, income declaration",
+      "documents_hi": "आयु प्रमाण, आधार से जुड़ा बैंक खाता, आय घोषणा",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "sch_kisan",
+      "slug": "pm-kisan",
+      "level": "central",
+      "state_code": "",
+      "name_en": "PM-KISAN",
+      "name_hi": "पीएम-किसान",
+      "description_en": "Income support for small and marginal landholding farmers.",
+      "description_hi": "छोटे और सीमांत किसानों के लिए आय सहायता।",
+      "benefit_en": "₹6,000 per year in three instalments",
+      "benefit_hi": "वर्ष में तीन किस्तों में ₹6,000",
+      "category": "agriculture",
+      "official_url": "https://pmkisan.gov.in",
+      "apply_url": "https://pmkisan.gov.in",
+      "helpline": "155261",
+      "documents_en": "Aadhaar, land record, bank passbook",
+      "documents_hi": "आधार, भूमि अभिलेख, बैंक पासबुक",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "sch_ujjwala",
+      "slug": "pm-ujjwala",
+      "level": "central",
+      "state_code": "",
+      "name_en": "PM Ujjwala Yojana (LPG connection)",
+      "name_hi": "पीएम उज्ज्वला योजना (एलपीजी कनेक्शन)",
+      "description_en": "Free LPG connection for women from below-poverty-line households.",
+      "description_hi": "गरीबी रेखा से नीचे के परिवारों की महिलाओं के लिए निःशुल्क एलपीजी कनेक्शन।",
+      "benefit_en": "Connection plus first refill free",
+      "benefit_hi": "कनेक्शन और पहला रिफिल निःशुल्क",
+      "category": "women",
+      "official_url": "https://www.pmuy.gov.in",
+      "apply_url": "https://www.pmuy.gov.in",
+      "helpline": "1800-266-6696",
+      "documents_en": "BPL ration card, Aadhaar, bank account",
+      "documents_hi": "बीपीएल राशन कार्ड, आधार, बैंक खाता",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "sch_scooty",
+      "slug": "kalakar-scooty",
+      "level": "state",
+      "state_code": "RJ",
+      "name_en": "Free scooty scheme (girl students)",
+      "name_hi": "निःशुल्क स्कूटी योजना (छात्राएँ)",
+      "description_en": "Scooty for girls scoring well in class 12 and continuing education.",
+      "description_hi": "कक्षा 12 में अच्छे अंक लाकर पढ़ाई जारी रखने वाली छात्राओं के लिए स्कूटी।",
+      "benefit_en": "One scooty",
+      "benefit_hi": "एक स्कूटी",
+      "category": "education",
+      "official_url": "https://hte.rajasthan.gov.in",
+      "apply_url": "https://sso.rajasthan.gov.in",
+      "helpline": "",
+      "documents_en": "Marksheet, admission proof, Aadhaar, domicile",
+      "documents_hi": "अंकतालिका, प्रवेश प्रमाण, आधार, मूल निवास",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "sch_lado",
+      "slug": "lado-protsahan",
+      "level": "state",
+      "state_code": "RJ",
+      "name_en": "Lado Protsahan Yojana",
+      "name_hi": "लाडो प्रोत्साहन योजना",
+      "description_en": "Savings bond for a girl child born into a family below the poverty line.",
+      "description_hi": "गरीबी रेखा से नीचे के परिवार में जन्मी बालिका के लिए बचत पत्र।",
+      "benefit_en": "₹2 lakh bond in instalments",
+      "benefit_hi": "किस्तों में ₹2 लाख का बॉन्ड",
+      "category": "women",
+      "official_url": "https://sje.rajasthan.gov.in",
+      "apply_url": "https://emitra.rajasthan.gov.in",
+      "helpline": "181",
+      "documents_en": "Birth certificate, BPL card, Aadhaar of parents",
+      "documents_hi": "जन्म प्रमाण पत्र, बीपीएल कार्ड, माता-पिता का आधार",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "sch_disability",
+      "slug": "disability-pension",
+      "level": "state",
+      "state_code": "RJ",
+      "name_en": "Disability pension",
+      "name_hi": "विकलांगता पेंशन",
+      "description_en": "Monthly pension for persons with a certified disability of 40% or more.",
+      "description_hi": "40% या अधिक प्रमाणित विकलांगता वाले व्यक्तियों के लिए मासिक पेंशन।",
+      "benefit_en": "₹1,150 per month",
+      "benefit_hi": "₹1,150 मासिक",
+      "category": "social_security",
+      "official_url": "https://sje.rajasthan.gov.in",
+      "apply_url": "https://ssp.rajasthan.gov.in",
+      "helpline": "181",
+      "documents_en": "Disability certificate, Aadhaar, bank passbook",
+      "documents_hi": "विकलांगता प्रमाण पत्र, आधार, बैंक पासबुक",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "sch_pmjay",
+      "slug": "ayushman-bharat",
+      "level": "central",
+      "state_code": "",
+      "name_en": "Ayushman Bharat (PM-JAY)",
+      "name_hi": "आयुष्मान भारत (पीएम-जय)",
+      "description_en": "Health cover of ₹5 lakh per family per year for eligible households.",
+      "description_hi": "पात्र परिवारों के लिए प्रति वर्ष ₹5 लाख का स्वास्थ्य कवर।",
+      "benefit_en": "Cashless treatment up to ₹5 lakh per year",
+      "benefit_hi": "प्रति वर्ष ₹5 लाख तक कैशलेस इलाज",
+      "category": "health",
+      "official_url": "https://pmjay.gov.in",
+      "apply_url": "https://pmjay.gov.in",
+      "helpline": "14555",
+      "documents_en": "Ration card, Aadhaar, SECC listing",
+      "documents_hi": "राशन कार्ड, आधार, एसईसीसी सूची",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "sch_kanya",
+      "slug": "kanya-dan",
+      "level": "central",
+      "state_code": "",
+      "name_en": "Kanya Dan / Sukanya Samriddhi",
+      "name_hi": "कन्या दान / सुकन्या समृद्धि",
+      "description_en": "Small savings account for a girl child under 10 years old.",
+      "description_hi": "10 वर्ष से कम बालिका के लिए लघु बचत खाता।",
+      "benefit_en": "Tax-free interest on deposits up to ₹1.5 lakh per year",
+      "benefit_hi": "प्रति वर्ष ₹1.5 लाख तक जमा पर कर-मुक्त ब्याज",
+      "category": "women",
+      "official_url": "https://www.indiapost.gov.in",
+      "apply_url": "https://www.indiapost.gov.in",
+      "helpline": "",
+      "documents_en": "Birth certificate of the girl, guardian Aadhaar, address proof",
+      "documents_hi": "बालिका का जन्म प्रमाण, संरक्षक का आधार, पता प्रमाण",
+      "verified_at": "2026-12-01"
+    }
+  ],
+  "templates": [
+    {
+      "slug": "consumer-complaint",
+      "kind": "notice",
+      "title_en": "Consumer complaint notice",
+      "title_hi": "उपभोक्ता शिकायत नोटिस",
+      "description_en": "A written notice to a seller or service provider before approaching the consumer commission.",
+      "description_hi": "उपभोक्ता आयोग जाने से पहले विक्रेता या सेवा प्रदाता को लिखित नोटिस।",
+      "legal_review_status": "approved",
+      "reviewed_by": "legal-reviewer (demo pack)",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "slug": "rti-application",
+      "kind": "application",
+      "title_en": "RTI application",
+      "title_hi": "सूचना का अधिकार आवेदन",
+      "description_en": "Ask a public authority for information under the Right to Information Act, 2005.",
+      "description_hi": "सूचना का अधिकार अधिनियम, 2005 के अंतर्गत लोक प्राधिकारी से सूचना माँगें।",
+      "legal_review_status": "approved",
+      "reviewed_by": "legal-reviewer (demo pack)",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "slug": "police-complaint",
+      "kind": "complaint",
+      "title_en": "Police complaint (written)",
+      "title_hi": "पुलिस शिकायत (लिखित)",
+      "description_en": "A written complaint for the police station diary, for a cognizable offence.",
+      "description_hi": "संज्ञेय अपराध के लिए थाना डायरी में लिखित शिकायत।",
+      "legal_review_status": "approved",
+      "reviewed_by": "legal-reviewer (demo pack)",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "slug": "leave-and-licence-rent-notice",
+      "kind": "notice",
+      "title_en": "Rent notice (leave and licence)",
+      "title_hi": "किराया नोटिस (लीव एंड लाइसेंस)",
+      "description_en": "Notice to a tenant to pay arrears or vacate a licensed premises.",
+      "description_hi": "किरायेदार को बकाया भुगतान या परिसर खाली करने का नोटिस।",
+      "legal_review_status": "approved",
+      "reviewed_by": "legal-reviewer (demo pack)",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "slug": "affidavit-general",
+      "kind": "affidavit",
+      "title_en": "General affidavit",
+      "title_hi": "सामान्य शपथ पत्र",
+      "description_en": "A sworn statement template for common declarations.",
+      "description_hi": "सामान्य घोषणाओं के लिए शपथ पत्र का मसौदा।",
+      "legal_review_status": "approved",
+      "reviewed_by": "legal-reviewer (demo pack)",
+      "verified_at": "2026-12-01"
+    },
+    {
+      "slug": "grievance-officer-letter",
+      "kind": "letter",
+      "title_en": "Letter to the grievance officer",
+      "title_hi": "शिकायत अधिकारी को पत्र",
+      "description_en": "A formal complaint to a department's grievance officer, before escalating.",
+      "description_hi": "आगे बढ़ाने से पहले विभाग के शिकायत अधिकारी को औपचारिक शिकायत।",
+      "legal_review_status": "approved",
+      "reviewed_by": "legal-reviewer (demo pack)",
+      "verified_at": "2026-12-01"
+    }
+  ],
+  "templateDetail": {
+    "consumer-complaint": {
+      "template": {
+        "slug": "consumer-complaint",
+        "kind": "notice",
+        "title_en": "Consumer complaint notice",
+        "title_hi": "उपभोक्ता शिकायत नोटिस",
+        "description_en": "A written notice to a seller or service provider before approaching the consumer commission.",
+        "description_hi": "उपभोक्ता आयोग जाने से पहले विक्रेता या सेवा प्रदाता को लिखित नोटिस।",
+        "legal_review_status": "approved",
+        "reviewed_by": "legal-reviewer (demo pack)",
+        "verified_at": "2026-12-01",
+        "body_en": "To\n{{seller_name}}\n{{seller_address}}\n\nSubject: Notice of deficiency in service / defective goods — {{product_name}}\n\nSir/Madam,\n\n1. I purchased {{product_name}} from you on {{purchase_date}} for ₹{{amount}} vide invoice {{invoice_no}}.\n2. The defect/complaint is as follows: {{complaint_detail}}\n3. I informed you on {{complaint_date}} and the matter remains unresolved.\n4. This notice calls upon you to {{relief_sought}} within fifteen (15) days of receipt.\n\nIf you fail to comply, I will be constrained to approach the District Consumer Disputes Redressal Commission under the Consumer Protection Act, 2019, at your risk as to costs.\n\nPlace: {{place}}\nDate: {{notice_date}}\n\nYours faithfully,\n{{complainant_name}}\n{{complainant_phone}}",
+        "body_hi": "सेवा में,\n{{seller_name}}\n{{seller_address}}\n\nविषय: सेवा में कमी / त्रुटिपूर्ण माल संबंधी नोटिस — {{product_name}}\n\nमहोदय/महोदया,\n\n1. मैंने {{purchase_date}} को आपसे {{product_name}} ₹{{amount}} में बिल संख्या {{invoice_no}} के माध्यम से खरीदा।\n2. शिकायत इस प्रकार है: {{complaint_detail}}\n3. मैंने {{complaint_date}} को आपको सूचित किया, पर मामला अनसुलझा है।\n4. यह नोटिस आपसे निवेदन करता है कि प्राप्ति के पंद्रह (15) दिनों के भीतर {{relief_sought}}।\n\nउपभोक्ता संरक्षण अधिनियम, 2019 के अंतर्गत ज़िला उपभोक्ता विवाद प्रतितोष आयोग में कार्यवाही की जाएगी।\n\nस्थान: {{place}}\nदिनांक: {{notice_date}}\n\nभवदीय,\n{{complainant_name}}\n{{complainant_phone}}",
+        "attestation_en": "No stamp paper is required for this notice. Send it by registered post or speed post and keep the receipt — proof of delivery matters if you later file a complaint.",
+        "attestation_hi": "इस नोटिस के लिए स्टाम्प पेपर आवश्यक नहीं। इसे पंजीकृत डाक या स्पीड पोस्ट से भेजें और रसीद रखें — बाद में शिकायत दायर करने पर डिलीवरी का प्रमाण आवश्यक है।",
+        "stamp_guidance_en": "₹0 — plain paper",
+        "stamp_guidance_hi": "₹0 — सादा कागज़",
+        "draft_notice_en": "This is a draft notice. Type it on plain paper, sign it, and keep proof of posting. LegalEase does not file or send anything for you.",
+        "draft_notice_hi": "यह मसौदा नोटिस है। इसे सादे कागज़ पर टाइप करें, हस्ताक्षर करें और डाक का प्रमाण रखें। लीगलईज़ आपकी ओर से कुछ भी दायर या भेजता नहीं है।",
+        "variables": [
+          {
+            "name": "seller_name",
+            "label_en": "Seller / service provider",
+            "label_hi": "विक्रेता / सेवा प्रदाता",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "As printed on the invoice.",
+            "help_hi": "जैसा बिल पर छपा है।"
+          },
+          {
+            "name": "seller_address",
+            "label_en": "Seller address",
+            "label_hi": "विक्रेता का पता",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "help_en": "The address you will post the notice to.",
+            "help_hi": "जिस पते पर नोटिस भेजेंगे।"
+          },
+          {
+            "name": "product_name",
+            "label_en": "Product or service",
+            "label_hi": "उत्पाद या सेवा",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "purchase_date",
+            "label_en": "Purchase date",
+            "label_hi": "खरीद की तारीख",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "amount",
+            "label_en": "Amount paid (₹)",
+            "label_hi": "भुगतान राशि (₹)",
+            "type": "number",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "invoice_no",
+            "label_en": "Invoice number",
+            "label_hi": "बिल संख्या",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "complaint_detail",
+            "label_en": "What went wrong",
+            "label_hi": "क्या गड़बड़ हुई",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "help_en": "Dates and facts, not opinions.",
+            "help_hi": "तारीखें और तथ्य, राय नहीं।"
+          },
+          {
+            "name": "complaint_date",
+            "label_en": "Date you first complained",
+            "label_hi": "पहली बार शिकायत की तारीख",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "relief_sought",
+            "label_en": "What you want",
+            "label_hi": "आप क्या चाहते हैं",
+            "type": "enum",
+            "required": true,
+            "options": [
+              "refund the amount paid",
+              "replace the product",
+              "repair the product",
+              "pay compensation for the loss"
+            ],
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "place",
+            "label_en": "Place",
+            "label_hi": "स्थान",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "notice_date",
+            "label_en": "Notice date",
+            "label_hi": "नोटिस की तारीख",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "complainant_name",
+            "label_en": "Your name",
+            "label_hi": "आपका नाम",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "complainant_phone",
+            "label_en": "Your phone",
+            "label_hi": "आपका फ़ोन",
+            "type": "text",
+            "required": false,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          }
+        ]
+      }
+    },
+    "rti-application": {
+      "template": {
+        "slug": "rti-application",
+        "kind": "application",
+        "title_en": "RTI application",
+        "title_hi": "सूचना का अधिकार आवेदन",
+        "description_en": "Ask a public authority for information under the Right to Information Act, 2005.",
+        "description_hi": "सूचना का अधिकार अधिनियम, 2005 के अंतर्गत लोक प्राधिकारी से सूचना माँगें।",
+        "legal_review_status": "approved",
+        "reviewed_by": "legal-reviewer (demo pack)",
+        "verified_at": "2026-12-01",
+        "body_en": "To\nThe Public Information Officer\n{{authority_name}}\n{{authority_address}}\n\nSubject: Application under the Right to Information Act, 2005\n\n1. Full name of applicant: {{applicant_name}}\n2. Address: {{applicant_address}}\n3. Particulars of information required:\n{{information_sought}}\n4. Period to which the information relates: {{period}}\n5. I am a citizen of India and am entitled to seek this information.\n6. The prescribed fee of ₹{{fee}} is enclosed by {{payment_mode}}.\n\nIf the information is not supplied within thirty days, I will prefer a first appeal as provided under Section 19(1).\n\nPlace: {{place}}\nDate: {{application_date}}\n\n{{applicant_name}}\n{{applicant_phone}}",
+        "body_hi": "सेवा में,\nलोक सूचना अधिकारी\n{{authority_name}}\n{{authority_address}}\n\nविषय: सूचना का अधिकार अधिनियम, 2005 के अंतर्गत आवेदन\n\n1. आवेदक का पूरा नाम: {{applicant_name}}\n2. पता: {{applicant_address}}\n3. अपेक्षित सूचना का विवरण:\n{{information_sought}}\n4. सूचना का अवधि: {{period}}\n5. मैं भारत का नागरिक हूँ और यह सूचना पाने का अधिकारी हूँ।\n6. निर्धारित शुल्क ₹{{fee}} {{payment_mode}} से संलग्न है।\n\nयदि तीस दिन में सूचना नहीं मिली तो धारा 19(1) के अंतर्गत प्रथम अपील की जाएगी।\n\nस्थान: {{place}}\nदिनांक: {{application_date}}\n\n{{applicant_name}}\n{{applicant_phone}}",
+        "attestation_en": "₹10 court fee stamp or the state e-payment receipt. Send by registered post or submit online; keep the acknowledgement.",
+        "attestation_hi": "₹10 न्यायालय शुल्क टिकट या राज्य की ई-भुगतान रसीद। पंजीकृत डाक से भेजें या ऑनलाइन जमा करें; पावती रखें।",
+        "stamp_guidance_en": "₹10 court fee stamp",
+        "stamp_guidance_hi": "₹10 न्यायालय शुल्क टिकट",
+        "draft_notice_en": "This is a draft application. LegalEase does not submit it to any authority.",
+        "draft_notice_hi": "यह मसौदा आवेदन है। लीगलईज़ इसे किसी प्राधिकारी को जमा नहीं करता।",
+        "variables": [
+          {
+            "name": "authority_name",
+            "label_en": "Public authority",
+            "label_hi": "लोक प्राधिकारी",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "The department that holds the information.",
+            "help_hi": "जिस विभाग के पास सूचना है।"
+          },
+          {
+            "name": "authority_address",
+            "label_en": "Authority address",
+            "label_hi": "प्राधिकारी का पता",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "applicant_name",
+            "label_en": "Your name",
+            "label_hi": "आपका नाम",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "applicant_address",
+            "label_en": "Your address",
+            "label_hi": "आपका पता",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "information_sought",
+            "label_en": "Information sought",
+            "label_hi": "अपेक्षित सूचना",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "help_en": "Be specific: file numbers, dates, names of documents.",
+            "help_hi": "स्पष्ट रहें: फ़ाइल संख्या, तारीखें, दस्तावेज़ों के नाम।"
+          },
+          {
+            "name": "period",
+            "label_en": "Period",
+            "label_hi": "अवधि",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "e.g. April 2024 to March 2025",
+            "help_hi": "जैसे अप्रैल 2024 से मार्च 2025"
+          },
+          {
+            "name": "fee",
+            "label_en": "Fee paid (₹)",
+            "label_hi": "भुगतान शुल्क (₹)",
+            "type": "number",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "payment_mode",
+            "label_en": "Payment mode",
+            "label_hi": "भुगतान माध्यम",
+            "type": "enum",
+            "required": true,
+            "options": [
+              "court fee stamp",
+              "treasury challan",
+              "online payment receipt"
+            ],
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "place",
+            "label_en": "Place",
+            "label_hi": "स्थान",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "application_date",
+            "label_en": "Application date",
+            "label_hi": "आवेदन की तारीख",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "applicant_phone",
+            "label_en": "Your phone",
+            "label_hi": "आपका फ़ोन",
+            "type": "text",
+            "required": false,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          }
+        ]
+      }
+    },
+    "police-complaint": {
+      "template": {
+        "slug": "police-complaint",
+        "kind": "complaint",
+        "title_en": "Police complaint (written)",
+        "title_hi": "पुलिस शिकायत (लिखित)",
+        "description_en": "A written complaint for the police station diary, for a cognizable offence.",
+        "description_hi": "संज्ञेय अपराध के लिए थाना डायरी में लिखित शिकायत।",
+        "legal_review_status": "approved",
+        "reviewed_by": "legal-reviewer (demo pack)",
+        "verified_at": "2026-12-01",
+        "body_en": "To\nThe Station House Officer\n{{police_station}}\n\nSubject: Written complaint regarding {{offence_nature}}\n\nRespected Sir/Madam,\n\n1. My name is {{complainant_name}}, resident of {{complainant_address}}, contact {{complainant_phone}}.\n2. On {{incident_date}} at about {{incident_time}}, at {{incident_place}}, the following happened:\n{{incident_detail}}\n3. The persons involved, as far as I know, are: {{persons_involved}}\n4. I request that this complaint be registered and that I be given a copy of the FIR / complaint receipt.\n\nI am aware that giving false information is punishable under the law.\n\nPlace: {{place}}\nDate: {{complaint_date}}\n\n{{complainant_name}}",
+        "body_hi": "सेवा में,\nथाना प्रभारी\n{{police_station}}\n\nविषय: {{offence_nature}} के संबंध में लिखित शिकायत\n\nमहोदय/महोदया,\n\n1. मेरा नाम {{complainant_name}} है, निवासी {{complainant_address}}, संपर्क {{complainant_phone}}।\n2. {{incident_date}} को लगभग {{incident_time}} बजे, {{incident_place}} पर निम्नलिखित हुआ:\n{{incident_detail}}\n3. जिन व्यक्तियों का मुझे ज्ञान है: {{persons_involved}}\n4. निवेदन है कि यह शिकायत दर्ज की जाए और मुझे एफ़आईआर / शिकायत रसीद की प्रति दी जाए।\n\nमैं जानता/जानती हूँ कि झूठी सूचना देना दंडनीय है।\n\nस्थान: {{place}}\nदिनांक: {{complaint_date}}\n\n{{complainant_name}}",
+        "attestation_en": "Sign each page. Ask for a stamped copy of your complaint — that receipt is the proof that it was filed.",
+        "attestation_hi": "हर पृष्ठ पर हस्ताक्षर करें। शिकायत की मुहर लगी प्रति माँगें — वही दर्ज होने का प्रमाण है।",
+        "stamp_guidance_en": "₹0 — plain paper",
+        "stamp_guidance_hi": "₹0 — सादा कागज़",
+        "draft_notice_en": "This is a draft complaint. Submit it at the police station yourself; LegalEase does not file anything.",
+        "draft_notice_hi": "यह मसौदा शिकायत है। इसे स्वयं थाने में दें; लीगलईज़ कुछ भी दर्ज नहीं करता।",
+        "variables": [
+          {
+            "name": "police_station",
+            "label_en": "Police station",
+            "label_hi": "पुलिस थाना",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "complainant_name",
+            "label_en": "Your name",
+            "label_hi": "आपका नाम",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "complainant_address",
+            "label_en": "Your address",
+            "label_hi": "आपका पता",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "complainant_phone",
+            "label_en": "Your phone",
+            "label_hi": "आपका फ़ोन",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "offence_nature",
+            "label_en": "Nature of offence",
+            "label_hi": "अपराध की प्रकृति",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "e.g. theft of a mobile phone",
+            "help_hi": "जैसे मोबाइल फ़ोन की चोरी"
+          },
+          {
+            "name": "incident_date",
+            "label_en": "Date of incident",
+            "label_hi": "घटना की तारीख",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "incident_time",
+            "label_en": "Time of incident",
+            "label_hi": "घटना का समय",
+            "type": "text",
+            "required": false,
+            "options": null,
+            "help_en": "Approximate is fine.",
+            "help_hi": "अनुमानित भी ठीक है।"
+          },
+          {
+            "name": "incident_place",
+            "label_en": "Place of incident",
+            "label_hi": "घटना का स्थान",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "incident_detail",
+            "label_en": "What happened",
+            "label_hi": "क्या हुआ",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "help_en": "Only what you saw or experienced.",
+            "help_hi": "केवल जो आपने देखा या भोगा।"
+          },
+          {
+            "name": "persons_involved",
+            "label_en": "Persons involved",
+            "label_hi": "शामिल व्यक्ति",
+            "type": "textarea",
+            "required": false,
+            "options": null,
+            "help_en": "Names or descriptions.",
+            "help_hi": "नाम या विवरण।"
+          },
+          {
+            "name": "place",
+            "label_en": "Place",
+            "label_hi": "स्थान",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "complaint_date",
+            "label_en": "Date",
+            "label_hi": "दिनांक",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          }
+        ]
+      }
+    },
+    "leave-and-licence-rent-notice": {
+      "template": {
+        "slug": "leave-and-licence-rent-notice",
+        "kind": "notice",
+        "title_en": "Rent notice (leave and licence)",
+        "title_hi": "किराया नोटिस (लीव एंड लाइसेंस)",
+        "description_en": "Notice to a tenant to pay arrears or vacate a licensed premises.",
+        "description_hi": "किरायेदार को बकाया भुगतान या परिसर खाली करने का नोटिस।",
+        "legal_review_status": "approved",
+        "reviewed_by": "legal-reviewer (demo pack)",
+        "verified_at": "2026-12-01",
+        "body_en": "To\n{{tenant_name}}\n{{premises_address}}\n\nSubject: Notice under the leave and licence agreement dated {{agreement_date}}\n\n1. You occupy the premises described above as a licensee under the agreement dated {{agreement_date}} at a monthly licence fee of ₹{{monthly_rent}}.\n2. Licence fee for the period {{arrears_period}} amounting to ₹{{arrears_amount}} remains unpaid despite requests.\n3. Through this notice I call upon you to pay the arrears and vacate the premises by {{vacate_by}}.\n4. If you do not comply, I will take such legal proceedings as are available, including under the Rajasthan Rent Control Act.\n\nPlace: {{place}}\nDate: {{notice_date}}\n\n{{landlord_name}}\n{{landlord_phone}}",
+        "body_hi": "सेवा में,\n{{tenant_name}}\n{{premises_address}}\n\nविषय: दिनांक {{agreement_date}} के लीव एंड लाइसेंस अनुबंध के अंतर्गत नोटिस\n\n1. आप उपरोक्त परिसर में दिनांक {{agreement_date}} के अनुबंध के अंतर्गत ₹{{monthly_rent}} मासिक लाइसेंस शुल्क पर किरायेदार हैं।\n2. {{arrears_period}} की अवधि का ₹{{arrears_amount}} लाइसेंस शुल्क बार-बार कहे जाने पर भी अदा नहीं किया गया।\n3. इस नोटिस से आपसे अपेक्षा है कि बकाया अदा करें और {{vacate_by}} तक परिसर खाली करें।\n4. अनुपालन न होने पर राजस्थान किराया नियंत्रण अधिनियम सहित उपलब्ध कानूनी कार्यवाही की जाएगी।\n\nस्थान: {{place}}\nदिनांक: {{notice_date}}\n\n{{landlord_name}}\n{{landlord_phone}}",
+        "attestation_en": "Send by registered post acknowledgement due. If the agreement is unregistered, keep the original plus the postal receipt.",
+        "attestation_hi": "पंजीकृत डाक पावती के साथ भेजें। यदि अनुबंध अपंजीकृत है तो मूल प्रति और डाक रसीद रखें।",
+        "stamp_guidance_en": "₹0 — plain paper (not a court pleading)",
+        "stamp_guidance_hi": "₹0 — सादा कागज़ (न्यायालयीन अभिवचन नहीं)",
+        "draft_notice_en": "This is a draft notice. A lawyer should review it if the tenancy is disputed.",
+        "draft_notice_hi": "यह मसौदा नोटिस है। किरायेदारी विवादित हो तो वकील से जाँच कराएँ।",
+        "variables": [
+          {
+            "name": "tenant_name",
+            "label_en": "Tenant name",
+            "label_hi": "किरायेदार का नाम",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "premises_address",
+            "label_en": "Premises address",
+            "label_hi": "परिसर का पता",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "agreement_date",
+            "label_en": "Agreement date",
+            "label_hi": "अनुबंध की तारीख",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "monthly_rent",
+            "label_en": "Monthly licence fee (₹)",
+            "label_hi": "मासिक शुल्क (₹)",
+            "type": "number",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "arrears_period",
+            "label_en": "Arrears period",
+            "label_hi": "बकाया अवधि",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "e.g. January to April 2026",
+            "help_hi": "जैसे जनवरी से अप्रैल 2026"
+          },
+          {
+            "name": "arrears_amount",
+            "label_en": "Arrears amount (₹)",
+            "label_hi": "बकाया राशि (₹)",
+            "type": "number",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "vacate_by",
+            "label_en": "Vacate by",
+            "label_hi": "कब तक खाली करें",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "help_en": "Give reasonable time — 15 to 30 days is usual.",
+            "help_hi": "उचित समय दें — सामान्यतः 15 से 30 दिन।"
+          },
+          {
+            "name": "place",
+            "label_en": "Place",
+            "label_hi": "स्थान",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "notice_date",
+            "label_en": "Notice date",
+            "label_hi": "नोटिस की तारीख",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "landlord_name",
+            "label_en": "Your name",
+            "label_hi": "आपका नाम",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "landlord_phone",
+            "label_en": "Your phone",
+            "label_hi": "आपका फ़ोन",
+            "type": "text",
+            "required": false,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          }
+        ]
+      }
+    },
+    "affidavit-general": {
+      "template": {
+        "slug": "affidavit-general",
+        "kind": "affidavit",
+        "title_en": "General affidavit",
+        "title_hi": "सामान्य शपथ पत्र",
+        "description_en": "A sworn statement template for common declarations.",
+        "description_hi": "सामान्य घोषणाओं के लिए शपथ पत्र का मसौदा।",
+        "legal_review_status": "approved",
+        "reviewed_by": "legal-reviewer (demo pack)",
+        "verified_at": "2026-12-01",
+        "body_en": "IN THE COURT OF THE NOTARY PUBLIC, {{district}}, RAJASTHAN\n\nAFFIDAVIT\n\nI, {{deponent_name}}, aged {{age}} years, son/daughter of {{father_name}}, resident of {{address}}, do hereby solemnly affirm and state on oath as follows:\n\n1. That I am the deponent named above and am competent to swear this affidavit.\n2. That {{statement}}\n3. That the facts stated above are true to the best of my knowledge and belief, and nothing material has been concealed.\n\nDEPONENT\n{{deponent_name}}\n\nVERIFICATION\n\nVerified at {{place}} on this {{affidavit_date}} that the contents of the above affidavit are true and correct to my knowledge.\n\nDEPONENT",
+        "body_hi": "नोटरी पब्लिक, {{district}}, राजस्थान के समक्ष\n\nशपथ पत्र\n\nमैं, {{deponent_name}}, आयु {{age}} वर्ष, पुत्र/पुत्री श्री {{father_name}}, निवासी {{address}}, शपथपूर्वक निम्नलिखित कथन करता/करती हूँ:\n\n1. कि मैं ऊपर नामित शपथकर्ता हूँ और यह शपथ पत्र देने के योग्य हूँ।\n2. कि {{statement}}\n3. कि उपरोक्त तथ्य मेरी जानकारी और विश्वास के अनुसार सत्य हैं और कोई आवश्यक बात छिपाई नहीं गई।\n\nशपथकर्ता\n{{deponent_name}}\n\nसत्यापन\n\n{{place}} पर दिनांक {{affidavit_date}} को सत्यापित किया कि उपरोक्त शपथ पत्र की विषय-वस्तु मेरी जानकारी के अनुसार सत्य है।\n\nशपथकर्ता",
+        "attestation_en": "Must be sworn before a notary. Carry Aadhaar and a passport-size photograph. The notary will sign and stamp each page.",
+        "attestation_hi": "नोटरी के समक्ष शपथ लेना आवश्यक है। आधार और पासपोर्ट आकार का फ़ोटो लाएँ। नोटरी हर पृष्ठ पर हस्ताक्षर और मुहर लगाएगा।",
+        "stamp_guidance_en": "₹10–₹50 stamp paper depending on the district",
+        "stamp_guidance_hi": "ज़िले के अनुसार ₹10–₹50 स्टाम्प पेपर",
+        "draft_notice_en": "An affidavit is only valid once sworn before a notary. LegalEase cannot notarise anything.",
+        "draft_notice_hi": "शपथ पत्र नोटरी के समक्ष शपथ लेने पर ही मान्य होता है। लीगलईज़ कुछ भी सत्यापित नहीं कर सकता।",
+        "variables": [
+          {
+            "name": "district",
+            "label_en": "District",
+            "label_hi": "ज़िला",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "deponent_name",
+            "label_en": "Your full name",
+            "label_hi": "आपका पूरा नाम",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "age",
+            "label_en": "Age",
+            "label_hi": "आयु",
+            "type": "number",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "father_name",
+            "label_en": "Father's / mother's name",
+            "label_hi": "पिता / माता का नाम",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "address",
+            "label_en": "Address",
+            "label_hi": "पता",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "statement",
+            "label_en": "What you are declaring",
+            "label_hi": "आप क्या घोषित कर रहे हैं",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "help_en": "One clear fact per sentence.",
+            "help_hi": "प्रति वाक्य एक स्पष्ट तथ्य।"
+          },
+          {
+            "name": "place",
+            "label_en": "Place",
+            "label_hi": "स्थान",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "affidavit_date",
+            "label_en": "Date",
+            "label_hi": "दिनांक",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          }
+        ]
+      }
+    },
+    "grievance-officer-letter": {
+      "template": {
+        "slug": "grievance-officer-letter",
+        "kind": "letter",
+        "title_en": "Letter to the grievance officer",
+        "title_hi": "शिकायत अधिकारी को पत्र",
+        "description_en": "A formal complaint to a department's grievance officer, before escalating.",
+        "description_hi": "आगे बढ़ाने से पहले विभाग के शिकायत अधिकारी को औपचारिक शिकायत।",
+        "legal_review_status": "approved",
+        "reviewed_by": "legal-reviewer (demo pack)",
+        "verified_at": "2026-12-01",
+        "body_en": "To\nThe Grievance Officer\n{{department_name}}\n{{department_address}}\n\nSubject: Complaint regarding {{subject_line}} (reference {{reference_no}})\n\nSir/Madam,\n\n1. I, {{complainant_name}}, resident of {{complainant_address}}, applied for {{service_name}} on {{applied_on}} vide reference {{reference_no}}.\n2. The application has not been decided within the prescribed period. The position is: {{current_status}}\n3. I request that the matter be examined and a written decision communicated to me within fifteen days.\n\nI intend to escalate this to the appellate authority if no reply is received.\n\nPlace: {{place}}\nDate: {{letter_date}}\n\n{{complainant_name}}\n{{complainant_phone}}",
+        "body_hi": "सेवा में,\nशिकायत अधिकारी\n{{department_name}}\n{{department_address}}\n\nविषय: {{subject_line}} संबंधी शिकायत (संदर्भ {{reference_no}})\n\nमहोदय/महोदया,\n\n1. मैं, {{complainant_name}}, निवासी {{complainant_address}}, ने {{applied_on}} को {{service_name}} के लिए संदर्भ {{reference_no}} पर आवेदन किया।\n2. निर्धारित अवधि में आवेदन पर निर्णय नहीं हुआ। स्थिति यह है: {{current_status}}\n3. निवेदन है कि मामले की जाँच कर पंद्रह दिनों में लिखित निर्णय दिया जाए।\n\nउत्तर न मिलने पर अपीलीय प्राधिकारी के समक्ष अपील की जाएगी।\n\nस्थान: {{place}}\nदिनांक: {{letter_date}}\n\n{{complainant_name}}\n{{complainant_phone}}",
+        "attestation_en": "Submit in person at the receiving counter and get a stamped acknowledgement, or send by registered post.",
+        "attestation_hi": "व्यक्तिगत रूप से प्राप्ति काउंटर पर जमा कर मुहर लगी पावती लें, या पंजीकृत डाक से भेजें।",
+        "stamp_guidance_en": "₹0 — plain paper",
+        "stamp_guidance_hi": "₹0 — सादा कागज़",
+        "draft_notice_en": "This is a draft letter. LegalEase does not send it or follow up for you.",
+        "draft_notice_hi": "यह मसौदा पत्र है। लीगलईज़ इसे भेजता नहीं और अनुसरण नहीं करता।",
+        "variables": [
+          {
+            "name": "department_name",
+            "label_en": "Department",
+            "label_hi": "विभाग",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "department_address",
+            "label_en": "Department address",
+            "label_hi": "विभाग का पता",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "subject_line",
+            "label_en": "Subject",
+            "label_hi": "विषय",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "Short and factual.",
+            "help_hi": "संक्षिप्त और तथ्यात्मक।"
+          },
+          {
+            "name": "reference_no",
+            "label_en": "Application reference",
+            "label_hi": "आवेदन संदर्भ",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "complainant_name",
+            "label_en": "Your name",
+            "label_hi": "आपका नाम",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "complainant_address",
+            "label_en": "Your address",
+            "label_hi": "आपका पता",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "service_name",
+            "label_en": "Service applied for",
+            "label_hi": "जिस सेवा के लिए आवेदन",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "applied_on",
+            "label_en": "Applied on",
+            "label_hi": "आवेदन की तारीख",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "current_status",
+            "label_en": "Current status",
+            "label_hi": "वर्तमान स्थिति",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "place",
+            "label_en": "Place",
+            "label_hi": "स्थान",
+            "type": "text",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "letter_date",
+            "label_en": "Date",
+            "label_hi": "दिनांक",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          },
+          {
+            "name": "complainant_phone",
+            "label_en": "Your phone",
+            "label_hi": "आपका फ़ोन",
+            "type": "text",
+            "required": false,
+            "options": null,
+            "help_en": "",
+            "help_hi": ""
+          }
+        ]
+      }
+    }
+  },
+  "vendors": [
+    {
+      "id": "vd_1",
+      "name": "Notary office — Jalupura (sample listing)",
+      "kind": "notary",
+      "district": "Jaipur",
+      "address_en": "Near Jalupura police station, Jaipur",
+      "address_hi": "जालूपुरा थाना के पास, जयपुर",
+      "phone": "0141-0000001",
+      "hours": "Mon–Sat, 10:00–17:00",
+      "licence_no": "RJ-NOT-0001",
+      "source_url": "https://notary.rajasthan.gov.in",
+      "verified_at": "2026-12-01",
+      "officially_verified": false,
+      "verification_note_en": "Sample listing created for the demo pack. LegalEase has not checked this against the notary register.",
+      "verification_note_hi": "डेमो पैक के लिए बनाई गई नमूना प्रविष्टि। लीगलईज़ ने इसे नोटरी रजिस्टर से नहीं मिलाया।",
+      "owner_user_id": "usr_79f4721ef51e"
+    },
+    {
+      "id": "vd_2",
+      "name": "Stamp vendor — Collectorate (sample listing)",
+      "kind": "stamp_vendor",
+      "district": "Jaipur",
+      "address_en": "Collectorate compound, Jaipur",
+      "address_hi": "कलेक्ट्रेट परिसर, जयपुर",
+      "phone": "0141-0000002",
+      "hours": "Mon–Fri, 10:00–16:00",
+      "licence_no": "RJ-STP-0002",
+      "source_url": "https://rajasthan.gov.in",
+      "verified_at": "2026-12-01",
+      "officially_verified": false,
+      "verification_note_en": "Sample listing. Stamp paper stock numbers change daily; nothing here is a guarantee.",
+      "verification_note_hi": "नमूना प्रविष्टि। स्टाम्प पेपर स्टॉक नंबर प्रतिदिन बदलते हैं; यह कोई गारंटी नहीं।",
+      "owner_user_id": "usr_51c5a09cc025"
+    },
+    {
+      "id": "vd_3",
+      "name": "CSC — Kota North (sample listing)",
+      "kind": "csc",
+      "district": "Kota",
+      "address_en": "Talwandi, Kota",
+      "address_hi": "तलवंडी, कोटा",
+      "phone": "0744-0000003",
+      "hours": "Mon–Sat, 09:00–19:00",
+      "licence_no": "CSC-RJ-0003",
+      "source_url": "https://csc.gov.in",
+      "verified_at": "2026-12-01",
+      "officially_verified": false,
+      "verification_note_en": "Sample listing, not a recommendation.",
+      "verification_note_hi": "नमूना प्रविष्टि, सिफ़ारिश नहीं।"
+    },
+    {
+      "id": "vd_4",
+      "name": "e-Mitra kiosk — Udaipur (sample listing)",
+      "kind": "emitra_kiosk",
+      "district": "Udaipur",
+      "address_en": "Sector 4, Udaipur",
+      "address_hi": "सेक्टर 4, उदयपुर",
+      "phone": "0294-0000004",
+      "hours": "Mon–Sat, 10:00–18:00",
+      "licence_no": "EMT-0004",
+      "source_url": "https://emitra.rajasthan.gov.in",
+      "verified_at": "2026-12-01",
+      "officially_verified": false,
+      "verification_note_en": "Sample listing. e-Mitra charges a service fee set by the kiosk.",
+      "verification_note_hi": "नमूना प्रविष्टि। ई-मित्र सेवा शुल्क कियोस्क तय करता है।"
+    },
+    {
+      "id": "vd_5",
+      "name": "Notary office — Bikaner (sample listing)",
+      "kind": "notary",
+      "district": "Bikaner",
+      "address_en": "Near Court Road, Bikaner",
+      "address_hi": "कोर्ट रोड के पास, बीकानेर",
+      "phone": "0151-0000005",
+      "hours": "Mon–Sat, 10:30–17:30",
+      "licence_no": "RJ-NOT-0005",
+      "source_url": "https://notary.rajasthan.gov.in",
+      "verified_at": "2026-12-01",
+      "officially_verified": false,
+      "verification_note_en": "Sample listing.",
+      "verification_note_hi": "नमूना प्रविष्टि।"
+    },
+    {
+      "id": "vd_6",
+      "name": "CSC — Jaipur East (sample listing)",
+      "kind": "csc",
+      "district": "Jaipur",
+      "address_en": "Jagatpura, Jaipur",
+      "address_hi": "जगतपुरा, जयपुर",
+      "phone": "0141-0000006",
+      "hours": "Mon–Sat, 09:30–18:30",
+      "licence_no": "CSC-RJ-0006",
+      "source_url": "https://csc.gov.in",
+      "verified_at": "2026-12-01",
+      "officially_verified": false,
+      "verification_note_en": "Sample listing.",
+      "verification_note_hi": "नमूना प्रविष्टि।"
+    }
+  ],
+  "quickQuestions": {
+    "en": [
+      "A shop refuses to give a refund. What can I do?",
+      "How do I file an RTI application?",
+      "My employer has not paid my salary.",
+      "I got an SMS asking for my OTP.",
+      "What does a domicile certificate require?"
+    ],
+    "hi": [
+      "दुकान रिफ़ंड देने से मना कर रही है। क्या करूँ?",
+      "आरटीआई आवेदन कैसे करें?",
+      "मेरे नियोक्ता ने वेतन नहीं दिया।",
+      "मुझे ओटीपी माँगने वाला एसएमएस आया।",
+      "मूल निवास प्रमाण पत्र के लिए क्या चाहिए?"
+    ]
+  },
+  "applications": [
+    {
+      "id": "app_4527f5ca1c28",
+      "owner_id": "usr_67abdc038344",
+      "service_slug": "domicile-certificate",
+      "service_name": "Domicile certificate",
+      "state_code": "RJ",
+      "reference_no": "EMT-2026-00931",
+      "channel": "e-Mitra kiosk",
+      "status": "under_verification",
+      "status_source": "user reported",
+      "submitted_on": "2026-11-27",
+      "expected_by": "2026-12-12",
+      "notes": "Kiosk said verification is pending at the tehsil.",
+      "created_at": "2026-12-05T15:27:13.121Z",
+      "updated_at": "2026-12-05T15:27:13.121Z"
+    },
+    {
+      "id": "app_d081f1f1cb27",
+      "owner_id": "usr_67abdc038344",
+      "service_slug": "domicile-certificate",
+      "service_name": "Domicile certificate",
+      "state_code": "RJ",
+      "reference_no": "EMT-DEMO-00931",
+      "channel": "e-Mitra kiosk",
+      "status": "submitted",
+      "status_source": "user reported",
+      "submitted_on": "2026-11-27",
+      "expected_by": "2026-12-12",
+      "notes": "Kiosk said tehsil verification is pending. Status reported by the citizen, not by the department.",
+      "created_at": "2026-12-05T15:27:15.195Z",
+      "updated_at": "2026-12-05T15:27:15.195Z"
+    }
+  ],
+  "reminders": [
+    {
+      "id": "rem_185cffb1db3d",
+      "owner_id": "usr_67abdc038344",
+      "title": "Collect the domicile certificate from e-Mitra",
+      "kind": "collect",
+      "due_on": "2026-12-12",
+      "ref_type": "application",
+      "ref_id": "app_4527f5ca1c28",
+      "status": "pending",
+      "created_at": "2026-12-05T15:27:13.121Z"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc_04f518557b46",
+      "template_slug": "consumer-complaint",
+      "title": "Consumer complaint — defective phone",
+      "language": "en",
+      "status": "draft",
+      "version": 1,
+      "content_hash": "af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf",
+      "disclaimer_ack": false,
+      "created_at": "2026-12-05T15:27:13.120Z",
+      "updated_at": "2026-12-05T15:27:13.120Z"
+    }
+  ],
+  "documentDetail": {
+    "document": {
+      "id": "doc_04f518557b46",
+      "owner_id": "usr_67abdc038344",
+      "template_slug": "consumer-complaint",
+      "title": "Consumer complaint — defective phone",
+      "language": "en",
+      "status": "draft",
+      "version": 1,
+      "content_hash": "af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf",
+      "fields": {
+        "seller_name": "Mobile World",
+        "seller_address": "Shop 12, Main Market, Kota",
+        "product_name": "Smartphone (128 GB)",
+        "purchase_date": "2026-10-02",
+        "amount": "18999",
+        "invoice_no": "INV-4621",
+        "complaint_detail": "The screen developed vertical lines within nine days of purchase. The seller refused a replacement.",
+        "complaint_date": "2026-10-14",
+        "relief_sought": "replace the product",
+        "place": "Kota",
+        "notice_date": "2026-12-04",
+        "complainant_name": "Demo Citizen",
+        "complainant_phone": "98XXXXXX12"
+      },
+      "content_md": "*** DRAFT — NOT LEGALLY VALID ***\nGenerated by LegalEase AI. This is a draft, not a legal document.\nPrint on the required stamp paper, sign, and get it attested where the law requires.\nTo\nMobile World\nShop 12, Main Market, Kota\n\nSubject: Notice of deficiency in service / defective goods — Smartphone (128 GB)\n\nSir/Madam,\n\n1. I purchased Smartphone (128 GB) from you on 2026-10-02 for ₹18999 vide invoice INV-4621.\n2. The defect/complaint is as follows: The screen developed vertical lines within nine days of purchase. The seller refused a replacement.\n3. I informed you on 2026-10-14 and the matter remains unresolved.\n4. This notice calls upon you to replace the product within fifteen (15) days of receipt.\n\nIf you fail to comply, I will be constrained to approach the District Consumer Disputes Redressal Commission under the Consumer Protection Act, 2019, at your risk as to costs.\n\nPlace: Kota\nDate: 2026-12-04\n\nYours faithfully,\nDemo Citizen\n98XXXXXX12\n\n---\nNo stamp paper is required for this notice. Send it by registered post or speed post and keep the receipt — proof of delivery matters if you later file a complaint.\n₹0 — plain paper",
+      "disclaimer_ack": false,
+      "created_at": "2026-12-05T15:27:13.120Z",
+      "updated_at": "2026-12-05T15:27:13.120Z"
+    }
+  },
+  "integrityRecords": [
+    {
+      "id": "int_1f93d153f15c",
+      "owner_id": "usr_67abdc038344",
+      "label": "Aadhaar — sample copy",
+      "sha256": "948946bc435f9d4ea074f0c4e96cffae0486b4c6421f32412dab6da0bcbaadad",
+      "size_bytes": 130,
+      "file_name": "aadhaar-sample.txt",
+      "created_at": "2026-11-30"
+    },
+    {
+      "id": "int_c9e2be2ebb2f",
+      "owner_id": "usr_67abdc038344",
+      "label": "Aadhaar — synthetic sample",
+      "sha256": "5d4c10f26c0501f7ef4914e8be37e88da42c4d7cfecfcfaf161f0d07956dab99",
+      "size_bytes": 289,
+      "file_name": "aadhaar-sample.txt",
+      "created_at": "2026-12-05T15:27:15.206Z"
+    }
+  ],
+  "scans": [
+    {
+      "id": "scn_dd3a09a6e3e8",
+      "owner_id": "usr_67abdc038344",
+      "scan_type": "message",
+      "input_preview": "Dear customer your electricity will be disconnected, share OTP with officer 98XXXXXX12",
+      "verdict": "critical",
+      "risk_score": 75,
+      "created_at": "2026-12-04"
+    }
+  ],
+  "vault": {
+    "status": {
+      "unlocked": true,
+      "item_count": 2
+    },
+    "items": [
+      {
+        "id": "vit_74dbbfe20815",
+        "title": "Aadhaar — sample copy",
+        "category": "identity",
+        "file_name": "aadhaar-sample.txt",
+        "mime": "text/plain",
+        "size_bytes": 130,
+        "sha256": "948946bc435f9d4ea074f0c4e96cffae0486b4c6421f32412dab6da0bcbaadad",
+        "issued_on": "2019-06-14",
+        "expires_on": "",
+        "expiry_source": "none",
+        "scan_status": "unavailable",
+        "created_at": "2026-12-05T15:27:13.120Z"
+      },
+      {
+        "id": "vit_ae3a9746a3cc",
+        "title": "Aadhaar — synthetic sample",
+        "category": "identity",
+        "file_name": "aadhaar-sample.txt",
+        "mime": "text/plain",
+        "size_bytes": 289,
+        "sha256": "5d4c10f26c0501f7ef4914e8be37e88da42c4d7cfecfcfaf161f0d07956dab99",
+        "issued_on": "2019-06-14",
+        "expires_on": "2027-01-19",
+        "expiry_source": "user provided",
+        "scan_status": "unavailable",
+        "created_at": "2026-12-05T15:27:15.203Z",
+        "days_to_expiry": 45
+      }
+    ],
+    "categories": [
+      {
+        "code": "identity",
+        "en": "Identity",
+        "hi": "पहचान"
+      },
+      {
+        "code": "certificate",
+        "en": "Certificates",
+        "hi": "प्रमाण पत्र"
+      },
+      {
+        "code": "property",
+        "en": "Property",
+        "hi": "संपत्ति"
+      },
+      {
+        "code": "education",
+        "en": "Education",
+        "hi": "शिक्षा"
+      },
+      {
+        "code": "medical",
+        "en": "Medical",
+        "hi": "चिकित्सा"
+      },
+      {
+        "code": "other",
+        "en": "Other",
+        "hi": "अन्य"
+      }
+    ],
+    "expiring": [
+      {
+        "id": "vit_ae3a9746a3cc",
+        "title": "Aadhaar — synthetic sample",
+        "category": "identity",
+        "file_name": "aadhaar-sample.txt",
+        "mime": "text/plain",
+        "size_bytes": 289,
+        "sha256": "5d4c10f26c0501f7ef4914e8be37e88da42c4d7cfecfcfaf161f0d07956dab99",
+        "issued_on": "2019-06-14",
+        "expires_on": "2027-01-19",
+        "expiry_source": "user provided",
+        "scan_status": "unavailable",
+        "created_at": "2026-12-05T15:27:15.203Z",
+        "days_to_expiry": 45
+      }
+    ]
+  },
+  "trace": {
+    "sources": [
+      {
+        "code": "own_fingerprint",
+        "enabled": true,
+        "covers_private_accounts": false,
+        "name_en": "Fingerprint match",
+        "name_hi": "फिंगरप्रिंट मिलान",
+        "description_en": "Compares a file you are shown against the hash of your document. Works with no network.",
+        "description_hi": "आपको दिखाई गई फ़ाइल की तुलना आपके दस्तावेज़ के हैश से करता है। बिना नेटवर्क काम करता है।",
+        "limitations_en": "Only catches an exact byte-for-byte copy. A re-photographed or re-typed copy will not match.",
+        "limitations_hi": "केवल हूबहू प्रतिलिपि पकड़ता है। फिर से फ़ोटो खींची या टाइप की गई प्रति मेल नहीं खाएगी।"
+      },
+      {
+        "code": "reported_links",
+        "enabled": true,
+        "covers_private_accounts": false,
+        "name_en": "Links you report",
+        "name_hi": "आपके बताए लिंक",
+        "description_en": "Records a link you saw your document on, with a timestamp, as evidence.",
+        "description_hi": "जहाँ आपने अपना दस्तावेज़ देखा वह लिंक समय-चिह्न के साथ साक्ष्य के रूप में दर्ज करता है।",
+        "limitations_en": "It records your report; it does not verify the page exists or who posted it.",
+        "limitations_hi": "यह आपकी सूचना दर्ज करता है; पृष्ठ के अस्तित्व या पोस्ट करने वाले की पुष्टि नहीं करता।"
+      },
+      {
+        "code": "public_web",
+        "enabled": false,
+        "covers_private_accounts": false,
+        "name_en": "Public web search",
+        "name_hi": "सार्वजनिक वेब खोज",
+        "description_en": "Would search indexed public pages for your document.",
+        "description_hi": "अनुक्रमित सार्वजनिक पृष्ठों में आपका दस्तावेज़ खोजता।",
+        "limitations_en": "Not enabled in this installation: there is no crawler. Off by default, and it would still never cover private accounts.",
+        "limitations_hi": "इस इंस्टॉलेशन में चालू नहीं: कोई क्रॉलर नहीं है। डिफ़ॉल्ट रूप से बंद, और निजी खातों तक कभी नहीं पहुँचेगा।"
+      },
+      {
+        "code": "social_accounts",
+        "enabled": false,
+        "covers_private_accounts": true,
+        "name_en": "Social accounts",
+        "name_hi": "सोशल खाते",
+        "description_en": "Would scan public posts on social platforms.",
+        "description_hi": "सोशल प्लेटफ़ॉर्म की सार्वजनिक पोस्ट स्कैन करता।",
+        "limitations_en": "Not available, and never for private accounts. Any product claiming to read private accounts is misleading you.",
+        "limitations_hi": "उपलब्ध नहीं, और निजी खातों के लिए कभी नहीं। निजी खाते पढ़ने का दावा करने वाला कोई भी उत्पाद भ्रामक है।"
+      }
+    ],
+    "watches": [
+      {
+        "id": "wch_15e326354807",
+        "owner_id": "usr_67abdc038344",
+        "vault_item_id": "vit_74dbbfe20815",
+        "label": "Aadhaar — sample copy",
+        "sha256": "948946bc435f9d4ea074f0c4e96cffae0486b4c6421f32412dab6da0bcbaadad",
+        "phash": "0000000000000000",
+        "sensitivity": "high",
+        "status": "active",
+        "created_at": "2026-12-05T15:27:13.121Z",
+        "last_check_at": "2026-12-03",
+        "sightings": 0
+      },
+      {
+        "id": "wch_0b25b313c810",
+        "owner_id": "usr_67abdc038344",
+        "vault_item_id": "vit_ae3a9746a3cc",
+        "label": "Aadhaar — synthetic sample",
+        "sha256": "5d4c10f26c0501f7ef4914e8be37e88da42c4d7cfecfcfaf161f0d07956dab99",
+        "phash": "0000000000000000",
+        "sensitivity": "high",
+        "status": "active",
+        "created_at": "2026-12-05T15:27:15.211Z",
+        "last_check_at": "",
+        "sightings": 0
+      }
+    ]
+  },
+  "allowlist": {
+    "domains": [
+      {
+        "domain": "rajasthan.gov.in",
+        "kind": "state_government",
+        "note_en": "Official state government domain — any subdomain is operated by the state.",
+        "note_hi": "आधिकारिक राज्य सरकार डोमेन — कोई भी सबडोमेन राज्य द्वारा संचालित।"
+      },
+      {
+        "domain": "emitra.rajasthan.gov.in",
+        "kind": "service_portal",
+        "note_en": "e-Mitra service portal.",
+        "note_hi": "ई-मित्र सेवा पोर्टल।"
+      },
+      {
+        "domain": "sso.rajasthan.gov.in",
+        "kind": "service_portal",
+        "note_en": "Rajasthan SSO login.",
+        "note_hi": "राजस्थान एसएसओ लॉगिन।"
+      },
+      {
+        "domain": "apnakhata.rajasthan.gov.in",
+        "kind": "service_portal",
+        "note_en": "Land records portal.",
+        "note_hi": "भूमि अभिलेख पोर्टल।"
+      },
+      {
+        "domain": "ssp.rajasthan.gov.in",
+        "kind": "service_portal",
+        "note_en": "Social security pension portal.",
+        "note_hi": "सामाजिक सुरक्षा पेंशन पोर्टल।"
+      },
+      {
+        "domain": "india.gov.in",
+        "kind": "central_government",
+        "note_en": "National portal of India.",
+        "note_hi": "भारत का राष्ट्रीय पोर्टल।"
+      },
+      {
+        "domain": "gov.in",
+        "kind": "central_government",
+        "note_en": "Central government domain.",
+        "note_hi": "केंद्र सरकार डोमेन।"
+      },
+      {
+        "domain": "nic.in",
+        "kind": "central_government",
+        "note_en": "National Informatics Centre hosting.",
+        "note_hi": "राष्ट्रीय सूचना विज्ञान केंद्र होस्टिंग।"
+      },
+      {
+        "domain": "pmkisan.gov.in",
+        "kind": "scheme_portal",
+        "note_en": "PM-KISAN portal.",
+        "note_hi": "पीएम-किसान पोर्टल।"
+      },
+      {
+        "domain": "pmjay.gov.in",
+        "kind": "scheme_portal",
+        "note_en": "Ayushman Bharat portal.",
+        "note_hi": "आयुष्मान भारत पोर्टल।"
+      },
+      {
+        "domain": "cybercrime.gov.in",
+        "kind": "police",
+        "note_en": "National cyber crime reporting portal.",
+        "note_hi": "राष्ट्रीय साइबर अपराध रिपोर्टिंग पोर्टल।"
+      },
+      {
+        "domain": "indiacode.nic.in",
+        "kind": "law",
+        "note_en": "India Code — bare Acts.",
+        "note_hi": "इंडिया कोड — मूल अधिनियम।"
+      },
+      {
+        "domain": "edaakhil.nic.in",
+        "kind": "court",
+        "note_en": "Consumer commission e-filing.",
+        "note_hi": "उपभोक्ता आयोग ई-फ़ाइलिंग।"
+      },
+      {
+        "domain": "csc.gov.in",
+        "kind": "service_portal",
+        "note_en": "Common Service Centre portal.",
+        "note_hi": "सामान्य सेवा केंद्र पोर्टल।"
+      }
+    ]
+  },
+  "provider": {
+    "overview": {
+      "listing": {
+        "id": "vd_1",
+        "name": "Notary office — Jalupura (sample listing)",
+        "kind": "notary",
+        "district": "Jaipur",
+        "address_en": "Near Jalupura police station, Jaipur",
+        "address_hi": "जालूपुरा थाना के पास, जयपुर",
+        "phone": "0141-0000001",
+        "hours": "Mon–Sat, 10:00–17:00",
+        "licence_no": "RJ-NOT-0001",
+        "source_url": "https://notary.rajasthan.gov.in",
+        "verified_at": "2026-12-01",
+        "officially_verified": false,
+        "verification_note_en": "Linked by an administrator. Not officially verified — a reviewer must confirm the details.",
+        "verification_note_hi": "व्यवस्थापक द्वारा जोड़ा गया। आधिकारिक रूप से सत्यापित नहीं — समीक्षक को विवरण की पुष्टि करनी होगी।",
+        "owner_user_id": "usr_79f4721ef51e"
+      },
+      "note_en": "Change your own listing here. Any edit clears the \"officially verified\" flag until a reviewer confirms it again.",
+      "note_hi": "अपनी प्रविष्टि यहाँ बदलें। कोई भी बदलाव समीक्षक की पुष्टि तक \"आधिकारिक रूप से सत्यापित\" चिह्न हटा देता है।"
+    }
+  },
+  "admin": {
+    "overview": {
+      "counts": {
+        "users": 4,
+        "documents": 1,
+        "vault_items": 2,
+        "applications": 2,
+        "scans": 1,
+        "integrity_records": 2,
+        "watches": 2,
+        "audit_entries": 17,
+        "services": 8,
+        "schemes": 10,
+        "templates": 6,
+        "vendors": 6
+      },
+      "audit": {
+        "chain_ok": true,
+        "broken_at_seq": 0,
+        "entries": 17
+      },
+      "capabilities": {
+        "antivirus": {
+          "available": false,
+          "reason": "ClamAV is not installed. Uploads are stored as \"not scanned\", never as \"clean\"."
+        },
+        "ocr": {
+          "available": false,
+          "reason": "Tesseract is not installed. Images are stored, text inside them is not read."
+        },
+        "ai": {
+          "provider": "none",
+          "model": "",
+          "enabled": false,
+          "has_key": false,
+          "allow_remote": false,
+          "is_local": true
+        }
+      },
+      "content": {
+        "verified_to": "2026-12-01"
+      }
+    },
+    "users": [
+      {
+        "id": "usr_0c8df53524d4",
+        "email": "admin@legalease.local",
+        "display_name": "Demo Administrator",
+        "locale": "en",
+        "role": "admin",
+        "created_at": "2026-12-05T15:27:13.097Z"
+      },
+      {
+        "id": "usr_67abdc038344",
+        "email": "citizen@legalease.local",
+        "display_name": "Demo Citizen",
+        "locale": "en",
+        "role": "citizen",
+        "created_at": "2026-12-05T15:27:13.119Z"
+      },
+      {
+        "id": "usr_79f4721ef51e",
+        "email": "notary@legalease.local",
+        "display_name": "Demo Notary",
+        "locale": "en",
+        "role": "notary",
+        "created_at": "2026-12-05T15:27:13.119Z"
+      },
+      {
+        "id": "usr_51c5a09cc025",
+        "email": "vendor@legalease.local",
+        "display_name": "Demo Vendor",
+        "locale": "hi",
+        "role": "vendor",
+        "created_at": "2026-12-05T15:27:13.119Z"
+      }
+    ],
+    "audit": {
+      "entries": [
+        {
+          "seq": 17,
+          "actor_id": "usr_79f4721ef51e",
+          "actor_role": "notary",
+          "action": "auth.login",
+          "outcome": "ok",
+          "resource": "usr_79f4721ef51e",
+          "created_at": "2026-12-05T15:27:43.612Z",
+          "entry_hash": "e34d572e7cc03c370b7f109b82d5db39"
+        },
+        {
+          "seq": 16,
+          "actor_id": "usr_67abdc038344",
+          "actor_role": "citizen",
+          "action": "auth.login",
+          "outcome": "ok",
+          "resource": "usr_67abdc038344",
+          "created_at": "2026-12-05T15:27:43.610Z",
+          "entry_hash": "c785bad47dd85e362587901e943a8ce9"
+        },
+        {
+          "seq": 15,
+          "actor_id": "usr_0c8df53524d4",
+          "actor_role": "admin",
+          "action": "auth.login",
+          "outcome": "ok",
+          "resource": "usr_0c8df53524d4",
+          "created_at": "2026-12-05T15:27:43.602Z",
+          "entry_hash": "0a120f609c3672c636e5004cb5db2a7f"
+        },
+        {
+          "seq": 14,
+          "actor_id": "usr_79f4721ef51e",
+          "actor_role": "notary",
+          "action": "auth.login",
+          "outcome": "ok",
+          "resource": "usr_79f4721ef51e",
+          "created_at": "2026-12-05T15:27:39.212Z",
+          "entry_hash": "634796db965486fd2fcdf8f16b7a3110"
+        },
+        {
+          "seq": 13,
+          "actor_id": "usr_67abdc038344",
+          "actor_role": "citizen",
+          "action": "auth.login",
+          "outcome": "ok",
+          "resource": "usr_67abdc038344",
+          "created_at": "2026-12-05T15:27:39.210Z",
+          "entry_hash": "4af364704679acae5d8a56d3bf75a083"
+        },
+        {
+          "seq": 12,
+          "actor_id": "usr_0c8df53524d4",
+          "actor_role": "admin",
+          "action": "auth.login",
+          "outcome": "ok",
+          "resource": "usr_0c8df53524d4",
+          "created_at": "2026-12-05T15:27:39.203Z",
+          "entry_hash": "7f3cf49930317174af89ce91a2bdeac8"
+        },
+        {
+          "seq": 11,
+          "actor_id": "usr_67abdc038344",
+          "actor_role": "citizen",
+          "action": "trace.watch",
+          "outcome": "ok",
+          "resource": "wch_0b25b313c810",
+          "created_at": "2026-12-05T15:27:15.211Z",
+          "entry_hash": "66ebc4b60af016ff20174c2875d8c311"
+        },
+        {
+          "seq": 10,
+          "actor_id": "usr_67abdc038344",
+          "actor_role": "citizen",
+          "action": "integrity.record",
+          "outcome": "ok",
+          "resource": "int_c9e2be2ebb2f",
+          "created_at": "2026-12-05T15:27:15.206Z",
+          "entry_hash": "6d8322262a369c554866080f0c7702ff"
+        },
+        {
+          "seq": 9,
+          "actor_id": "usr_67abdc038344",
+          "actor_role": "citizen",
+          "action": "vault.upload",
+          "outcome": "ok",
+          "resource": "vit_ae3a9746a3cc",
+          "created_at": "2026-12-05T15:27:15.203Z",
+          "entry_hash": "3f0266744c692ad0bbdf484686914af6"
+        },
+        {
+          "seq": 8,
+          "actor_id": "usr_67abdc038344",
+          "actor_role": "citizen",
+          "action": "application.create",
+          "outcome": "ok",
+          "resource": "app_d081f1f1cb27",
+          "created_at": "2026-12-05T15:27:15.195Z",
+          "entry_hash": "2917696c7ceab502ef01ecc7f7229d6e"
+        },
+        {
+          "seq": 7,
+          "actor_id": "usr_0c8df53524d4",
+          "actor_role": "admin",
+          "action": "admin.link_vendor",
+          "outcome": "ok",
+          "resource": "vd_2",
+          "created_at": "2026-12-05T15:27:15.189Z",
+          "entry_hash": "61ce6c54a6a9d46c56ef30005cefbacb"
+        },
+        {
+          "seq": 6,
+          "actor_id": "usr_0c8df53524d4",
+          "actor_role": "admin",
+          "action": "admin.link_vendor",
+          "outcome": "ok",
+          "resource": "vd_1",
+          "created_at": "2026-12-05T15:27:15.187Z",
+          "entry_hash": "522f92791031d1112404680f6be87eef"
+        },
+        {
+          "seq": 5,
+          "actor_id": "usr_51c5a09cc025",
+          "actor_role": "vendor",
+          "action": "auth.login",
+          "outcome": "ok",
+          "resource": "usr_51c5a09cc025",
+          "created_at": "2026-12-05T15:27:15.180Z",
+          "entry_hash": "1f6a6d69138aab6f6a4239c89acfbc22"
+        },
+        {
+          "seq": 4,
+          "actor_id": "usr_79f4721ef51e",
+          "actor_role": "notary",
+          "action": "auth.login",
+          "outcome": "ok",
+          "resource": "usr_79f4721ef51e",
+          "created_at": "2026-12-05T15:27:15.176Z",
+          "entry_hash": "f0447591b06de12341d672dc25cac2d9"
+        },
+        {
+          "seq": 3,
+          "actor_id": "usr_67abdc038344",
+          "actor_role": "citizen",
+          "action": "auth.login",
+          "outcome": "ok",
+          "resource": "usr_67abdc038344",
+          "created_at": "2026-12-05T15:27:15.172Z",
+          "entry_hash": "be8059fdce3fd25508cd7840ce4c773e"
+        },
+        {
+          "seq": 2,
+          "actor_id": "usr_0c8df53524d4",
+          "actor_role": "admin",
+          "action": "auth.login",
+          "outcome": "ok",
+          "resource": "usr_0c8df53524d4",
+          "created_at": "2026-12-05T15:27:15.166Z",
+          "entry_hash": "4b3d8f4ec70fd95a371c7ced6062b403"
+        },
+        {
+          "seq": 1,
+          "actor_id": "usr_system",
+          "actor_role": "system",
+          "action": "seed.demo_content",
+          "outcome": "ok",
+          "resource": "content pack",
+          "created_at": "2026-12-05T15:27:13.121Z",
+          "entry_hash": "d68a998d822a662beadefb054e054b34"
+        }
+      ],
+      "chain_ok": true,
+      "total": 17
+    },
+    "aiSettings": {
+      "settings": {
+        "provider": "none",
+        "model": "",
+        "base_url": "",
+        "allow_remote": false,
+        "has_key": false,
+        "enabled": false,
+        "is_local": true,
+        "timeout_seconds": 30
+      },
+      "providers": [
+        {
+          "code": "none",
+          "name_en": "No model (knowledge base only)",
+          "name_hi": "कोई मॉडल नहीं (केवल ज्ञान-कोश)",
+          "local": true,
+          "needs_key": false
+        },
+        {
+          "code": "ollama",
+          "name_en": "Ollama (local)",
+          "name_hi": "ओलामा (स्थानीय)",
+          "local": true,
+          "needs_key": false
+        },
+        {
+          "code": "gemini",
+          "name_en": "Google Gemini (remote)",
+          "name_hi": "गूगल जेमिनी (रिमोट)",
+          "local": false,
+          "needs_key": true
+        },
+        {
+          "code": "openai_compatible",
+          "name_en": "OpenAI-compatible endpoint",
+          "name_hi": "ओपनएआई-संगत एंडपॉइंट",
+          "local": false,
+          "needs_key": true
+        }
+      ],
+      "note_en": "The API key is read from the environment and is never sent to the browser. This screen only shows whether one is configured.",
+      "note_hi": "एपीआई कुंजी पर्यावरण से पढ़ी जाती है और कभी ब्राउज़र को नहीं भेजी जाती। यह स्क्रीन केवल बताती है कि कुंजी सेट है या नहीं।"
+    },
+    "health": {
+      "app": {
+        "version": "0.1.0-devstub",
+        "env": "development",
+        "data_dir": "~/.legalease (stub: in memory)"
+      },
+      "db": {
+        "path": "(in memory — no SQLite in the stub)",
+        "size_mb": 3.42
+      },
+      "vault": {
+        "dir": "~/.legalease/vault (stub: in memory)",
+        "size_mb": 0.04
+      },
+      "clamav": {
+        "available": false,
+        "reason": "not installed"
+      },
+      "ocr": {
+        "available": false,
+        "languages": [],
+        "reason": "not installed"
+      },
+      "ai": {
+        "enabled": false,
+        "provider": "none",
+        "model": ""
+      },
+      "audit": {
+        "chain_ok": true,
+        "broken_at_seq": 0,
+        "entries": 17
+      },
+      "privacy": {
+        "data_leaves_computer": false,
+        "remote_provider": false,
+        "telemetry": false
+      }
+    }
+  },
+  "samples": {
+    "chat": {
+      "reply": "Under the Right to Information Act, 2005 you can ask a public authority for information held by it. Apply to the Public Information Officer with the ₹10 fee, be specific about documents and dates, and expect a reply within 30 days (48 hours if life or liberty is involved). If there is no reply or the reply is unsatisfactory, file a first appeal within 30 days to the appellate authority in the same department.",
+      "mode": "knowledge_base",
+      "provider": "none",
+      "citations": [
+        {
+          "title": "Right to Information Act, 2005 (India Code)",
+          "source_url": "https://www.indiacode.nic.in/handle/123456789/2038",
+          "verified_at": "2026-12-01",
+          "law_reference": "Right to Information Act, 2005 — s. 6, s. 7, s. 19"
+        }
+      ],
+      "flags": [],
+      "limitations": "Answered from a reviewed knowledge base, not from a model. This is general information about the law, not advice about your case."
+    },
+    "eligibility": {
+      "results": [
+        {
+          "scheme_slug": "kalakar-scooty",
+          "name_en": "Free scooty scheme (girl students)",
+          "name_hi": "निःशुल्क स्कूटी योजना (छात्राएँ)",
+          "level": "state",
+          "category": "education",
+          "official_url": "https://hte.rajasthan.gov.in",
+          "apply_url": "https://sso.rajasthan.gov.in",
+          "documents_en": "Marksheet, admission proof, Aadhaar, domicile",
+          "documents_hi": "अंकतालिका, प्रवेश प्रमाण, आधार, मूल निवास",
+          "verified_at": "2026-12-01",
+          "outcome": "needs_more_info",
+          "score": 67,
+          "matched": [
+            {
+              "rule_id": "kalakar-scooty-r1",
+              "field": "state",
+              "op": "eq",
+              "expected": "RJ",
+              "actual": "",
+              "result": "unknown",
+              "label_en": "Resident of Rajasthan",
+              "label_hi": "राजस्थान का निवासी",
+              "hard": true
+            },
+            {
+              "rule_id": "kalakar-scooty-r2",
+              "field": "gender",
+              "op": "eq",
+              "expected": "female",
+              "actual": "female",
+              "result": "true",
+              "label_en": "Girl student",
+              "label_hi": "छात्रा",
+              "hard": true
+            },
+            {
+              "rule_id": "kalakar-scooty-r3",
+              "field": "education_level",
+              "op": "in",
+              "expected": "class_12,graduate,post_graduate",
+              "actual": "graduate",
+              "result": "true",
+              "label_en": "Passed class 12",
+              "label_hi": "कक्षा 12 उत्तीर्ण",
+              "hard": true
+            }
+          ],
+          "missing": [
+            "state"
+          ],
+          "explanation_en": "1 of 3 rules could not be checked because an answer was left blank.",
+          "explanation_hi": "3 में से 1 नियम खाली उत्तर के कारण जाँचे नहीं जा सके।"
+        },
+        {
+          "scheme_slug": "pm-kisan",
+          "name_en": "PM-KISAN",
+          "name_hi": "पीएम-किसान",
+          "level": "central",
+          "category": "agriculture",
+          "official_url": "https://pmkisan.gov.in",
+          "apply_url": "https://pmkisan.gov.in",
+          "documents_en": "Aadhaar, land record, bank passbook",
+          "documents_hi": "आधार, भूमि अभिलेख, बैंक पासबुक",
+          "verified_at": "2026-12-01",
+          "outcome": "likely_not_eligible",
+          "score": 67,
+          "matched": [
+            {
+              "rule_id": "pm-kisan-r1",
+              "field": "land_hectares",
+              "op": "gt",
+              "expected": "0",
+              "actual": "0",
+              "result": "false",
+              "label_en": "Holds cultivable land",
+              "label_hi": "कृषि योग्य भूमि",
+              "hard": true
+            },
+            {
+              "rule_id": "pm-kisan-r2",
+              "field": "land_hectares",
+              "op": "lte",
+              "expected": "2",
+              "actual": "0",
+              "result": "true",
+              "label_en": "Landholding up to 2 hectares",
+              "label_hi": "भूमि 2 हेक्टेयर तक",
+              "hard": false
+            },
+            {
+              "rule_id": "pm-kisan-r3",
+              "field": "occupation",
+              "op": "ne",
+              "expected": "government_employee",
+              "actual": "student",
+              "result": "true",
+              "label_en": "Not an income-tax payer",
+              "label_hi": "आयकर दाता नहीं",
+              "hard": false
+            }
+          ],
+          "missing": [],
+          "explanation_en": "1 of 3 rules were not met: Holds cultivable land.",
+          "explanation_hi": "3 में से 1 नियम पूरे नहीं हुए: कृषि योग्य भूमि।"
+        },
+        {
+          "scheme_slug": "pm-ujjwala",
+          "name_en": "PM Ujjwala Yojana (LPG connection)",
+          "name_hi": "पीएम उज्ज्वला योजना (एलपीजी कनेक्शन)",
+          "level": "central",
+          "category": "women",
+          "official_url": "https://www.pmuy.gov.in",
+          "apply_url": "https://www.pmuy.gov.in",
+          "documents_en": "BPL ration card, Aadhaar, bank account",
+          "documents_hi": "बीपीएल राशन कार्ड, आधार, बैंक खाता",
+          "verified_at": "2026-12-01",
+          "outcome": "likely_not_eligible",
+          "score": 67,
+          "matched": [
+            {
+              "rule_id": "pm-ujjwala-r1",
+              "field": "gender",
+              "op": "eq",
+              "expected": "female",
+              "actual": "female",
+              "result": "true",
+              "label_en": "Woman applicant",
+              "label_hi": "महिला आवेदक",
+              "hard": true
+            },
+            {
+              "rule_id": "pm-ujjwala-r2",
+              "field": "is_bpl",
+              "op": "eq",
+              "expected": "true",
+              "actual": "false",
+              "result": "false",
+              "label_en": "Below poverty line",
+              "label_hi": "गरीबी रेखा से नीचे",
+              "hard": true
+            },
+            {
+              "rule_id": "pm-ujjwala-r3",
+              "field": "age",
+              "op": "gte",
+              "expected": "18",
+              "actual": "24",
+              "result": "true",
+              "label_en": "Age 18 or above",
+              "label_hi": "आयु 18 वर्ष या अधिक",
+              "hard": true
+            }
+          ],
+          "missing": [],
+          "explanation_en": "1 of 3 rules were not met: Below poverty line.",
+          "explanation_hi": "3 में से 1 नियम पूरे नहीं हुए: गरीबी रेखा से नीचे।"
+        },
+        {
+          "scheme_slug": "lado-protsahan",
+          "name_en": "Lado Protsahan Yojana",
+          "name_hi": "लाडो प्रोत्साहन योजना",
+          "level": "state",
+          "category": "women",
+          "official_url": "https://sje.rajasthan.gov.in",
+          "apply_url": "https://emitra.rajasthan.gov.in",
+          "documents_en": "Birth certificate, BPL card, Aadhaar of parents",
+          "documents_hi": "जन्म प्रमाण पत्र, बीपीएल कार्ड, माता-पिता का आधार",
+          "verified_at": "2026-12-01",
+          "outcome": "likely_not_eligible",
+          "score": 67,
+          "matched": [
+            {
+              "rule_id": "lado-protsahan-r1",
+              "field": "gender",
+              "op": "eq",
+              "expected": "female",
+              "actual": "female",
+              "result": "true",
+              "label_en": "Girl child",
+              "label_hi": "बालिका",
+              "hard": true
+            },
+            {
+              "rule_id": "lado-protsahan-r2",
+              "field": "is_bpl",
+              "op": "eq",
+              "expected": "true",
+              "actual": "false",
+              "result": "false",
+              "label_en": "Below poverty line",
+              "label_hi": "गरीबी रेखा से नीचे",
+              "hard": true
+            },
+            {
+              "rule_id": "lado-protsahan-r3",
+              "field": "area_type",
+              "op": "eq",
+              "expected": "rural",
+              "actual": "rural",
+              "result": "true",
+              "label_en": "Rural household",
+              "label_hi": "ग्रामीण परिवार",
+              "hard": false
+            }
+          ],
+          "missing": [],
+          "explanation_en": "1 of 3 rules were not met: Below poverty line.",
+          "explanation_hi": "3 में से 1 नियम पूरे नहीं हुए: गरीबी रेखा से नीचे।"
+        },
+        {
+          "scheme_slug": "sc-scholarship-11-12",
+          "name_en": "SC scholarship for classes 11–12",
+          "name_hi": "कक्षा 11–12 के लिए अनुसूचित जाति छात्रवृत्ति",
+          "level": "state",
+          "category": "education",
+          "official_url": "https://sjms.rajasthan.gov.in",
+          "apply_url": "https://sje.rajasthan.gov.in",
+          "documents_en": "Caste certificate, income certificate, marksheet, bank account",
+          "documents_hi": "जाति प्रमाण, आय प्रमाण, अंकतालिका, बैंक खाता",
+          "verified_at": "2026-12-01",
+          "outcome": "likely_not_eligible",
+          "score": 50,
+          "matched": [
+            {
+              "rule_id": "sc-scholarship-11-12-r1",
+              "field": "state",
+              "op": "eq",
+              "expected": "RJ",
+              "actual": "",
+              "result": "unknown",
+              "label_en": "Resident of Rajasthan",
+              "label_hi": "राजस्थान का निवासी",
+              "hard": true
+            },
+            {
+              "rule_id": "sc-scholarship-11-12-r2",
+              "field": "category",
+              "op": "in",
+              "expected": "sc,st",
+              "actual": "obc",
+              "result": "false",
+              "label_en": "SC / ST category",
+              "label_hi": "अनुसूचित जाति/जनजाति",
+              "hard": true
+            },
+            {
+              "rule_id": "sc-scholarship-11-12-r3",
+              "field": "is_student",
+              "op": "eq",
+              "expected": "true",
+              "actual": "true",
+              "result": "true",
+              "label_en": "Currently a student",
+              "label_hi": "वर्तमान में विद्यार्थी",
+              "hard": false
+            },
+            {
+              "rule_id": "sc-scholarship-11-12-r4",
+              "field": "annual_family_income",
+              "op": "lte",
+              "expected": "250000",
+              "actual": "180000",
+              "result": "true",
+              "label_en": "Family income up to ₹2.5 lakh",
+              "label_hi": "पारिवारिक आय ₹2.5 लाख तक",
+              "hard": false
+            }
+          ],
+          "missing": [
+            "state"
+          ],
+          "explanation_en": "1 of 4 rules were not met: SC / ST category.",
+          "explanation_hi": "4 में से 1 नियम पूरे नहीं हुए: अनुसूचित जाति/जनजाति।"
+        },
+        {
+          "scheme_slug": "old-age-pension-scheme",
+          "name_en": "Old age pension",
+          "name_hi": "वृद्धावस्था पेंशन",
+          "level": "state",
+          "category": "social_security",
+          "official_url": "https://ssp.rajasthan.gov.in",
+          "apply_url": "https://sso.rajasthan.gov.in",
+          "documents_en": "Age proof, Aadhaar-linked bank account, income declaration",
+          "documents_hi": "आयु प्रमाण, आधार से जुड़ा बैंक खाता, आय घोषणा",
+          "verified_at": "2026-12-01",
+          "outcome": "likely_not_eligible",
+          "score": 50,
+          "matched": [
+            {
+              "rule_id": "old-age-pension-scheme-r1",
+              "field": "state",
+              "op": "eq",
+              "expected": "RJ",
+              "actual": "",
+              "result": "unknown",
+              "label_en": "Resident of Rajasthan",
+              "label_hi": "राजस्थान का निवासी",
+              "hard": true
+            },
+            {
+              "rule_id": "old-age-pension-scheme-r2",
+              "field": "age",
+              "op": "gte",
+              "expected": "58",
+              "actual": "24",
+              "result": "false",
+              "label_en": "Age 58 or above",
+              "label_hi": "आयु 58 वर्ष या अधिक",
+              "hard": true
+            },
+            {
+              "rule_id": "old-age-pension-scheme-r3",
+              "field": "is_government_employee",
+              "op": "eq",
+              "expected": "false",
+              "actual": "false",
+              "result": "true",
+              "label_en": "Not a government employee",
+              "label_hi": "सरकारी कर्मचारी नहीं",
+              "hard": true
+            },
+            {
+              "rule_id": "old-age-pension-scheme-r4",
+              "field": "has_bank_account",
+              "op": "eq",
+              "expected": "true",
+              "actual": "true",
+              "result": "true",
+              "label_en": "Bank account linked to Aadhaar",
+              "label_hi": "आधार से जुड़ा बैंक खाता",
+              "hard": false
+            }
+          ],
+          "missing": [
+            "state"
+          ],
+          "explanation_en": "1 of 4 rules were not met: Age 58 or above.",
+          "explanation_hi": "4 में से 1 नियम पूरे नहीं हुए: आयु 58 वर्ष या अधिक।"
+        },
+        {
+          "scheme_slug": "ayushman-bharat",
+          "name_en": "Ayushman Bharat (PM-JAY)",
+          "name_hi": "आयुष्मान भारत (पीएम-जय)",
+          "level": "central",
+          "category": "health",
+          "official_url": "https://pmjay.gov.in",
+          "apply_url": "https://pmjay.gov.in",
+          "documents_en": "Ration card, Aadhaar, SECC listing",
+          "documents_hi": "राशन कार्ड, आधार, एसईसीसी सूची",
+          "verified_at": "2026-12-01",
+          "outcome": "likely_not_eligible",
+          "score": 50,
+          "matched": [
+            {
+              "rule_id": "ayushman-bharat-r1",
+              "field": "is_bpl",
+              "op": "eq",
+              "expected": "true",
+              "actual": "false",
+              "result": "false",
+              "label_en": "Below poverty line",
+              "label_hi": "गरीबी रेखा से नीचे",
+              "hard": true
+            },
+            {
+              "rule_id": "ayushman-bharat-r2",
+              "field": "area_type",
+              "op": "in",
+              "expected": "rural,urban",
+              "actual": "rural",
+              "result": "true",
+              "label_en": "Rural household or urban informal worker",
+              "label_hi": "ग्रामीण परिवार या शहरी अनौपचारिक श्रमिक",
+              "hard": false
+            }
+          ],
+          "missing": [],
+          "explanation_en": "1 of 2 rules were not met: Below poverty line.",
+          "explanation_hi": "2 में से 1 नियम पूरे नहीं हुए: गरीबी रेखा से नीचे।"
+        },
+        {
+          "scheme_slug": "kanya-dan",
+          "name_en": "Kanya Dan / Sukanya Samriddhi",
+          "name_hi": "कन्या दान / सुकन्या समृद्धि",
+          "level": "central",
+          "category": "women",
+          "official_url": "https://www.indiapost.gov.in",
+          "apply_url": "https://www.indiapost.gov.in",
+          "documents_en": "Birth certificate of the girl, guardian Aadhaar, address proof",
+          "documents_hi": "बालिका का जन्म प्रमाण, संरक्षक का आधार, पता प्रमाण",
+          "verified_at": "2026-12-01",
+          "outcome": "likely_not_eligible",
+          "score": 50,
+          "matched": [
+            {
+              "rule_id": "kanya-dan-r1",
+              "field": "age",
+              "op": "lt",
+              "expected": "10",
+              "actual": "24",
+              "result": "false",
+              "label_en": "Girl child under 10",
+              "label_hi": "10 वर्ष से कम बालिका",
+              "hard": true
+            },
+            {
+              "rule_id": "kanya-dan-r2",
+              "field": "gender",
+              "op": "eq",
+              "expected": "female",
+              "actual": "female",
+              "result": "true",
+              "label_en": "Girl child",
+              "label_hi": "बालिका",
+              "hard": true
+            }
+          ],
+          "missing": [],
+          "explanation_en": "1 of 2 rules were not met: Girl child under 10.",
+          "explanation_hi": "2 में से 1 नियम पूरे नहीं हुए: 10 वर्ष से कम बालिका।"
+        },
+        {
+          "scheme_slug": "disability-pension",
+          "name_en": "Disability pension",
+          "name_hi": "विकलांगता पेंशन",
+          "level": "state",
+          "category": "social_security",
+          "official_url": "https://sje.rajasthan.gov.in",
+          "apply_url": "https://ssp.rajasthan.gov.in",
+          "documents_en": "Disability certificate, Aadhaar, bank passbook",
+          "documents_hi": "विकलांगता प्रमाण पत्र, आधार, बैंक पासबुक",
+          "verified_at": "2026-12-01",
+          "outcome": "likely_not_eligible",
+          "score": 33,
+          "matched": [
+            {
+              "rule_id": "disability-pension-r1",
+              "field": "state",
+              "op": "eq",
+              "expected": "RJ",
+              "actual": "",
+              "result": "unknown",
+              "label_en": "Resident of Rajasthan",
+              "label_hi": "राजस्थान का निवासी",
+              "hard": true
+            },
+            {
+              "rule_id": "disability-pension-r2",
+              "field": "disability_percent",
+              "op": "gte",
+              "expected": "40",
+              "actual": "0",
+              "result": "false",
+              "label_en": "Disability 40% or more",
+              "label_hi": "विकलांगता 40% या अधिक",
+              "hard": true
+            },
+            {
+              "rule_id": "disability-pension-r3",
+              "field": "age",
+              "op": "gte",
+              "expected": "18",
+              "actual": "24",
+              "result": "true",
+              "label_en": "Age 18 or above",
+              "label_hi": "आयु 18 वर्ष या अधिक",
+              "hard": false
+            }
+          ],
+          "missing": [
+            "state"
+          ],
+          "explanation_en": "1 of 3 rules were not met: Disability 40% or more.",
+          "explanation_hi": "3 में से 1 नियम पूरे नहीं हुए: विकलांगता 40% या अधिक।"
+        },
+        {
+          "scheme_slug": "palanhar-yojana",
+          "name_en": "Palanhar Yojana",
+          "name_hi": "पालनहार योजना",
+          "level": "state",
+          "category": "social_security",
+          "official_url": "https://sje.rajasthan.gov.in",
+          "apply_url": "https://emitra.rajasthan.gov.in",
+          "documents_en": "Death certificate, Aadhaar, bank account, school certificate",
+          "documents_hi": "मृत्यु प्रमाण पत्र, आधार, बैंक खाता, विद्यालय प्रमाण",
+          "verified_at": "2026-12-01",
+          "outcome": "likely_not_eligible",
+          "score": 0,
+          "matched": [
+            {
+              "rule_id": "palanhar-yojana-r1",
+              "field": "state",
+              "op": "eq",
+              "expected": "RJ",
+              "actual": "",
+              "result": "unknown",
+              "label_en": "Resident of Rajasthan",
+              "label_hi": "राजस्थान का निवासी",
+              "hard": true
+            },
+            {
+              "rule_id": "palanhar-yojana-r2",
+              "field": "age",
+              "op": "lt",
+              "expected": "18",
+              "actual": "24",
+              "result": "false",
+              "label_en": "Under 18 years old",
+              "label_hi": "18 वर्ष से कम",
+              "hard": true
+            }
+          ],
+          "missing": [
+            "state"
+          ],
+          "explanation_en": "1 of 2 rules were not met: Under 18 years old.",
+          "explanation_hi": "2 में से 1 नियम पूरे नहीं हुए: 18 वर्ष से कम।"
+        }
+      ],
+      "summary": {
+        "likely_eligible": 0,
+        "needs_more_info": 1,
+        "likely_not_eligible": 9
+      },
+      "disclaimer_en": "This is an indication based on the answers you gave, not a decision. Only the department can decide eligibility, and it may ask for documents this tool never saw.",
+      "disclaimer_hi": "यह आपके दिए उत्तरों पर आधारित संकेत है, निर्णय नहीं। पात्रता केवल विभाग तय करता है और वह ऐसे दस्तावेज़ माँग सकता है जो इस टूल ने नहीं देखे।"
+    },
+    "scanMessage": {
+      "scan_id": "scn_94b7b7a0d7c9",
+      "result": {
+        "scan_type": "message",
+        "verdict": "critical",
+        "risk_score": 70,
+        "indicators": [
+          {
+            "code": "otp_request",
+            "weight": 40,
+            "title_en": "Asks for an OTP",
+            "title_hi": "ओटीपी माँगा गया",
+            "detail_en": "No bank, government office or courier ever needs your OTP. Treat anyone who asks as a fraudster.",
+            "detail_hi": "कोई बैंक, सरकारी कार्यालय या कूरियर कभी ओटीपी नहीं माँगता। माँगने वाले को ठग मानें।"
+          },
+          {
+            "code": "urgency_threat",
+            "weight": 20,
+            "title_en": "Threatens immediate disconnection or blocking",
+            "title_hi": "तुरंत बंद होने की धमकी",
+            "detail_en": "Artificial urgency is the oldest pressure tactic. Verify on the official number instead.",
+            "detail_hi": "कृत्रिम जल्दबाज़ी सबसे पुरानी दबाव रणनीति है। आधिकारिक नंबर पर पुष्टि करें।"
+          },
+          {
+            "code": "contains_link",
+            "weight": 10,
+            "title_en": "Contains a link",
+            "title_hi": "लिंक है",
+            "detail_en": "Check the domain letter by letter before tapping. The link itself was not opened.",
+            "detail_hi": "टैप करने से पहले डोमेन अक्षरशः जाँचें। लिंक खोला नहीं गया।"
+          }
+        ],
+        "summary_en": "Found 3 indicators. The strongest is \"Asks for an OTP\".",
+        "summary_hi": "3 संकेत मिले। सबसे प्रबल: \"ओटीपी माँगा गया\"।",
+        "limitations_en": "This check compares the words and links you gave against known patterns. It does not open the link, does not contact the website, and cannot prove who sent a message. A message with no indicators can still be a scam.",
+        "limitations_hi": "यह जाँच आपके दिए शब्दों और लिंक की ज्ञात पैटर्न से तुलना करती है। यह लिंक नहीं खोलता, वेबसाइट से संपर्क नहीं करता और यह सिद्ध नहीं कर सकता कि संदेश किसने भेजा। बिना संकेत वाला संदेश भी ठगी हो सकता है।",
+        "facts": {
+          "characters_checked": "180",
+          "links_opened": "none"
+        },
+        "actions_en": [
+          "Do not reply to the message or call the number in it.",
+          "If money has already moved, report at cybercrime.gov.in or call 1930.",
+          "Report the sender to your bank or operator."
+        ],
+        "actions_hi": [
+          "संदेश का उत्तर न दें और उसमें दिए नंबर पर कॉल न करें।",
+          "पैसा जा चुका है तो cybercrime.gov.in पर शिकायत करें या 1930 पर कॉल करें।",
+          "प्रेषक की शिकायत बैंक या ऑपरेटर को करें।"
+        ]
+      }
+    },
+    "scanUrl": {
+      "scan_id": "scn_915007e773f8",
+      "result": {
+        "scan_type": "url",
+        "verdict": "no_indicators_found",
+        "risk_score": 0,
+        "indicators": [],
+        "summary_en": "Nothing about the address is a known fraud pattern. That is not the same as being safe.",
+        "summary_hi": "पते में कोई ज्ञात ठगी पैटर्न नहीं। इसका अर्थ सुरक्षित होना नहीं।",
+        "limitations_en": "This check compares the words and links you gave against known patterns. It does not open the link, does not contact the website, and cannot prove who sent a message. A message with no indicators can still be a scam.",
+        "limitations_hi": "यह जाँच आपके दिए शब्दों और लिंक की ज्ञात पैटर्न से तुलना करती है। यह लिंक नहीं खोलता, वेबसाइट से संपर्क नहीं करता और यह सिद्ध नहीं कर सकता कि संदेश किसने भेजा। बिना संकेत वाला संदेश भी ठगी हो सकता है।",
+        "facts": {
+          "domain": "sso.rajasthan.gov.in",
+          "page_fetched": "no",
+          "link_opened": "no"
+        },
+        "actions_en": [
+          "Delete the message without replying.",
+          "Reach the service by typing the official address yourself.",
+          "If you already entered a password or OTP, call 1930."
+        ],
+        "actions_hi": [
+          "उत्तर दिए बिना संदेश हटा दें।",
+          "सेवा का आधिकारिक पता स्वयं टाइप करके खोलें।",
+          "यदि पासवर्ड या ओटीपी डाल दिया है तो 1930 पर कॉल करें।"
+        ]
+      }
+    },
+    "scanWebsite": {
+      "scan_id": "scn_8704eded2036",
+      "result": {
+        "scan_type": "website",
+        "verdict": "critical",
+        "risk_score": 80,
+        "indicators": [
+          {
+            "code": "insecure_link",
+            "weight": 15,
+            "title_en": "Not using https",
+            "title_hi": "https का उपयोग नहीं",
+            "detail_en": "Government portals use https. Plain http can be read or altered in transit.",
+            "detail_hi": "सरकारी पोर्टल https का उपयोग करते हैं। सादा http मार्ग में पढ़ा या बदला जा सकता है।"
+          },
+          {
+            "code": "lookalike_words",
+            "weight": 35,
+            "title_en": "Uses official-sounding words without being official",
+            "title_hi": "आधिकारिक जैसे शब्द, पर आधिकारिक नहीं",
+            "detail_en": "The real domains end in .gov.in or rajasthan.gov.in. Anything else is someone else.",
+            "detail_hi": "असली डोमेन .gov.in या rajasthan.gov.in पर समाप्त होते हैं। बाकी कोई और है।"
+          },
+          {
+            "code": "cheap_tld",
+            "weight": 20,
+            "title_en": "Domain uses a cheap top-level extension",
+            "title_hi": "डोमेन सस्ता विस्तार",
+            "detail_en": "Fraud campaigns reuse inexpensive extensions. Not proof on its own.",
+            "detail_hi": "ठगी अभियान सस्ते विस्तार दोहराते हैं। अकेले यह प्रमाण नहीं।"
+          },
+          {
+            "code": "many_hyphens",
+            "weight": 10,
+            "title_en": "Several hyphens in the domain",
+            "title_hi": "डोमेन में कई हाइफ़न",
+            "detail_en": "A common way to imitate a hyphen-free official name.",
+            "detail_hi": "हाइफ़न रहित आधिकारिक नाम की नकल का सामान्य तरीका।"
+          }
+        ],
+        "summary_en": "This domain is not on the official list. That is not proof that it is fake — it means this tool cannot vouch for it, so check the address carefully.",
+        "summary_hi": "यह डोमेन आधिकारिक सूची में नहीं है। यह नकली होने का प्रमाण नहीं — इसका अर्थ है कि यह टूल इसकी पुष्टि नहीं कर सकता, इसलिए पता ध्यान से जाँचें।",
+        "limitations_en": "The site was not visited and no request was made to it. We compare the domain against a local list; the list can be out of date, and a legitimate new portal may be missing from it.",
+        "limitations_hi": "साइट नहीं खोली गई और उससे कोई अनुरोध नहीं किया गया। हम डोमेन की तुलना स्थानीय सूची से करते हैं; सूची पुरानी हो सकती है और नया वैध पोर्टल उसमें न हो सकता है।",
+        "facts": {
+          "domain": "rajasthan-gov-verify.online",
+          "on_official_list": "no",
+          "page_fetched": "no"
+        },
+        "actions_en": [
+          "Reach government sites from the official portal, not from a message link.",
+          "Check the exact spelling of the domain before entering anything."
+        ],
+        "actions_hi": [
+          "सरकारी साइट आधिकारिक पोर्टल से खोलें, संदेश के लिंक से नहीं।",
+          "कुछ भी भरने से पहले डोमेन की वर्तनी जाँचें।"
+        ]
+      }
+    },
+    "scanQr": {
+      "scan_id": "scn_2a0a5fe48da3",
+      "result": {
+        "scan_type": "qr",
+        "verdict": "high",
+        "risk_score": 60,
+        "indicators": [
+          {
+            "code": "payment_request",
+            "weight": 30,
+            "title_en": "Asks for a payment",
+            "title_hi": "भुगतान माँगा गया",
+            "detail_en": "A QR code that asks you to pay is not a form or a fine receipt.",
+            "detail_hi": "भुगतान माँगने वाला क्यूआर कोड फ़ॉर्म या जुर्माना रसीद नहीं है।"
+          },
+          {
+            "code": "upi_collect",
+            "weight": 30,
+            "title_en": "UPI collect request",
+            "title_hi": "यूपीआई कलेक्ट अनुरोध",
+            "detail_en": "Approving a collect request takes money out of your account. Nothing is ever \"credited\" by approving one.",
+            "detail_hi": "कलेक्ट अनुरोध स्वीकार करने से खाते से पैसा निकलता है। स्वीकार करने से कभी पैसा \"जमा\" नहीं होता।"
+          }
+        ],
+        "summary_en": "This QR payload asks for a payment or uses an insecure link.",
+        "summary_hi": "यह क्यूआर पेलोड भुगतान माँगता है या असुरक्षित लिंक का उपयोग करता है।",
+        "limitations_en": "A QR code cannot be verified by scanning it. This installation cannot reach any bank or government registry, so it cannot say a code is genuine — only that it contains known risky patterns.",
+        "limitations_hi": "क्यूआर कोड स्कैन करके सत्यापित नहीं किया जा सकता। यह इंस्टॉलेशन किसी बैंक या सरकारी रजिस्ट्री तक नहीं पहुँचता, इसलिए यह नहीं कह सकता कि कोड असली है — केवल यह कि उसमें ज्ञात जोखिम पैटर्न हैं।",
+        "facts": {
+          "payload_kind": "UPI payment request",
+          "registry_check": "not available"
+        },
+        "actions_en": [
+          "Do not approve a collect request you did not expect.",
+          "Pay only by typing the payee address yourself.",
+          "For a government fee, pay on the official portal, never through a QR sent on WhatsApp."
+        ],
+        "actions_hi": [
+          "अनपेक्षित कलेक्ट अनुरोध स्वीकार न करें।",
+          "भुगतान केवल स्वयं पता टाइप करके करें।",
+          "सरकारी शुल्क आधिकारिक पोर्टल पर दें, व्हाट्सएप पर भेजे क्यूआर से कभी नहीं।"
+        ]
+      }
+    },
+    "traceCheck": {
+      "checks": [
+        {
+          "id": "chk_f49130d0a27a",
+          "source": "own_fingerprint",
+          "found": false,
+          "message_en": "No match against the recorded fingerprint. An identical copy would be caught here; a re-typed or re-photographed copy would not.",
+          "message_hi": "दर्ज फिंगरप्रिंट से मेल नहीं। हूबहू प्रतिलिपि यहाँ पकड़ी जाती; फिर से टाइप या फ़ोटो की गई प्रति नहीं।",
+          "checked_at": "2026-12-05T15:27:43.672Z"
+        },
+        {
+          "id": "chk_2d69ba5edb4a",
+          "source": "reported_links",
+          "found": true,
+          "message_en": "Recorded the link you reported, with a timestamp. This is your evidence, not a verified finding.",
+          "message_hi": "आपका बताया लिंक समय-चिह्न के साथ दर्ज हुआ। यह आपका साक्ष्य है, सत्यापित निष्कर्ष नहीं।",
+          "checked_at": "2026-12-05T15:27:43.672Z"
+        },
+        {
+          "id": "chk_8cc639ede6ac",
+          "source": "public_web",
+          "found": false,
+          "message_en": "Public web search is not enabled: this installation has no crawler. Nothing was searched.",
+          "message_hi": "सार्वजनिक वेब खोज चालू नहीं: इस इंस्टॉलेशन में क्रॉलर नहीं है। कुछ खोजा नहीं गया।",
+          "checked_at": "2026-12-05T15:27:43.672Z"
+        }
+      ]
+    },
+    "traceReport": {
+      "id": "rep_676ee0df015c",
+      "body_md": "# Misuse report (draft)\n\n**Document:** reported link\n\n1. This draft records that a copy of a document was seen at: https://example.com/copied-document.\n2. Attach the screenshots you took and the timestamp above.\n3. File it with the platform, your bank, or the cyber crime portal — this tool cannot file for you.",
+      "status": "drafted",
+      "next_steps_en": [
+        "Take a screenshot that includes the address bar and the date.",
+        "Report the page to the platform hosting it.",
+        "File at cybercrime.gov.in or call 1930 if money is involved.",
+        "Tell the issuing authority when the document is an official certificate."
+      ],
+      "next_steps_hi": [
+        "पता पट्टी और तारीख सहित स्क्रीनशॉट लें।",
+        "पृष्ठ की शिकायत होस्टिंग प्लेटफ़ॉर्म को करें।",
+        "पैसा जुड़ा हो तो cybercrime.gov.in पर या 1930 पर शिकायत करें।",
+        "दस्तावेज़ सरकारी प्रमाण हो तो जारीकर्ता को सूचित करें।"
+      ]
+    }
+  }
+}

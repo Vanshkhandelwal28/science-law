@@ -5,6 +5,9 @@ import react from '@vitejs/plugin-react'
 // to one origin (http://localhost:5173). No CORS, no absolute URLs in the app,
 // and the same code works in production where Go serves the built files.
 export default defineConfig({
+  // GitHub Pages serves a project site from /<repo>/, so the hosted build needs
+  // a base path. Local dev and the Go binary both stay at "/".
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react()],
   server: {
     host: '0.0.0.0',

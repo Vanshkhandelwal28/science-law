@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { useAuth } from '../lib/auth'
 import { useI18n } from '../lib/i18n'
 import { useMeta } from '../lib/meta'
+import { STATIC_DEMO } from '../lib/staticDemo'
 import { Icon, type IconName } from './Icon'
 import { Button } from './ui'
 
@@ -131,6 +132,50 @@ function NavList({ user, onNavigate }: { user: { role: string } | null; onNaviga
   )
 }
 
+// One honest strip on every screen of the published demo. It is not dismissible
+// on purpose: a visitor who only sees the Pages URL should never mistake the
+// canned responses for a running installation.
+function StaticDemoBanner() {
+  const { pick } = useI18n()
+  return (
+    <aside
+      role="status"
+      className="mb-6 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-[12.5px] leading-relaxed text-amber-900"
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="rounded-full border border-amber-300 bg-white/70 px-2 py-[2px] text-[10.5px] font-semibold uppercase tracking-wider2 text-amber-800">
+          {pick('Static demo', 'स्थिर डेमो')}
+        </span>
+        <span className="font-semibold">
+          {pick('No server is running behind this page.', 'इस पृष्ठ के पीछे कोई सर्वर नहीं चल रहा।', )}
+        </span>
+      </div>
+      <p className="mt-1.5">
+        {pick(
+          'Responses come from a snapshot of the seeded demo content, checks run in your browser, and anything you add disappears when you reload. Nothing is saved and nothing is official.',
+          'उत्तर डेमो सामग्री की सहेजी प्रतिलिपि से आते हैं, जाँच आपके ब्राउज़र में होती है, और आप जो जोड़ते हैं वह पुनः लोड पर मिट जाता है। कुछ सहेजा नहीं जाता और कुछ आधिकारिक नहीं है।',
+        )}
+      </p>
+      <p className="mt-1.5">
+        <a
+          className="font-medium underline decoration-amber-400 underline-offset-2 hover:text-amber-950"
+          href="https://github.com/Vanshkhandelwal28/science-law/blob/main/docs/SETUP.md"
+          target="_blank"
+          rel="noreferrer noopener"
+        >
+          {pick('Run the real app on your computer', 'असली ऐप अपने कंप्यूटर पर चलाएँ')}
+        </a>
+        <span className="mx-1.5 text-amber-700/60" aria-hidden="true">
+          ·
+        </span>
+        <span>
+          {pick('Demo passwords are ignored here; any password signs you in.', 'यहाँ डेमो पासवर्ड नहीं जाँचे जाते; कोई भी पासवर्ड साइन इन कर देता है।')}
+        </span>
+      </p>
+    </aside>
+  )
+}
+
 export function Layout() {
   const { pick, lang, setLang } = useI18n()
   const { user, logout } = useAuth()
@@ -150,7 +195,11 @@ export function Layout() {
     }
   }, [open])
 
-  const notice = failed
+  // In a static build the demo banner below the header already explains the
+  // situation, so the "demo mode" strip would be a second, weaker version of it.
+  const notice = STATIC_DEMO
+    ? null
+    : failed
     ? {
         tone: 'danger' as const,
         text: pick(
@@ -317,6 +366,7 @@ export function Layout() {
         </aside>
 
         <main id="main" className="min-w-0">
+          {STATIC_DEMO ? <StaticDemoBanner /> : null}
           <Outlet />
         </main>
       </div>

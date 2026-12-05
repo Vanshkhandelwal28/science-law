@@ -20,6 +20,7 @@ display, and how to test that it doesn't.
 cd web
 npm run typecheck        # tsc --noEmit
 npm run check:routes     # render all 27 routes with react-dom/server
+npm run check:demo       # 51 assertions on the static-demo data layer
 npm run build            # tsc -b && vite build
 
 # backend: dependency resolution, compile, static analysis, tests
@@ -29,6 +30,12 @@ go build ./...
 go vet ./...
 go test ./...
 ```
+
+`check:demo` bundles `src/lib/staticDemo`, runs it in Node with a stub
+`localStorage` and asserts that every screen's data call is answered, that the
+locker stays shut until unlocked, that a scam message is flagged while an
+official link is not, and that an unsupported action returns an explicit
+`STATIC_DEMO` error instead of a fake success.
 
 All of them should pass. `check:routes` is the one that catches a page which
 compiles but throws on first paint (a missing field, a context used outside its

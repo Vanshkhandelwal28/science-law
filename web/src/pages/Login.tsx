@@ -5,6 +5,7 @@ import { Icon } from '../components/Icon'
 import { useAuth } from '../lib/auth'
 import { useI18n } from '../lib/i18n'
 import { useSubmit } from '../lib/useAsync'
+import { STATIC_DEMO } from '../lib/staticDemo'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -220,6 +221,14 @@ export default function Login() {
             </code>{' '}
             {pick('(default demo-admin-1234). The server log warns about it.', '(डिफ़ॉल्ट demo-admin-1234)। सर्वर लॉग चेतावनी देता है।')}
           </p>
+          {STATIC_DEMO ? (
+            <p className="mt-2">
+              {pick(
+                'In this static demo any password is accepted. Use admin@, notary@ or vendor@legalease.local to see those panels, or any other address for a citizen account.',
+                'इस स्थिर डेमो में कोई भी पासवर्ड स्वीकार होता है। एडमिन, नोटरी या विक्रेता पैनल के लिए admin@, notary@ या vendor@legalease.local इस्तेमाल करें; नागरिक खाते के लिए कोई भी अन्य पता।',
+              )}
+            </p>
+          ) : null}
         </Alert>
       </div>
     </div>

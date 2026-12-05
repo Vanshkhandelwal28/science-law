@@ -349,6 +349,7 @@ text was extracted.
 | Frontend builds but pages are blank | stale `web/dist` served by an old binary | `make build` again |
 | I edited `.env` and nothing changed | the server read the file at start-up | restart it; confirm `.env` sits at the repository root and that you did not also export an older value in the shell |
 | The UI loads data but nothing is saved after a restart | you are on the dev stub (`make e2e-stub`), which keeps everything in memory | use `make dev` with Go, or accept it for a demo |
+| The GitHub Pages URL shows the README, not the app | Pages is set to *Deploy from a branch: main / (root)* and there is no `index.html` at the root, so GitHub renders the README | merge the Pages workflow and set Settings → Pages → Source = **GitHub Actions**; see *The published demo* in the README |
 
 ---
 
