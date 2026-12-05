@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { Icon } from '../components/Icon'
-import { Alert, Badge, Button, Card, CardBody, ErrorNote, Loading, PageHeader, useToast } from '../components/ui'
+import { Alert, Button, ButtonLink, Card, ErrorNote, Loading, PageHeader, useToast } from '../components/ui'
 import { useAsync } from '../lib/useAsync'
 import { api } from '../lib/api'
 import { useI18n } from '../lib/i18n'
@@ -19,9 +19,9 @@ export default function StateSelect() {
   }
 
   return (
-    <div>
+    <div className="max-w-3xl">
       <PageHeader
-        eyebrow={pick('Step 1', 'चरण 1')}
+        eyebrow={pick('Step 1 of 2', 'चरण 1 / 2')}
         title={pick('Choose your state', 'अपना राज्य चुनें')}
         description={pick(
           'Rules, fees and portals differ by state. Only states with verified content are listed — we do not pretend to cover the whole country.',
@@ -29,44 +29,48 @@ export default function StateSelect() {
         )}
       />
 
-      {loading ? <Loading /> : null}
+      {loading ? <Loading rows={2} /> : null}
       {error ? <ErrorNote error={error} onRetry={reload} /> : null}
 
       {data ? (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-3">
           {data.states.map((s) => (
             <Card key={s.code}>
-              <CardBody>
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h2 className="text-lg font-semibold text-slate-900">{pick(s.name_en, s.name_hi)}</h2>
-                    <p className="mt-1 text-sm text-slate-600">
-                      {pick('Services available', 'उपलब्ध सेवाएँ')}: <span className="font-medium">{s.service_count}</span>
-                    </p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      {pick('Portal', 'पोर्टल')}: {s.portal_name || '—'} · {pick('checked', 'जाँचा')} {date(s.verified_at)}
+              <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-start gap-4">
+                  <span
+                    className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-line bg-paper-warm font-display text-[15px] font-semibold tracking-wide text-brand-800"
+                    aria-hidden="true"
+                  >
+                    {s.code}
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="font-display text-[20px] leading-snug text-slate-900">{pick(s.name_en, s.name_hi)}</h2>
+                    <p className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] text-slate-500">
+                      <span className="font-medium text-slate-700">
+                        {s.service_count} {pick('services', 'सेवाएँ')}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        {pick('Portal', 'पोर्टल')} {s.portal_name || '—'}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        {pick('checked', 'जाँचा')} {date(s.verified_at)}
+                      </span>
                     </p>
                   </div>
-                  <Badge tone="blue">{s.code}</Badge>
                 </div>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Button onClick={() => choose(s.code)}>
                     {pick('Use this state', 'यह राज्य चुनें')}
-                    <Icon name="chevron" size={16} />
+                    <Icon name="arrow" size={15} />
                   </Button>
                   {s.portal_url ? (
-                    <a
-                      href={s.portal_url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-1 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
-                    >
-                      {pick('Official portal', 'आधिकारिक पोर्टल')}
-                      <Icon name="globe" size={14} />
-                    </a>
+                    <ButtonLink href={s.portal_url}>{pick('Official portal', 'आधिकारिक पोर्टल')}</ButtonLink>
                   ) : null}
                 </div>
-              </CardBody>
+              </div>
             </Card>
           ))}
         </div>

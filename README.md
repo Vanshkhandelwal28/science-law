@@ -138,6 +138,33 @@ docs/                  setup, testing, demo, architecture, data model, security,
 Makefile               every command above, plus tidy/fmt/vet/clean/reset-data
 ```
 
+## The interface
+
+The front end is a design system with one opinion: it should read like a printed
+public-service document, not a dashboard template. Warm paper rather than
+blue-grey, deep pine for actions, one clay accent, hairline borders instead of
+drop shadows, and an editorial serif for headings.
+
+**Type.** Fraunces (variable, self-hosted via `@fontsource-variable/fraunces`) for
+headings, Inter Tight for interface text, Noto Sans Devanagari for Hindi body copy
+and Tiro Devanagari Hindi as the Hindi display face. All four are npm packages, so
+the app makes **no request to a font CDN** and renders correctly offline.
+
+**Where to change what.**
+
+| File | Owns |
+| --- | --- |
+| `web/tailwind.config.js` | colour ramps (`paper`, `ink`, `line`, `brand` pine, `accent` clay), font stacks, radii, shadows, motion |
+| `web/src/index.css` | font imports, base type scale, focus ring, `.surface` / `.btn` / `.eyebrow` recipes, print and reduced-motion rules |
+| `web/src/components/ui.tsx` | Button, Card, Field, inputs, Badge, Alert, Stat, PageHeader, EmptyState, Toast |
+| `web/src/components/Layout.tsx` | header, grouped sidebar, mobile drawer, honest status banner, footer |
+
+**Rules for new screens.** Use the primitives rather than new colours; use the
+semantic tones on `Badge`/`Alert` (verified / needs attention / failed /
+unavailable) and nothing else; keep controls at 44px so they are usable on a
+phone at a CSC desk; keep the light theme (there is no dark mode by design);
+and keep every Hindi string next to its English one through `pick(en, hi)`.
+
 ## Verified vs. unverified
 
 Stated plainly, because a demo that hides this is worse than one that shows it.

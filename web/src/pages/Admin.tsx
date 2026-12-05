@@ -49,13 +49,13 @@ export default function Admin() {
         )}
       />
 
-      <div className="mb-5 flex flex-wrap gap-1 rounded-xl border border-slate-300 bg-white p-1 text-sm">
+      <div className="mb-5 flex flex-wrap gap-1 rounded-[10px] border border-line bg-paper-warm p-1 text-[13px]">
         {tabs.map((t) => (
           <button
             key={t.key}
             type="button"
             onClick={() => setParams(t.key === 'overview' ? {} : { tab: t.key })}
-            className={`rounded-lg px-3 py-1.5 ${tab === t.key ? 'bg-brand-600 text-white' : 'text-slate-700 hover:bg-slate-50'}`}
+            className={`rounded-[7px] px-3 py-1.5 transition ${tab === t.key ? 'bg-white text-slate-900 shadow-line ring-1 ring-line' : 'text-slate-500 hover:text-slate-800'}`}
           >
             {t.label}
           </button>
@@ -204,23 +204,23 @@ function Users() {
       />
       <CardBody>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="text-xs uppercase tracking-wide text-slate-500">
+          <table className="w-full min-w-[720px] text-left text-[13px]">
+            <thead className="border-b border-line text-[11px] uppercase tracking-wider2 text-slate-500">
               <tr>
-                <th className="py-2 pr-4">{pick('Name', 'नाम')}</th>
-                <th className="py-2 pr-4">{pick('Email', 'ईमेल')}</th>
-                <th className="py-2 pr-4">{pick('Joined', 'जुड़े')}</th>
-                <th className="py-2 pr-4">{pick('Role', 'भूमिका')}</th>
-                <th className="py-2">{pick('Directory listing', 'निर्देशिका प्रविष्टि')}</th>
+                <th className="py-2.5 pr-4 font-semibold">{pick('Name', 'नाम')}</th>
+                <th className="py-2.5 pr-4 font-semibold">{pick('Email', 'ईमेल')}</th>
+                <th className="py-2.5 pr-4 font-semibold">{pick('Joined', 'जुड़े')}</th>
+                <th className="py-2.5 pr-4 font-semibold">{pick('Role', 'भूमिका')}</th>
+                <th className="py-2.5 font-semibold">{pick('Directory listing', 'निर्देशिका प्रविष्टि')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line-soft">
               {data?.users.map((u) => (
                 <tr key={u.id}>
-                  <td className="py-2 pr-4 font-medium text-slate-900">{u.display_name}</td>
-                  <td className="py-2 pr-4 text-slate-600">{u.email}</td>
-                  <td className="py-2 pr-4 text-slate-600">{date(u.created_at)}</td>
-                  <td className="py-2 pr-4">
+                  <td className="py-3 pr-4 font-medium text-slate-900">{u.display_name}</td>
+                  <td className="py-3 pr-4 text-slate-600">{u.email}</td>
+                  <td className="py-3 pr-4 tabular text-slate-600">{date(u.created_at)}</td>
+                  <td className="py-3 pr-4">
                     <Select
                       value={u.role}
                       disabled={pending === u.id}

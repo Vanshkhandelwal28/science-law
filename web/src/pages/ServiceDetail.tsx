@@ -38,7 +38,7 @@ export default function ServiceDetail() {
             href={s.official_url}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700"
+            className="btn btn-md btn-primary"
           >
             {pick('Open official portal', 'आधिकारिक पोर्टल खोलें')}
             <Icon name="globe" size={16} />

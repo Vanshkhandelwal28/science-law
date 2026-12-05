@@ -140,7 +140,7 @@ export default function Tracker() {
                         await api.patch(`/applications/${a.id}`, { status: e.target.value }).catch(() => null)
                         await apps.reload()
                       }}
-                      className="rounded-xl border border-slate-300 px-2 py-1 text-xs"
+                      className="rounded-md border border-line px-2 py-1 text-xs text-slate-600 transition hover:border-slate-300 hover:bg-white"
                     >
                       {STATUSES.map((s) => (
                         <option key={s} value={s}>

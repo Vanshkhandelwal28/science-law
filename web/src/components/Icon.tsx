@@ -30,6 +30,9 @@ export type IconName =
   | 'download'
   | 'lock'
   | 'trash'
+  | 'info'
+  | 'arrow'
+  | 'clock'
 
 // 24x24 grid, stroke-based, drawn simply on purpose.
 const PATHS: Record<IconName, string> = {
@@ -61,6 +64,9 @@ const PATHS: Record<IconName, string> = {
   download: 'M12 4v10m0 0 4-4m-4 4-4-4M5 20h14',
   lock: 'M6 11h12v9H6v-9Zm3 0V8a3 3 0 0 1 6 0v3',
   trash: 'M5 7h14M9 7V4h6v3m-8 0 1 13h8l1-13',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5m0-8h.01',
+  arrow: 'M4 12h15m0 0-6-6m6 6-6 6',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v5l3 2',
 }
 
 export function Icon({ name, size = 20, className = '' }: { name: IconName; size?: number; className?: string }) {

@@ -51,18 +51,18 @@ export default function SchemeFinder() {
         )}
       />
 
-      <div className="mb-5 inline-flex rounded-xl border border-slate-300 bg-white p-1 text-sm">
+      <div className="mb-5 inline-flex rounded-[10px] border border-line bg-paper-warm p-1 text-[13px]">
         <button
           type="button"
           onClick={() => setTab('check')}
-          className={`rounded-lg px-3 py-1.5 ${tab === 'check' ? 'bg-brand-600 text-white' : 'text-slate-700'}`}
+          className={`rounded-[7px] px-3 py-1.5 transition ${tab === 'check' ? 'bg-white text-slate-900 shadow-line ring-1 ring-line' : 'text-slate-500 hover:text-slate-800'}`}
         >
           {pick('Check my eligibility', 'मेरी पात्रता जाँचें')}
         </button>
         <button
           type="button"
           onClick={() => setTab('browse')}
-          className={`rounded-lg px-3 py-1.5 ${tab === 'browse' ? 'bg-brand-600 text-white' : 'text-slate-700'}`}
+          className={`rounded-[7px] px-3 py-1.5 transition ${tab === 'browse' ? 'bg-white text-slate-900 shadow-line ring-1 ring-line' : 'text-slate-500 hover:text-slate-800'}`}
         >
           {pick('Browse all schemes', 'सभी योजनाएँ देखें')}
         </button>
@@ -119,31 +119,40 @@ function Browse() {
         {data?.schemes.map((s) => (
           <Card key={s.slug} className="h-full">
             <CardBody>
-              <div className="flex items-start justify-between gap-2">
-                <h2 className="text-base font-semibold text-slate-900">{pick(s.name_en, s.name_hi)}</h2>
+              <div className="flex items-start justify-between gap-3">
+                <h2 className="font-display text-[18px] leading-snug text-slate-900">{pick(s.name_en, s.name_hi)}</h2>
                 <Badge tone={s.level === 'central' ? 'violet' : 'blue'}>
                   {s.level === 'central' ? pick('Central', 'केंद्र') : pick('State', 'राज्य')}
                 </Badge>
               </div>
-              <p className="mt-1 text-sm text-slate-600">{pick(s.description_en, s.description_hi)}</p>
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">{pick(s.description_en, s.description_hi)}</p>
               {s.benefit_en || s.benefit_hi ? (
-                <p className="mt-2 rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-700">
-                  <span className="font-medium">{pick('Benefit', 'लाभ')}: </span>
-                  {pick(s.benefit_en, s.benefit_hi)}
-                </p>
+                <div className="mt-3 border-l-2 border-accent-300 bg-accent-50/50 py-2 pl-3 pr-2">
+                  <p className="eyebrow-muted text-accent-700">{pick('Benefit', 'लाभ')}</p>
+                  <p className="mt-0.5 text-[13px] leading-relaxed text-slate-800">{pick(s.benefit_en, s.benefit_hi)}</p>
+                </div>
               ) : null}
               {s.documents_en || s.documents_hi ? (
-                <p className="mt-2 text-xs text-slate-500">
-                  <span className="font-medium">{pick('Documents', 'दस्तावेज़')}: </span>
+                <p className="mt-3 text-[12px] leading-relaxed text-slate-600">
+                  <span className="font-semibold text-slate-700">{pick('Documents', 'दस्तावेज़')}: </span>
                   {pick(s.documents_en, s.documents_hi)}
                 </p>
               ) : null}
-              <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
-                <a href={s.official_url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-brand-700 hover:underline">
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line-soft pt-2.5 text-[11.5px] text-slate-500">
+                <a
+                  href={s.official_url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex items-center gap-1 font-medium text-brand-700 hover:underline"
+                >
                   {pick('Official page', 'आधिकारिक पेज')} <Icon name="globe" size={12} />
                 </a>
-                {s.helpline ? <span className="text-slate-500">{pick('Helpline', 'हेल्पलाइन')}: {s.helpline}</span> : null}
-                <span className="text-slate-500">
+                {s.helpline ? (
+                  <span>
+                    {pick('Helpline', 'हेल्पलाइन')}: <span className="tabular">{s.helpline}</span>
+                  </span>
+                ) : null}
+                <span>
                   {pick('Checked', 'जाँचा')} {date(s.verified_at)}
                 </span>
               </div>

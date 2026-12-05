@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Icon } from '../components/Icon'
 import { ScanResultView } from '../components/ScanResultView'
 import {
+  Select,
   Alert,
   Badge,
   Button,
@@ -67,11 +68,11 @@ export default function Verify() {
         </Alert>
       </div>
 
-      <div className="mb-4 inline-flex rounded-xl border border-slate-300 bg-white p-1 text-sm">
-        <button type="button" onClick={() => setTab('qr')} className={`rounded-lg px-3 py-1.5 ${tab === 'qr' ? 'bg-brand-600 text-white' : 'text-slate-700'}`}>
+      <div className="mb-4 inline-flex rounded-[10px] border border-line bg-paper-warm p-1 text-[13px]">
+        <button type="button" onClick={() => setTab('qr')} className={`rounded-[7px] px-3 py-1.5 transition ${tab === 'qr' ? 'bg-white text-slate-900 shadow-line ring-1 ring-line' : 'text-slate-500 hover:text-slate-800'}`}>
           {pick('QR code content', 'QR कोड की सामग्री')}
         </button>
-        <button type="button" onClick={() => setTab('file')} className={`rounded-lg px-3 py-1.5 ${tab === 'file' ? 'bg-brand-600 text-white' : 'text-slate-700'}`}>
+        <button type="button" onClick={() => setTab('file')} className={`rounded-[7px] px-3 py-1.5 transition ${tab === 'file' ? 'bg-white text-slate-900 shadow-line ring-1 ring-line' : 'text-slate-500 hover:text-slate-800'}`}>
           {pick('Compare with my record', 'मेरे रिकॉर्ड से मिलाएँ')}
         </button>
       </div>
@@ -169,7 +170,7 @@ function FileCompare() {
             <input
               type="file"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="block w-full rounded-xl border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-sm"
+              className="file-input"
             />
           </Field>
           {error ? <ErrorNote error={error} /> : null}
@@ -279,18 +280,12 @@ function RecordPicker({ value, onChange }: { value: string; onChange: (v: string
   }
 
   return (
-    <select
+    <Select
       value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
-    >
-      <option value="">{pick('Choose a record', 'रिकॉर्ड चुनें')}</option>
-      {data.records.map((r) => (
-        <option key={r.id} value={r.id}>
-          {r.label}
-        </option>
-      ))}
-    </select>
+      onChange={onChange}
+      placeholder={pick('Choose a record', 'रिकॉर्ड चुनें')}
+      options={data.records.map((r) => ({ value: r.id, label: r.label }))}
+    />
   )
 }
 

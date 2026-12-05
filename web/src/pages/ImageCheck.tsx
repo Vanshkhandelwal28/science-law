@@ -68,7 +68,7 @@ export default function ImageCheck() {
                 setFile(e.target.files?.[0] ?? null)
                 setResult(null)
               }}
-              className="block w-full rounded-xl border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-sm"
+              className="file-input"
             />
             {file ? (
               <p className="text-xs text-slate-600">

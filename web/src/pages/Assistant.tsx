@@ -80,7 +80,7 @@ export default function Assistant() {
           <CardBody className="flex min-h-[24rem] flex-col">
             <div className="flex-1 space-y-4 overflow-y-auto pr-1" aria-live="polite">
               {messages.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-slate-300 px-4 py-6 text-sm text-slate-600">
+                <div className="rounded-xl border border-dashed border-line-strong bg-paper-warm/60 px-4 py-6 text-[13.5px] leading-relaxed text-slate-600">
                   {pick(
                     'Type a question below, or pick one of the suggestions. Nothing is sent anywhere unless you press send.',
                     'नीचे प्रश्न लिखें या सुझाव में से चुनें। जब तक आप भेजें नहीं, कुछ भी कहीं नहीं जाता।',
@@ -91,8 +91,10 @@ export default function Assistant() {
               {messages.map((m) => (
                 <div key={m.id} className={m.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
                   <div
-                    className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm ${
-                      m.role === 'user' ? 'bg-brand-600 text-white' : 'border border-slate-200 bg-slate-50 text-slate-800'
+                    className={`max-w-[85%] px-4 py-3 text-[13.5px] shadow-line ${
+                      m.role === 'user'
+                        ? 'rounded-2xl rounded-br-md bg-ink text-paper'
+                        : 'rounded-2xl rounded-bl-md border border-line bg-paper-warm text-slate-800'
                     }`}
                   >
                     <p className="whitespace-pre-wrap leading-relaxed">{m.content}</p>
@@ -188,7 +190,7 @@ export default function Assistant() {
                     <button
                       type="button"
                       onClick={() => void send(q)}
-                      className="w-full rounded-xl border border-slate-200 px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-50"
+                      className="w-full rounded-lg border border-line bg-white px-3 py-2 text-left text-[13px] text-slate-700 transition hover:border-slate-300 hover:bg-paper-warm"
                     >
                       {q}
                     </button>

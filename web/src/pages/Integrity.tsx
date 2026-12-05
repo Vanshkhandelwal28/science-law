@@ -72,7 +72,7 @@ export default function Integrity() {
                 setFile(e.target.files?.[0] ?? null)
                 setHashed(null)
               }}
-              className="block w-full rounded-xl border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-sm"
+              className="file-input"
             />
             <Field label={pick('Label (optional)', 'लेबल (वैकल्पिक)')} hint={pick('e.g. "Domicile certificate, issued 12 Mar 2026".', 'जैसे "मूल निवास प्रमाण पत्र, जारी 12 मार्च 2026"।')}>
               <TextInput value={label} onChange={setLabel} placeholder={pick('What is this document?', 'यह कौन-सा दस्तावेज़ है?')} />
