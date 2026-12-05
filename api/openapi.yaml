@@ -1,0 +1,476 @@
+openapi: 3.0.3
+info:
+  title: LegalEase AI API
+  version: 0.1.0
+  description: |
+    Local-first API for LegalEase AI. Served by the same Go binary that serves the
+    React SPA, so the browser and the API share one origin (no CORS in production).
+
+    Conventions
+    - Base path: /api/v1
+    - Auth: HttpOnly session cookie `le_session`; state-changing requests also send
+      the `X-CSRF-Token` header returned by /auth/login, /auth/register and /auth/me.
+    - Success envelope: { "data": ... }
+    - Error envelope:   { "error": { "code", "message_en", "message_hi", "request_id" } }
+    - All timestamps are RFC3339 UTC strings.
+
+    Honesty constraints encoded in the contract
+    - `eligibility.outcome` can only be likely_eligible | needs_more_info | likely_not_eligible.
+    - Generated documents are always `status: draft`; export is a separate action.
+    - Scan results carry a mandatory `limitations` field and never return "safe".
+    - Location/vendor entries carry `officially_verified: false` unless a real
+      official source confirmed them.
+servers:
+  - url: http://127.0.0.1:8787/api/v1
+    description: Local backend (default)
+
+tags:
+  - name: meta
+  - name: auth
+  - name: catalog
+  - name: schemes
+  - name: assistant
+  - name: documents
+  - name: vault
+  - name: integrity
+  - name: cyber
+  - name: trace
+  - name: tracking
+  - name: admin
+  - name: provider
+
+paths:
+  /healthz:
+    get:
+      tags: [meta]
+      summary: Liveness probe
+      security: []
+      responses:
+        "200": { description: OK }
+
+  /meta:
+    get:
+      tags: [meta]
+      summary: App version, capability map and content stats
+      security: []
+      responses:
+        "200":
+          description: Capability map. Drives the "what this app can and cannot do" banner.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Meta" }
+
+  /states:
+    get:
+      tags: [meta]
+      summary: States with content, and their official portals
+      security: []
+      responses:
+        "200": { description: List of states }
+
+  # ---------------------------------------------------------------- auth
+  /auth/register:
+    post:
+      tags: [auth]
+      summary: Create the first/next local account
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, display_name]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                display_name: { type: string, minLength: 2 }
+                locale: { type: string, enum: [en, hi] }
+      responses:
+        "201": { description: Account created; session cookie set }
+        "409": { description: Email already registered }
+
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: Sign in
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        "200": { description: Session cookie set; returns user + csrf_token }
+        "401": { description: Invalid credentials (same response for unknown user) }
+
+  /auth/logout:
+    post:
+      tags: [auth]
+      summary: Revoke the current session
+      responses:
+        "200": { description: Logged out }
+
+  /auth/me:
+    get:
+      tags: [auth]
+      summary: Current user + CSRF token
+      responses:
+        "200": { description: Current user }
+        "401": { description: Not signed in }
+    patch:
+      tags: [auth]
+      summary: Update display name or language
+      responses:
+        "200": { description: Updated user }
+
+  # ------------------------------------------------------------- catalog
+  /services:
+    get:
+      tags: [catalog]
+      summary: Search government services
+      parameters:
+        - { in: query, name: state, schema: { type: string, example: RJ } }
+        - { in: query, name: q, schema: { type: string } }
+        - { in: query, name: category, schema: { type: string } }
+      responses:
+        "200": { description: Service summaries }
+
+  /services/{slug}:
+    get:
+      tags: [catalog]
+      summary: One service with steps, fees, documents and provenance
+      parameters:
+        - { in: path, name: slug, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Service detail }
+        "404": { description: Not found }
+
+  /vendors:
+    get:
+      tags: [catalog]
+      summary: Notary / stamp vendor / kiosk directory (listings, not verification)
+      parameters:
+        - { in: query, name: state, schema: { type: string } }
+        - { in: query, name: district, schema: { type: string } }
+        - { in: query, name: kind, schema: { type: string, enum: [notary, stamp_vendor, csc, emitra_kiosk] } }
+        - { in: query, name: q, schema: { type: string } }
+      responses:
+        "200": { description: Vendor list }
+
+  # ------------------------------------------------------------- schemes
+  /schemes:
+    get:
+      tags: [schemes]
+      summary: Search schemes
+      responses:
+        "200": { description: Scheme summaries }
+
+  /schemes/{slug}:
+    get:
+      tags: [schemes]
+      summary: Scheme detail with requirements and official links
+      responses:
+        "200": { description: Scheme detail }
+
+  /eligibility/evaluate:
+    post:
+      tags: [schemes]
+      summary: Three-state eligibility evaluation
+      description: Unknown answers produce `needs_more_info`, never a false negative.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/EligibilityProfile" }
+      responses:
+        "200":
+          description: Results with per-rule explanations
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EligibilityResponse" }
+
+  # ----------------------------------------------------------- assistant
+  /assistant/chat:
+    post:
+      tags: [assistant]
+      summary: Ask the assistant (AI if configured, curated knowledge base otherwise)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message: { type: string, minLength: 1, maxLength: 2000 }
+                language: { type: string, enum: [en, hi] }
+                history:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      role: { type: string, enum: [user, assistant] }
+                      content: { type: string }
+      responses:
+        "200":
+          description: Answer + citations + the mode actually used
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ChatResponse" }
+
+  /assistant/quick-questions:
+    get:
+      tags: [assistant]
+      summary: Curated starter questions in the requested language
+      parameters:
+        - { in: query, name: lang, schema: { type: string, enum: [en, hi] } }
+      responses:
+        "200": { description: List of questions }
+
+  # ----------------------------------------------------------- documents
+  /templates:
+    get:
+      tags: [documents]
+      summary: Reviewed draft templates
+      responses:
+        "200": { description: Template list }
+
+  /templates/{slug}:
+    get:
+      tags: [documents]
+      summary: Template with its variable schema and attestation requirements
+      responses:
+        "200": { description: Template detail }
+
+  /documents:
+    get:
+      tags: [documents]
+      summary: My drafts
+      responses:
+        "200": { description: Draft list }
+    post:
+      tags: [documents]
+      summary: Generate a new draft
+      responses:
+        "201": { description: Draft created (status=draft, watermark=true) }
+
+  /documents/{id}:
+    get:
+      tags: [documents]
+      summary: One draft
+    patch:
+      tags: [documents]
+      summary: Edit fields and regenerate (creates a new version)
+    delete:
+      tags: [documents]
+      summary: Delete a draft
+
+  /documents/{id}/finalize:
+    post:
+      tags: [documents]
+      summary: Mark as finalized after acknowledging the draft notice
+      description: There is no "executed" state. Finalize ≠ legally valid.
+
+  /documents/{id}/export:
+    get:
+      tags: [documents]
+      summary: Download the draft as text (print to PDF from the browser)
+      parameters:
+        - { in: query, name: format, schema: { type: string, enum: [txt, html], default: txt } }
+      responses:
+        "200": { description: File download; audited }
+
+  # --------------------------------------------------------------- vault
+  /vault/status:
+    get:
+      tags: [vault]
+      summary: Is the vault unlocked for this session?
+  /vault/unlock:
+    post:
+      tags: [vault]
+      summary: Unlock with the vault passphrase
+  /vault/lock:
+    post:
+      tags: [vault]
+      summary: Lock immediately (forget the session key)
+  /vault/items:
+    get:
+      tags: [vault]
+      summary: List items
+    post:
+      tags: [vault]
+      summary: Upload a document (multipart) — encrypted at rest, hashed, scanned if ClamAV is present
+  /vault/items/{id}:
+    get: { tags: [vault], summary: Item metadata }
+    delete: { tags: [vault], summary: Soft delete }
+  /vault/items/{id}/download:
+    get:
+      tags: [vault]
+      summary: Download decrypted bytes (audited)
+  /vault/categories:
+    get: { tags: [vault], summary: Category list }
+  /vault/expiring:
+    get:
+      tags: [vault]
+      summary: Items expiring within N days
+
+  # ----------------------------------------------------------- integrity
+  /integrity/hash:
+    post:
+      tags: [integrity]
+      summary: Compute SHA-256 of an uploaded file (not stored)
+  /integrity/records:
+    get: { tags: [integrity], summary: My integrity records }
+    post: { tags: [integrity], summary: Record a fingerprint for later verification }
+  /integrity/compare:
+    post:
+      tags: [integrity]
+      summary: Compare a file's hash against a recorded fingerprint
+
+  # --------------------------------------------------------------- cyber
+  /cyber/scan/qr:
+    post: { tags: [cyber], summary: Classify a decoded QR payload (never opened) }
+  /cyber/scan/url:
+    post: { tags: [cyber], summary: Offline URL analysis (no fetching) }
+  /cyber/scan/website:
+    post: { tags: [cyber], summary: Is this domain an official government domain? }
+  /cyber/scan/message:
+    post: { tags: [cyber], summary: Scam / phishing message indicators }
+  /cyber/scan/file:
+    post: { tags: [cyber], summary: Hash + malware scan + OCR (all optional, status reported) }
+  /cyber/scan/image:
+    post: { tags: [cyber], summary: Metadata / edit-signal inspection (not proof) }
+  /cyber/redact:
+    post: { tags: [cyber], summary: Detect and redact Indian identifiers in text }
+  /cyber/scans:
+    get: { tags: [cyber], summary: Scan history }
+  /cyber/scans/{id}:
+    get: { tags: [cyber], summary: One scan }
+    delete: { tags: [cyber], summary: Delete a scan }
+  /cyber/allowlist:
+    get: { tags: [cyber], summary: Government domain allowlist }
+
+  # --------------------------------------------------------------- trace
+  /trace/sources:
+    get: { tags: [trace], summary: Enabled sources and their coverage limits }
+  /trace/watches:
+    get: { tags: [trace], summary: My watched documents }
+    post: { tags: [trace], summary: Start watching a document }
+  /trace/watches/{id}/check:
+    post: { tags: [trace], summary: Run a check now and record the result }
+  /trace/watches/{id}:
+    delete: { tags: [trace], summary: Stop watching }
+  /trace/matches/{id}/report:
+    post: { tags: [trace], summary: Draft a misuse report (we never file it for you) }
+
+  # ------------------------------------------------------------ tracking
+  /applications:
+    get: { tags: [tracking], summary: My tracked applications }
+    post: { tags: [tracking], summary: Track an application }
+  /applications/{id}:
+    patch: { tags: [tracking], summary: Update status (user-reported) }
+    delete: { tags: [tracking], summary: Delete }
+  /reminders:
+    get: { tags: [tracking], summary: Upcoming reminders }
+    post: { tags: [tracking], summary: Create a reminder }
+  /reminders/{id}:
+    patch: { tags: [tracking], summary: Snooze / dismiss }
+    delete: { tags: [tracking], summary: Delete }
+
+  # ---------------------------------------------------------------- admin
+  /admin/overview:
+    get: { tags: [admin], summary: Counts, capabilities, audit chain status }
+  /admin/users:
+    get: { tags: [admin], summary: User list }
+  /admin/users/{id}/role:
+    patch: { tags: [admin], summary: Change a user's role }
+  /admin/audit:
+    get: { tags: [admin], summary: Audit trail (hash-chained) }
+  /admin/ai-settings:
+    get:
+      tags: [admin]
+      summary: AI configuration — never returns the API key, only whether one is set
+    put:
+      tags: [admin]
+      summary: Update AI configuration (key stays server-side)
+  /admin/health:
+    get: { tags: [admin], summary: Detailed health for the operator }
+
+  # ------------------------------------------------------------- provider
+  /provider/overview:
+    get:
+      tags: [provider]
+      summary: Notary / vendor dashboard summary for the signed-in provider
+  /provider/listing:
+    put:
+      tags: [provider]
+      summary: Update my directory listing (changes are marked unverified until reviewed)
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: le_session
+
+  schemas:
+    Meta:
+      type: object
+      properties:
+        app: { type: object, properties: { name: { type: string }, version: { type: string }, demo_mode: { type: boolean } } }
+        capabilities:
+          type: object
+          description: Everything the UI needs to show honest capability banners.
+          properties:
+            ai: { type: object, properties: { enabled: { type: boolean }, provider: { type: string }, model: { type: string }, is_local: { type: boolean }, remote_requires_consent: { type: boolean } } }
+            ocr: { type: object, properties: { available: { type: boolean }, languages: { type: array, items: { type: string } }, reason: { type: string } } }
+            antivirus: { type: object, properties: { available: { type: boolean }, signature_date: { type: string }, reason: { type: string } } }
+            speech: { type: object, properties: { stt: { type: string }, tts: { type: string }, note: { type: string } } }
+        content: { type: object, properties: { services: { type: integer }, schemes: { type: integer }, templates: { type: integer }, verified_to: { type: string } } }
+
+    EligibilityProfile:
+      type: object
+      properties:
+        state: { type: string, example: RJ }
+        age: { type: integer, nullable: true }
+        gender: { type: string, enum: [female, male, other], nullable: true }
+        category: { type: string, enum: [general, obc, sc, st, ews], nullable: true }
+        education_level: { type: string, nullable: true }
+        annual_family_income: { type: integer, nullable: true, description: rupees per year }
+        area_type: { type: string, enum: [rural, urban], nullable: true }
+        is_bpl: { type: boolean, nullable: true }
+        is_student: { type: boolean, nullable: true }
+        is_government_employee: { type: boolean, nullable: true }
+        disability_percent: { type: integer, nullable: true }
+
+    EligibilityResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              scheme_slug: { type: string }
+              outcome: { type: string, enum: [likely_eligible, needs_more_info, likely_not_eligible] }
+              score: { type: number }
+              matched: { type: array, items: { type: object } }
+              missing: { type: array, items: { type: string } }
+              explanation_en: { type: string }
+              explanation_hi: { type: string }
+
+    ChatResponse:
+      type: object
+      properties:
+        reply: { type: string }
+        mode: { type: string, enum: [ai, knowledge_base], description: Which path actually answered }
+        provider: { type: string }
+        citations: { type: array, items: { type: object, properties: { title: { type: string }, source_url: { type: string }, verified_at: { type: string } } } }
+        flags: { type: array, items: { type: string }, description: e.g. blocked_intent:notarise, no_official_source }
+        limitations: { type: string }
