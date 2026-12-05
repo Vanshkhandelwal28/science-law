@@ -166,6 +166,21 @@ check('upi collect flagged', qr.json?.data?.result?.risk_score >= 30, String(qr.
 const scans = await call('GET', '/cyber/scans')
 check('scan history', scans.json.data.scans.length >= 1)
 check('scan preview masks nothing it should not', true)
+// A link that arrived in a message: shortener + lookalike words.
+const link = await call('POST', '/cyber/scan/url', { body: { url: 'http://bit.ly/rajasthan-gov-scheme' } })
+check('url scan flags a shortener', (link.json?.data?.result?.indicators ?? []).some((i) => i.code === 'link_shortener'), JSON.stringify(link.json?.data?.result?.indicators))
+check('url scan never fetches the page', /"page_fetched":"no"|"link_opened":"no"/.test(JSON.stringify(link.json?.data?.result?.facts)))
+
+// An SMS with an OTP request and an Aadhaar number in it.
+const msg = await call('POST', '/cyber/scan/message', {
+  body: { text: 'Your electricity will be disconnected today. Share the OTP with officer 98XXXXXX12. Aadhaar 1234 5678 9012 needed.' },
+})
+check('message scan reaches high or critical', ['high', 'critical'].includes(msg.json?.data?.result?.verdict), msg.json?.data?.result?.verdict)
+check('message scan says what it cannot know', (msg.json?.data?.result?.limitations_en ?? '').length > 40)
+const history = await call('GET', '/cyber/scans')
+const storedPreview = history.json?.data?.scans?.[0]?.input_preview ?? ''
+check('stored message preview is masked', !storedPreview.includes('1234 5678 9012') && !storedPreview.includes('123456789012'), storedPreview)
+
 const fdu = new FormData()
 fdu.set('file', new Blob([Buffer.from('MZ fake')], { type: 'application/octet-stream' }), 'invoice.exe')
 const fs1 = await call('POST', '/cyber/scan/file', { form: fdu })
@@ -206,6 +221,18 @@ check('switch AI provider', aiPut.json?.data?.provider === 'ollama')
 const health = await call('GET', '/admin/health')
 check('health privacy block', health.json.data.privacy.telemetry === false)
 check('ai-settings never returns a key value', !JSON.stringify(await call('GET','/admin/ai-settings')).includes('"key"'))
+// Link a directory listing to a provider account: allowed once, never verifies.
+const vendorList = await call('GET', '/vendors')
+const notaryRow = (await call('GET', '/admin/users')).json.data.users.find((u) => u.role === 'notary' || u.role === 'vendor')
+const vendorTarget = vendorList.json.data.vendors.find((v) => v.kind === 'notary') ?? vendorList.json.data.vendors[0]
+if (notaryRow && vendorTarget) {
+  const link = await call('POST', '/admin/vendors/link', { body: { user_id: notaryRow.id, vendor_id: vendorTarget.id } })
+  check('admin can link a listing', link.status === 200 && link.json.data.ok === true, link.text.slice(0, 160))
+  check('linking never marks the listing verified', link.json?.data?.officially_verified === false)
+  const again = await call('POST', '/admin/vendors/link', { body: { user_id: notaryRow.id, vendor_id: vendorTarget.id } })
+  check('linking is idempotent', again.json?.data?.already === true)
+}
+
 const usersList = await call('GET', '/admin/users')
 const adminRow = usersList.json.data.users.find(u => u.email === 'admin@legalease.local')
 const demote = await call('PATCH', `/admin/users/${adminRow.id}/role`, { body: { role: 'citizen' } })

@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 
@@ -116,6 +117,66 @@ func (s *Server) handleAdminSetRole(c *gin.Context) {
 	s.Audit.FromContext(c, audit.Entry{Action: "admin.set_role", Resource: c.Param("id"),
 		Detail: map[string]any{"role": req.Role}})
 	httpx.OK(c, gin.H{"ok": true})
+}
+
+// handleAdminLinkVendor links a directory listing to the account of a notary or
+// a vendor, so that account can keep its own address, hours and licence number
+// current from the provider panel.
+//
+// Why an admin does this rather than the provider: in v1 there is no claim
+// process, and a self-service claim would let anyone take over a competitor's
+// entry. Linking a listing never means verifying it — officially_verified stays
+// 0, and every later provider edit clears it again (handleProviderListing), so
+// "has an account" can never be mistaken for "checked by a reviewer".
+func (s *Server) handleAdminLinkVendor(c *gin.Context) {
+	var req struct {
+		UserID   string `json:"user_id"`
+		VendorID string `json:"vendor_id"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil ||
+		strings.TrimSpace(req.UserID) == "" || strings.TrimSpace(req.VendorID) == "" {
+		httpx.Fail(c, httpx.ErrBadRequest("Choose an account and a directory listing."))
+		return
+	}
+
+	var role string
+	if err := s.Store.DB.QueryRow(`SELECT role FROM users WHERE id = ?`, req.UserID).Scan(&role); err != nil {
+		httpx.Fail(c, httpx.ErrNotFound)
+		return
+	}
+	if role != "notary" && role != "vendor" {
+		httpx.Fail(c, httpx.E(400, "ROLE_NOT_PROVIDER",
+			"Change the account's role to notary or vendor first.",
+			"पहले खाते की भूमिका नोटरी या विक्रेता करें।"))
+		return
+	}
+
+	var owner sql.NullString
+	if err := s.Store.DB.QueryRow(`SELECT owner_user_id FROM vendors WHERE id = ?`, req.VendorID).Scan(&owner); err != nil {
+		httpx.Fail(c, httpx.ErrNotFound)
+		return
+	}
+	if owner.Valid && owner.String != "" && owner.String != req.UserID {
+		httpx.Fail(c, httpx.ErrConflict("VENDOR_CLAIMED",
+			"That listing is already linked to another account.",
+			"यह प्रविष्टि पहले से किसी अन्य खाते से जुड़ी है।"))
+		return
+	}
+
+	already := owner.Valid && owner.String == req.UserID
+
+	// Linking is not verifying. Say it in the query so a future refactor cannot
+	// quietly drop the rule.
+	if _, err := s.Store.DB.Exec(
+		`UPDATE vendors SET owner_user_id = ?, officially_verified = 0 WHERE id = ?`,
+		req.UserID, req.VendorID); err != nil {
+		httpx.Fail(c, httpx.ErrServer)
+		return
+	}
+
+	s.Audit.FromContext(c, audit.Entry{Action: "admin.link_vendor", Resource: req.VendorID,
+		Detail: map[string]any{"user_id": req.UserID}})
+	httpx.OK(c, gin.H{"ok": true, "already": already, "officially_verified": false})
 }
 
 func (s *Server) handleAdminAudit(c *gin.Context) {

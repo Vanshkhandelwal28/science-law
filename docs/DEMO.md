@@ -36,14 +36,25 @@ Then check, in this order (5 minutes):
    is set) and shows at least one document.
 7. **Admin → Overview** shows an intact audit chain.
 
-Seed a few records so the demo is not empty. Ten minutes with the UI is enough:
+Seed the records so the demo is not empty. One command, and it is safe to run
+again (it reports "present" instead of making duplicates):
 
-* one uploaded document in the locker (a sample PDF named "Aadhaar — sample")
-* one watched document in DocTrace
-* one tracked application: "Domicile certificate", reference `EMT-2026-00931`,
-  submitted 8 days ago, expected in 7 days
-* one saved document draft (Consumer Complaint Notice)
-* one integrity record ("Domicile certificate — sample")
+```bash
+# with the app already running (make run or make dev)
+make demo-data
+# or, without make:
+LEGALEASE_VAULT_PASSPHRASE=demo-locker-1234 node scripts/seed-demo.mjs
+```
+
+That creates: a citizen, notary and vendor account; a draft consumer complaint; a
+tracked domicile application (status "user reported") with a reminder; a locker
+item with an integrity fingerprint and a DocTrace watch; two scan results in the
+history; and directory listings linked to the two provider accounts. Everything
+is synthetic and labelled as such.
+
+The locker item needs `LEGALEASE_VAULT_PASSPHRASE` set in the environment running
+the script — that is how the vault is unlocked to write the file. Without it the
+script skips the locker and says so.
 
 Keep a folder of **sample files** on the desktop: `sample.pdf`, `sample.jpg`,
 `edited-sample.jpg` (one pixel changed), `sample.exe` (to show rejection).

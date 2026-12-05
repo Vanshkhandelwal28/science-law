@@ -53,6 +53,9 @@ type Config struct {
 }
 
 func Load() Config {
+	// `.env` first, then the environment (which always wins) — see loadenv.go.
+	loadDotEnv()
+
 	dataDir := env("LEGALEASE_DATA_DIR", defaultDataDir())
 	cfg := Config{
 		AppName:          "LegalEase AI",

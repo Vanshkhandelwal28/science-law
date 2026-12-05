@@ -1293,6 +1293,49 @@ function imageScan(name, size) {
   }
 }
 
+// A link that arrived in a message: the question is "should I tap this?", so the
+// analysis is about the address alone — never a fetch.
+const SHORTENERS = ['bit.ly', 't.co', 'tinyurl.com', 'rb.gy', 'cutt.ly', 'is.gd', 'shorturl.at', 'rebrand.ly']
+
+function urlScan(url) {
+  const raw = url.trim()
+  let host = ''
+  try {
+    host = new URL(raw).hostname.toLowerCase()
+  } catch {
+    host = ''
+  }
+  const found = []
+  if (!host) {
+    found.push({ code: 'invalid_url', weight: 15, title_en: 'Not a complete web address', title_hi: 'पूरा वेब पता नहीं', detail_en: 'A link needs http:// or https:// plus a domain before it can be checked.', detail_hi: 'जाँच से पहले लिंक में http:// या https:// और डोमेन होना चाहिए।' })
+  }
+  if (raw.startsWith('http://')) found.push({ code: 'insecure_link', weight: 15, title_en: 'Not using https', title_hi: 'https का उपयोग नहीं', detail_en: 'Anything you type on a plain http page can be read in transit.', detail_hi: 'सादा http पृष्ठ पर टाइप किया कुछ भी मार्ग में पढ़ा जा सकता है।' })
+  if (SHORTENERS.some((d) => host === d || host.endsWith(`.${d}`))) found.push({ code: 'link_shortener', weight: 20, title_en: 'Shortened link hides the destination', title_hi: 'छोटा लिंक गंतव्य छिपाता है', detail_en: 'You cannot see where it goes until you open it. Reach the service from the official portal instead.', detail_hi: 'खोलने तक पता नहीं चलता कि यह कहाँ जाता है। सेवा आधिकारिक पोर्टल से खोलें।' })
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) found.push({ code: 'raw_ip_host', weight: 25, title_en: 'Uses a raw IP address instead of a domain', title_hi: 'डोमेन के बजाय सीधा आईपी पता', detail_en: 'Government services are never published on a bare IP address.', detail_hi: 'सरकारी सेवाएँ कभी सीधे आईपी पते पर नहीं होतीं।' })
+  const official = ALLOWLIST.some((a) => host === a.domain || host.endsWith(`.${a.domain}`))
+  if (/(gov|emitra|rajasthan|sso|uidai|ayushman)/.test(host) && !official) found.push({ code: 'lookalike_words', weight: 35, title_en: 'Official-sounding name on a non-official domain', title_hi: 'आधिकारिक जैसा नाम, गैर-आधिकारिक डोमेन', detail_en: 'The domain is the only part that matters. Check it letter by letter.', detail_hi: 'केवल डोमेन मायने रखता है। उसे अक्षरशः जाँचें।' })
+  if (/\.(xyz|top|club|online|site|icu|buzz|info)$/.test(host)) found.push({ code: 'cheap_tld', weight: 20, title_en: 'Cheap top-level extension', title_hi: 'सस्ता विस्तार', detail_en: 'Common in throwaway fraud domains. Not proof by itself.', detail_hi: 'अस्थायी ठगी डोमेन में आम। अकेले प्रमाण नहीं।' })
+  if (host && !official) found.push({ code: 'not_official_list', weight: 0, title_en: 'Not on the official list', title_hi: 'आधिकारिक सूची में नहीं', detail_en: 'Absence from the list is not proof of fraud.', detail_hi: 'सूची में न होना धोखाधड़ी का प्रमाण नहीं।' })
+  const score = Math.min(100, found.reduce((s2, i) => s2 + i.weight, 0))
+  return {
+    scan_type: 'url',
+    verdict: verdictFor(score),
+    risk_score: score,
+    indicators: indicatorsFrom(found.filter((f) => f.weight > 0)),
+    summary_en: found.some((f) => f.weight > 0)
+      ? 'This link has patterns that appear in fraud messages. Open it only if you can explain why it needs that exact address.'
+      : 'Nothing about the address is a known fraud pattern. That is not the same as being safe.',
+    summary_hi: found.some((f) => f.weight > 0)
+      ? 'इस लिंक में ऐसे पैटर्न हैं जो ठगी के संदेशों में आते हैं। तभी खोलें जब आप बता सकें कि यही पता क्यों आवश्यक है।'
+      : 'पते में कोई ज्ञात ठगी पैटर्न नहीं। इसका अर्थ सुरक्षित होना नहीं।',
+    limitations_en: LIMITATIONS_EN,
+    limitations_hi: LIMITATIONS_HI,
+    facts: { domain: host || '(not parseable)', page_fetched: 'no', link_opened: 'no' },
+    actions_en: ['Delete the message without replying.', 'Reach the service by typing the official address yourself.', 'If you already entered a password or OTP, call 1930.'],
+    actions_hi: ['उत्तर दिए बिना संदेश हटा दें।', 'सेवा का आधिकारिक पता स्वयं टाइप करके खोलें।', 'यदि पासवर्ड या ओटीपी डाल दिया है तो 1930 पर कॉल करें।'],
+  }
+}
+
 // ------------------------------------------------------------------ HTTP layer
 
 function send(res, status, payload, extraHeaders = {}) {
@@ -1789,6 +1832,19 @@ async function dispatch(route, ctx) {
       if (!file) return ERR.bad(res, 'Choose an image.', 'छवि चुनें।'), true
       return data(res, recordScan(user, 'image', file.filename, imageScan(file.filename, file.data.length))), true
     }
+    case 'POST /cyber/scan/url': {
+      const url = String(body.url ?? '')
+      if (!url.trim()) return ERR.bad(res, 'Paste the link you want to check.', 'जाँचने के लिए लिंक चिपकाएँ।'), true
+      return data(res, recordScan(user, 'url', url.slice(0, 200), urlScan(url))), true
+    }
+    case 'POST /cyber/scan/message': {
+      const text = String(body.text ?? '')
+      if (!text.trim()) return ERR.bad(res, 'Paste the message you received.', 'प्राप्त संदेश चिपकाएँ।'), true
+      const result = messageScan(text)
+      // Only a masked preview is stored, same rule as the Go handler.
+      const preview = text.replace(/\b\d{4}\s?\d{4}\s?\d{4}\b/g, 'XXXX XXXX XXXX').replace(/\b[6-9]\d{9}\b/g, 'XXXXXXXXXX').slice(0, 200)
+      return data(res, recordScan(user, 'message', preview, result)), true
+    }
     case 'POST /cyber/scan/qr': {
       const payload = String(body.payload ?? '')
       if (!payload.trim()) return ERR.bad(res, 'Paste the QR payload or link.', 'क्यूआर पेलोड या लिंक चिपकाएँ।'), true
@@ -1923,6 +1979,7 @@ async function dispatch(route, ctx) {
         providers: [
           { code: 'none', name_en: 'No model (knowledge base only)', name_hi: 'कोई मॉडल नहीं (केवल ज्ञान-कोश)', local: true, needs_key: false },
           { code: 'ollama', name_en: 'Ollama (local)', name_hi: 'ओलामा (स्थानीय)', local: true, needs_key: false },
+          { code: 'gemini', name_en: 'Google Gemini (remote)', name_hi: 'गूगल जेमिनी (रिमोट)', local: false, needs_key: true },
           { code: 'openai_compatible', name_en: 'OpenAI-compatible endpoint', name_hi: 'ओपनएआई-संगत एंडपॉइंट', local: false, needs_key: true },
         ],
         note_en: 'The API key is read from the environment and is never sent to the browser. This screen only shows whether one is configured.',
@@ -1932,7 +1989,7 @@ async function dispatch(route, ctx) {
     case 'PUT /admin/ai-settings': {
       if (!user) return ERR.unauth(res), true
       if (user.role !== 'admin') return ERR.forbidden(res), true
-      const provider = ['none', 'ollama', 'openai_compatible'].includes(body.provider) ? body.provider : 'none'
+      const provider = ['none', 'ollama', 'gemini', 'openai_compatible'].includes(body.provider) ? body.provider : 'none'
       db.aiSettings = {
         ...db.aiSettings,
         provider,
@@ -1940,12 +1997,36 @@ async function dispatch(route, ctx) {
         base_url: String(body.base_url ?? '').slice(0, 200),
         allow_remote: Boolean(body.allow_remote) && provider !== 'none',
         enabled: provider !== 'none',
-        is_local: provider !== 'openai_compatible',
-        has_key: provider === 'openai_compatible' ? db.aiSettings.has_key : false,
+        is_local: provider === 'ollama' || provider === 'none',
+        has_key: provider === 'openai_compatible' || provider === 'gemini' ? db.aiSettings.has_key : false,
       }
       db.ai = { provider, model: db.aiSettings.model, enabled: db.aiSettings.enabled }
       audit('admin.ai_settings', 'ai', user.id, 'ok', 'admin')
       return data(res, { enabled: db.aiSettings.enabled, provider }), true
+    }
+    case 'POST /admin/vendors/link': {
+      if (!user) return ERR.unauth(res), true
+      if (user.role !== 'admin') return ERR.forbidden(res), true
+      const target = users.get(String(body.user_id ?? ''))
+      const vendor = VENDORS.find((v) => v.id === String(body.vendor_id ?? ''))
+      if (!target || !vendor) return ERR.bad(res, 'Choose an account and a directory listing.', 'खाता और निर्देशिका प्रविष्टि चुनें।'), true
+      if (target.role !== 'notary' && target.role !== 'vendor') {
+        return fail(res, 400, 'ROLE_NOT_PROVIDER', "Change the account's role to notary or vendor first.", 'पहले खाते की भूमिका नोटरी या विक्रेता करें।'), true
+      }
+      if (vendor.owner_user_id && vendor.owner_user_id !== target.id) {
+        return fail(res, 409, 'VENDOR_CLAIMED', 'That listing is already linked to another account.', 'यह प्रविष्टि पहले से किसी अन्य खाते से जुड़ी है।'), true
+      }
+      const already = vendor.owner_user_id === target.id
+      vendor.owner_user_id = target.id
+      // Linking is not verifying: the flag is forced off, just like the Go handler.
+      db.providerListings.set(target.id, {
+        ...vendor,
+        officially_verified: false,
+        verification_note_en: 'Linked by an administrator. Not officially verified — a reviewer must confirm the details.',
+        verification_note_hi: 'व्यवस्थापक द्वारा जोड़ा गया। आधिकारिक रूप से सत्यापित नहीं — समीक्षक को विवरण की पुष्टि करनी होगी।',
+      })
+      audit('admin.link_vendor', vendor.id, user.id, 'ok', 'admin')
+      return data(res, { ok: true, already, officially_verified: false }), true
     }
     case 'GET /admin/health': {
       if (!user) return ERR.unauth(res), true

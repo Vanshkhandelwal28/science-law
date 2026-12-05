@@ -532,7 +532,7 @@ Format for each module: **Purpose → Components → Key tables → Endpoints �
 - `ExpiryExtractor` — pulls dates from OCR text with confidence; always user-confirmable; low confidence shown as "suggested".
 - `ApplicationTracker` — reference number, service, status timeline (manual updates in v1 — we do **not** scrape government portals), expected-by date, next action.
 - `ReminderEngine` — rules (T-30/T-15/T-7/day-of) over `reminders`, deduplicated, respects quiet hours, local notification + in-app inbox.
-- `VoiceAssistant` — browser Web Speech API for STT/TTS (free, no key). Hindi `hi-IN` voice availability varies by OS; UI detects and falls back to text with a clear notice. Offline STT (whisper.cpp) is a Phase 4 stretch.
+- `VoiceAssistant` — browser Web Speech API for STT/TTS (free, no key). Hindi `hi-IN` voice availability varies by OS; the UI detects this and falls back to a text box with a clear notice. `/api/v1/meta` reports the active engines (`stt`/`tts`) so no screen can imply a capability the machine does not have. The seam for offline engines is one `Provider` interface: whisper.cpp / `whisper` CLI for STT, Piper for TTS, both loaded from a local model directory and both reported as unavailable until the binaries exist. Neither is implemented in v1, and the UI never pretends they are: with no browser engine the microphone button is disabled and says why.
 
 **Guardrails:** tracker status is **user-reported** in v1 and labelled as such ("status you entered, not fetched from the portal"); no scraping of e-Mitra/gov portals behind logins (ToS + fragile + risky).
 

@@ -48,6 +48,12 @@ cd science-law
 cp .env.example .env
 ```
 
+The server reads `.env` by itself — there is nothing to `source`. It looks in the
+directory it was started from and in that directory's parent, so `make run`
+(started in `backend/`) still finds the file at the repository root. A variable
+you export in your shell always wins over the file's value, which is handy for a
+one-off: `LEGALEASE_AI_PROVIDER=none make run`.
+
 Open `.env` and look at three lines:
 
 ```ini
@@ -155,6 +161,36 @@ to tell whether a handler still matches the frontend.
 2. Sign in with the demo admin account.
 3. The dashboard should show zeros, and **Services → Domicile certificate**
    should show the seeded steps, documents and rejection reasons.
+
+---
+
+## 4b. Put synthetic data in it (for a demo or an exhibition)
+
+A fresh database has content (services, schemes, templates) but no citizen
+records, so the dashboards look empty. One command fills them, and it is safe to
+run twice:
+
+```bash
+make demo-data      # with the app running on :8787
+```
+
+It signs in as the admin, creates the citizen/notary/vendor accounts, promotes
+their roles, links a directory listing to each provider, and then — as the
+citizen — saves a draft document, a tracked application with a reminder, a locker
+item with an integrity fingerprint and a DocTrace watch, plus two scan results.
+
+It works through the public API, not the database, so it also proves that the
+routes, the CSRF check and the role rules all work on your machine. If a step
+fails it prints the exact request and response instead of guessing.
+
+| Env var it reads | Why |
+| --- | --- |
+| `LEGALEASE_URL` | defaults to `http://127.0.0.1:8787` |
+| `LEGALEASE_DEMO_EMAIL` / `LEGALEASE_DEMO_PASSWORD` | the admin account it uses |
+| `LEGALEASE_VAULT_PASSPHRASE` | needed to unlock the vault and store the sample file; without it the locker step is skipped and said so |
+
+Everything it writes is synthetic and clearly labelled. Delete it all with
+`make reset-data` and start again.
 
 ---
 
@@ -311,6 +347,7 @@ text was extracted.
 | Antivirus shows "not installed" | `clamd` is not running or the address is wrong | `sudo systemctl status clamav-daemon` |
 | Hindi text looks wrong | fonts missing on the machine | install `fonts-noto-devanagari` (Linux) or use Chrome on Windows/macOS |
 | Frontend builds but pages are blank | stale `web/dist` served by an old binary | `make build` again |
+| I edited `.env` and nothing changed | the server read the file at start-up | restart it; confirm `.env` sits at the repository root and that you did not also export an older value in the shell |
 | The UI loads data but nothing is saved after a restart | you are on the dev stub (`make e2e-stub`), which keeps everything in memory | use `make dev` with Go, or accept it for a demo |
 
 ---

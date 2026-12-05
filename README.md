@@ -38,6 +38,7 @@ There are two ways to see the app. Both start from a clone; neither needs an acc
 make setup        # installs frontend deps, copies .env.example -> .env
 make build        # React build, then compiles the Go binary
 make run          # single binary on http://127.0.0.1:8787
+make demo-data    # optional: synthetic exhibition data (safe to run twice)
 ```
 
 On a machine where Go modules have never been fetched, run `make tidy` once first (there is no `go.sum` in the repo — by design, so it is not a stale lockfile).
@@ -130,6 +131,8 @@ web/
   src/components/      ui kit, layout, guards, provider panel, scan result view
   src/lib/             api client, types, i18n, auth, meta, hooks
 devstub/server.mjs     dev-only stand-in API for machines without Go
+devstub/smoke.mjs      ~78-assertion contract test, stub or Go
+scripts/seed-demo.mjs  synthetic exhibition data, written through the API
 api/openapi.yaml       the HTTP contract
 docs/                  setup, testing, demo, architecture, data model, security, roadmap, ADRs
 Makefile               every command above, plus tidy/fmt/vet/clean/reset-data

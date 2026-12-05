@@ -181,6 +181,7 @@ func (s *Server) Router(spaDir string) *gin.Engine {
 	admin.GET("/ai-settings", s.handleGetAISettings)
 	admin.PUT("/ai-settings", s.handlePutAISettings)
 	admin.GET("/health", s.handleAdminHealth)
+	admin.POST("/vendors/link", s.handleAdminLinkVendor)
 
 	// -------------------------------------------------------- provider
 	prov := api.Group("/provider")

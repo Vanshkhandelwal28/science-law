@@ -8,7 +8,7 @@ GO    ?= go
 NPM   ?= npm
 PORT  ?= 8787
 
-.PHONY: help setup deps dev api web build build-web build-api run test test-api stub e2e-stub smoke fmt vet tidy clean reset-data openapi
+.PHONY: help setup deps dev api web build build-web build-api run test test-api stub e2e-stub smoke demo-data fmt vet tidy clean reset-data openapi
 
 help: ## Show this list
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -73,6 +73,10 @@ e2e-stub: ## Vite + stub API: click through the whole UI without Go
 
 smoke: ## Contract smoke test against a running API on :8787 (stub or Go)
 	STUB_URL=http://127.0.0.1:$(PORT) node devstub/smoke.mjs
+
+demo-data: ## Create the synthetic exhibition data (run with the API already up)
+	@echo "Seeding through the API on :$(PORT) — safe to run twice."
+	LEGALEASE_URL=http://127.0.0.1:$(PORT) node scripts/seed-demo.mjs
 
 openapi-lint: ## Quick sanity check that the API contract file parses
 	@python3 -c "import yaml,sys; yaml.safe_load(open('api/openapi.yaml')); print('openapi.yaml parses')" 2>/dev/null || echo "install pyyaml to lint the spec"

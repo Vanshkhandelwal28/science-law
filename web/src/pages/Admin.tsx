@@ -20,7 +20,7 @@ import {
 } from '../components/ui'
 import { api } from '../lib/api'
 import { useI18n } from '../lib/i18n'
-import type { AdminOverview, AdminUser, AISettings, AuditRow } from '../lib/types'
+import type { AdminOverview, AdminUser, AISettings, AuditRow, Vendor } from '../lib/types'
 import { useAsync, useSubmit } from '../lib/useAsync'
 
 type Tab = 'overview' | 'users' | 'audit' | 'ai' | 'health'
@@ -154,7 +154,10 @@ function Users() {
   const { pick, date } = useI18n()
   const toast = useToast()
   const { data, loading, error, reload } = useAsync(() => api.get<{ users: AdminUser[] }>('/admin/users'), [])
+  const vendors = useAsync(() => api.get<{ vendors: Vendor[] }>('/vendors'), [])
   const [pending, setPending] = useState<string | null>(null)
+  const [linkFor, setLinkFor] = useState<string | null>(null)
+  const [vendorID, setVendorID] = useState('')
 
   if (loading) return <Loading />
   if (error) return <ErrorNote error={error} onRetry={reload} />
@@ -167,6 +170,27 @@ function Users() {
       await reload()
     } catch {
       toast.push('error', pick('Could not change that role — the last admin cannot be demoted.', 'वह भूमिका नहीं बदल सकी — अंतिम एडमिन को हटाया नहीं जा सकता।'))
+    } finally {
+      setPending(null)
+    }
+  }
+
+  // Linking a listing to an account is an admin action on purpose: a
+  // self-service claim would let anyone take over someone else's entry. It never
+  // marks the listing verified — see the note under the table.
+  const linkListing = async (userID: string) => {
+    if (!vendorID) return
+    setPending(userID)
+    try {
+      await api.post('/admin/vendors/link', { user_id: userID, vendor_id: vendorID })
+      toast.push('success', pick('Listing linked. It is still marked "not officially verified".', 'प्रविष्टि जुड़ गई। वह अभी भी "आधिकारिक रूप से सत्यापित नहीं" है।'))
+      setLinkFor(null)
+      setVendorID('')
+      await reload()
+    } catch (e: any) {
+      toast.push('error', e?.code === 'VENDOR_CLAIMED'
+        ? pick('That listing is already linked to another account.', 'यह प्रविष्टि पहले से किसी अन्य खाते से जुड़ी है।')
+        : pick('Could not link that listing.', 'वह प्रविष्टि नहीं जुड़ सकी।'))
     } finally {
       setPending(null)
     }
@@ -186,7 +210,8 @@ function Users() {
                 <th className="py-2 pr-4">{pick('Name', 'नाम')}</th>
                 <th className="py-2 pr-4">{pick('Email', 'ईमेल')}</th>
                 <th className="py-2 pr-4">{pick('Joined', 'जुड़े')}</th>
-                <th className="py-2">{pick('Role', 'भूमिका')}</th>
+                <th className="py-2 pr-4">{pick('Role', 'भूमिका')}</th>
+                <th className="py-2">{pick('Directory listing', 'निर्देशिका प्रविष्टि')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -195,7 +220,7 @@ function Users() {
                   <td className="py-2 pr-4 font-medium text-slate-900">{u.display_name}</td>
                   <td className="py-2 pr-4 text-slate-600">{u.email}</td>
                   <td className="py-2 pr-4 text-slate-600">{date(u.created_at)}</td>
-                  <td className="py-2">
+                  <td className="py-2 pr-4">
                     <Select
                       value={u.role}
                       disabled={pending === u.id}
@@ -208,11 +233,46 @@ function Users() {
                       ]}
                     />
                   </td>
+                  <td className="py-2">
+                    {u.role === 'notary' || u.role === 'vendor' ? (
+                      linkFor === u.id ? (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Select
+                            value={vendorID}
+                            onChange={setVendorID}
+                            placeholder={pick('Choose a listing', 'प्रविष्टि चुनें')}
+                            options={(vendors.data?.vendors ?? []).map((v) => ({
+                              value: v.id,
+                              label: `${v.name} · ${v.district}`,
+                            }))}
+                          />
+                          <Button size="sm" disabled={!vendorID || pending === u.id} onClick={() => void linkListing(u.id)}>
+                            {pick('Link', 'जोड़ें')}
+                          </Button>
+                          <Button size="sm" variant="ghost" onClick={() => setLinkFor(null)}>
+                            {pick('Cancel', 'रद्द करें')}
+                          </Button>
+                        </div>
+                      ) : (
+                        <Button size="sm" variant="secondary" onClick={() => { setLinkFor(u.id); setVendorID('') }}>
+                          {pick('Link a listing', 'प्रविष्टि जोड़ें')}
+                        </Button>
+                      )
+                    ) : (
+                      <span className="text-xs text-slate-400">{pick('not applicable', 'लागू नहीं')}</span>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        <p className="mt-3 text-xs text-slate-500">
+          {pick(
+            'Linking lets a notary or vendor keep their own address and hours current. It does not verify them: the listing stays "not officially verified" until a reviewer confirms the details.',
+            'जोड़ने से नोटरी या विक्रेता अपना पता और समय स्वयं अद्यतन रख सकते हैं। इससे सत्यापन नहीं होता: समीक्षक की पुष्टि तक प्रविष्टि "आधिकारिक रूप से सत्यापित नहीं" रहती है।',
+          )}
+        </p>
       </CardBody>
     </Card>
   )

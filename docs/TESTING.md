@@ -195,6 +195,7 @@ Run `make dev` and use <http://localhost:5173>. For each script, note whether th
 | --- | --- |
 | Overview | counts, audit chain "Intact", capability rows |
 | Users | change a role; the change is audited |
+| Users → Link a listing | a notary/vendor account gets a directory listing; it stays "not officially verified" and the panel then shows it |
 | Audit trail | append-only rows with actor, action, outcome |
 | AI settings | no API-key input anywhere; provider switch applies to the running server |
 | Health | data folder, database size, telemetry "none", whether data leaves the computer |
