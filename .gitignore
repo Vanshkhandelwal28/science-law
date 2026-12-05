@@ -18,3 +18,4 @@ coverage/
 
 # Route render check scratch bundle
 web/.route-check.cjs
+web/.demo-selfcheck.tmp.ts

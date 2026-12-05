@@ -7,6 +7,12 @@
 //  2. The CSRF token lives in memory only. It is fetched from /auth/me after a
 //     page load and never written to localStorage.
 
+import { ApiError } from './errors'
+import { STATIC_DEMO, demoDownload, demoRequest } from './staticDemo'
+
+// Re-exported so pages can keep importing the error type from here.
+export { ApiError }
+
 export const API_BASE = '/api/v1'
 
 let csrfToken = ''
@@ -19,33 +25,6 @@ export function getCsrfToken() {
   return csrfToken
 }
 
-export class ApiError extends Error {
-  status: number
-  code: string
-  messageEn: string
-  messageHi: string
-  details?: string
-  requestId?: string
-
-  constructor(status: number, payload: any) {
-    const err = payload?.error ?? {}
-    super(err.message_en || `Request failed (${status})`)
-    this.name = 'ApiError'
-    this.status = status
-    this.code = err.code || 'UNKNOWN'
-    this.messageEn = err.message_en || 'Something went wrong.'
-    this.messageHi = err.message_hi || 'कुछ गड़बड़ हुई।'
-    this.details = err.details
-    this.requestId = err.request_id
-  }
-
-  // The message a citizen should read in their chosen language.
-  text(lang: 'en' | 'hi') {
-    const base = lang === 'hi' ? this.messageHi : this.messageEn
-    return this.details ? `${base} (${this.details})` : base
-  }
-}
-
 type Options = {
   method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
   body?: unknown
@@ -55,6 +34,10 @@ type Options = {
 
 async function request<T>(path: string, opts: Options = {}): Promise<T> {
   const method = opts.method ?? 'GET'
+
+  // A static build (GitHub Pages) has no backend. The demo layer answers from a
+  // snapshot of the seeded content instead of failing every screen.
+  if (STATIC_DEMO) return demoRequest<T>(path, method, opts.body, opts.form)
   const headers: Record<string, string> = { Accept: 'application/json' }
 
   if (method !== 'GET') {
@@ -121,6 +104,7 @@ export const api = {
     request<T>(path, { method, form }),
   // Binary download (document export, vault file). Uses the same cookie session.
   download: async (path: string): Promise<Blob> => {
+    if (STATIC_DEMO) return demoDownload(path)
     const res = await fetch(`${API_BASE}${path}`, { credentials: 'same-origin' })
     if (!res.ok) {
       const text = await res.text()

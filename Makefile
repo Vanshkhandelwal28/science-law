@@ -78,6 +78,15 @@ demo-data: ## Create the synthetic exhibition data (run with the API already up)
 	@echo "Seeding through the API on :$(PORT) — safe to run twice."
 	LEGALEASE_URL=http://127.0.0.1:$(PORT) node scripts/seed-demo.mjs
 
+pages-build: ## Build the static demo exactly as the GitHub Pages workflow does
+	cd web && npm run build:static
+
+check-demo: ## Contract check for the static-demo data layer (no browser needed)
+	cd web && npm run check:demo
+
+fixtures: ## Re-capture the static-demo snapshot from a running, seeded API
+	cd web && npm run fixtures
+
 openapi-lint: ## Quick sanity check that the API contract file parses
 	@python3 -c "import yaml,sys; yaml.safe_load(open('api/openapi.yaml')); print('openapi.yaml parses')" 2>/dev/null || echo "install pyyaml to lint the spec"
 

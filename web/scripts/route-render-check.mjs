@@ -67,6 +67,9 @@ execFileSync(
     '--external:react',
     '--external:react-dom',
     '--external:react-router-dom',
+    // Vite replaces import.meta.env at build time; Node has no such object, so
+    // the check pins the static-demo flag off instead of crashing on it.
+    '--define:import.meta.env.VITE_STATIC_DEMO="0"',
     `--outfile=${bundle}`,
     '--log-level=error',
   ],

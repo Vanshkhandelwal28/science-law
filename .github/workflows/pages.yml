@@ -1,0 +1,75 @@
+name: Pages
+
+# Publishes the interface to GitHub Pages as a labelled static demo.
+#
+# Pages cannot run the Go backend, so this build uses `VITE_STATIC_DEMO=1`:
+# every /api/v1 call is answered in the browser from a snapshot of the seeded
+# demo content (see web/src/lib/staticDemo). The site shows a banner on every
+# screen saying there is no server, nothing is saved and nothing is official.
+#
+# One-time setup: Settings → Pages → Source = "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install
+        working-directory: web
+        run: npm ci
+
+      - name: Check types and routes
+        working-directory: web
+        run: |
+          npx tsc --noEmit
+          npm run check:routes
+
+      - name: Build the static demo
+        working-directory: web
+        env:
+          VITE_STATIC_DEMO: '1'
+          # Project sites live at /<repo>/. Derived so forks work unchanged.
+          VITE_BASE: /${{ github.event.repository.name }}/
+        run: npm run build
+
+      # GitHub Pages serves 404.html for unknown paths. With BrowserRouter every
+      # deep link (/vault, /documents/xyz) needs the app shell, so we ship it as
+      # the 404 page too.
+      - name: SPA fallback
+        working-directory: web
+        run: cp dist/index.html dist/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

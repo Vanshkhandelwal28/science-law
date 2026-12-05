@@ -165,6 +165,42 @@ unavailable) and nothing else; keep controls at 44px so they are usable on a
 phone at a CSC desk; keep the light theme (there is no dark mode by design);
 and keep every Hindi string next to its English one through `pick(en, hi)`.
 
+## The published demo (GitHub Pages)
+
+**<https://vanshkhandelwal28.github.io/science-law/>** is the interface, not the
+installed app. GitHub Pages serves static files only, so that URL cannot run the
+Go backend. It is built with `VITE_STATIC_DEMO=1`, which answers every
+`/api/v1/*` call in the browser from a captured snapshot of the seeded demo
+content (`web/src/lib/staticDemo/fixtures.json`, produced by
+`scripts/export-static-demo.mjs`).
+
+What that means, stated on the page itself:
+
+- A banner on every screen says there is no server, nothing is saved, and
+  nothing shown is official.
+- Content, eligibility samples and the assistant answer are **recorded**, and
+  the pages that use them say so (`disclaimer_en` / `limitations_en`).
+- Link, message, QR and file-name checks **actually run** in your browser using
+  the same rules as the stub — no request is made, and a clean result still says
+  "nothing suspicious found", never "safe".
+- Hash comparison is **real**: it computes SHA-256 in the tab and compares it to
+  the recorded fingerprint. Antivirus and OCR are reported as unavailable,
+  because a static page has neither.
+- Anything the demo cannot do returns an explicit `STATIC_DEMO` error instead of
+  pretending to succeed.
+
+Build it locally exactly as the workflow does:
+
+```bash
+make pages-build        # VITE_STATIC_DEMO=1 VITE_BASE=/<repo>/ vite build
+make check-demo         # 51 assertions against the demo data layer
+make fixtures           # re-capture the snapshot from a seeded stub on :8787
+```
+
+The deployment lives in `.github/workflows/pages.yml`. **One-time setup:**
+Settings → Pages → Source = **GitHub Actions**. Refreshing the snapshot means
+running the stub + `make fixtures`, then committing the new `fixtures.json`.
+
 ## Verified vs. unverified
 
 Stated plainly, because a demo that hides this is worse than one that shows it.

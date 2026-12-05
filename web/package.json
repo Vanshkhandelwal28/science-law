@@ -8,7 +8,10 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "check:routes": "node scripts/route-render-check.mjs"
+    "check:routes": "node scripts/route-render-check.mjs",
+    "build:static": "tsc -b && VITE_STATIC_DEMO=1 VITE_BASE=${VITE_BASE:-/science-law/} vite build",
+    "check:demo": "node scripts/demo-selfcheck.mjs",
+    "fixtures": "node ../scripts/export-static-demo.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",
